@@ -308,7 +308,7 @@ function renderHeader() {
   const hh = String(updated.getHours()).padStart(2, '0');
   const mm = String(updated.getMinutes()).padStart(2, '0');
   const liveAfter = (state.data.stocks || []).some(afterOpen);
-  $('#marketDate').textContent = `기준일 ${fmtDateLabel(state.data.market_date)} · ${hh}:${mm} 갱신${liveAfter ? ' · 애프터마켓 진행 중' : ''}`;
+  $('#marketDate').textContent = `기준일 ${fmtDateLabel(state.data.market_date)} · 서버 반영 ${hh}:${mm}${liveAfter ? ' · 애프터마켓 진행 중' : ''}`;
 }
 
 function renderMarketCard() {
@@ -684,7 +684,7 @@ function renderBacktest() {
 function renderDataNotes() {
   const p = state.data.params || {};
   const notes = [
-    `신호는 ${fmtDateLabel(state.data.market_date)} 종가 기준 일봉으로 계산했습니다. 장중 실시간 가격은 새로고침 때 반영돼요.`,
+    `신호는 ${fmtDateLabel(state.data.market_date)} 종가 기준 일봉으로 계산했습니다. 장중 시세는 피클이 서버(signals.json)에 주기적으로 반영하고, 새로고침은 그 최신 파일을 다시 불러옵니다(이 화면이 직접 시세를 조회하지는 않아요).`,
     '정규장 금액(정규)과 애프터마켓 금액(애프터)을 따로 표시합니다. 장 마감 뒤 일봉 종가가 시간외·애프터마켓 체결가로 덮이지 않도록 정규장 종가는 15:40 기준으로 고정하고, 애프터마켓(넥스트레이드, 15:40~20:00) 금액만 따로 갱신해요.',
     `손절·목표는 종목별 14일 변동성(ATR)으로 정합니다. 손절 = 1.5×ATR14(3.5~7.0%), 목표 = 손절의 2배(7~14%), 수익 +3%에 닿으면 손절선을 본전(진입가)으로 옮깁니다.`,
     `코스피·코스닥 지수가 각각 5일선 아래면 그 시장 종목은 매수 조건을 채워도 🟡 관망으로 내려 “신규 매수 보류”로 표시합니다.`,
@@ -1161,7 +1161,10 @@ async function refreshData() {
     seedRecord();
     renderAll();
     if (state.sheetCode) openSheet(state.sheetCode);
-    toast(`최신 신호로 갱신했어요 (${state.data.market_date})`);
+    const u = new Date(state.data.generated_at);
+    const hh = String(u.getHours()).padStart(2, '0');
+    const mm = String(u.getMinutes()).padStart(2, '0');
+    toast(`서버 반영 기준 불러옴 (${fmtDateLabel(state.data.market_date)} ${hh}:${mm})`);
   } catch (e) {
     toast('갱신에 실패했어요. 잠시 뒤 다시 시도해 주세요');
   } finally {

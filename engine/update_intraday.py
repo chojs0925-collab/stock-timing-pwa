@@ -74,7 +74,11 @@ def parse_quote(d: dict) -> dict:
                     "status": "OPEN",
                 }
             elif over.get("overMarketStatus") == "CLOSE":
-                after_closed = True
+                after_closed = {
+                    "price": over_price,
+                    "change_pct": _ratio(over.get("fluctuationsRatio")),
+                    "traded_date": str(over.get("localTradedAt") or "")[:10],
+                }
     return {
         "close": _num(d.get("closePrice")),
         "change_pct": _ratio(d.get("fluctuationsRatio")),
@@ -172,8 +176,14 @@ def main() -> None:
                         item["after_status"] = "CLOSE"
                 # 유효한 애프터 호가가 없는 종목은 기존 값을 건드리지 않는다.
             else:
-                # 애프터마켓이 닫힌 뒤: 가격은 두고 상태만 '마감'으로.
-                if item.get("after_price") and item.get("after_status") == "OPEN":
+                # 애프터마켓이 닫힌 뒤: 당일 마감 확정가가 있으면 반영하고 상태는 '마감'으로.
+                ac = q.get("after_closed")
+                if isinstance(ac, dict) and ac.get("traded_date") == sig.get("market_date"):
+                    item["after_price"] = ac["price"]
+                    item["after_change_pct"] = ac["change_pct"]
+                    item["after_status"] = "CLOSE"
+                    closed_after += 1
+                elif item.get("after_price") and item.get("after_status") == "OPEN":
                     item["after_status"] = "CLOSE"
                     closed_after += 1
 
