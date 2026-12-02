@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-02",
- "generated_at": "2026-12-02T15:48:31+09:00",
+ "generated_at": "2026-12-02T20:18:35+09:00",
  "index": {
   "kospi": {
    "level": 5348.86,
@@ -27,7 +27,7 @@
    "stop": 312000,
    "target_pct": 14.01,
    "stop_pct": -7.0,
-   "atr_pct": 6.54,
+   "atr_pct": 6.55,
    "market_blocked": false,
    "advisory_only": false
   },
@@ -49,6 +49,23 @@
    "advisory_only": false
   },
   {
+   "code": "030530",
+   "name": "원익홀딩스",
+   "market": "KOSDAQ",
+   "close": 30750,
+   "signal": "BUY",
+   "signal_label": "🟢 매수",
+   "score": 86,
+   "entry": 30750,
+   "target": 35100,
+   "stop": 28550,
+   "target_pct": 14.15,
+   "stop_pct": -7.15,
+   "atr_pct": 11.36,
+   "market_blocked": false,
+   "advisory_only": false
+  },
+  {
    "code": "053800",
    "name": "안랩",
    "market": "KOSDAQ",
@@ -66,36 +83,19 @@
    "advisory_only": false
   },
   {
-   "code": "020560",
-   "name": "아시아나항공",
-   "market": "KOSPI",
-   "close": 8260,
-   "signal": "BUY",
-   "signal_label": "🟢 매수",
-   "score": 83,
-   "entry": 8260,
-   "target": 9420,
-   "stop": 7680,
-   "target_pct": 14.04,
-   "stop_pct": -7.02,
-   "atr_pct": 4.79,
-   "market_blocked": false,
-   "advisory_only": false
-  },
-  {
-   "code": "030530",
-   "name": "원익홀딩스",
+   "code": "437730",
+   "name": "삼현",
    "market": "KOSDAQ",
-   "close": 30750,
+   "close": 67400,
    "signal": "BUY",
    "signal_label": "🟢 매수",
-   "score": 82,
-   "entry": 30750,
-   "target": 35100,
-   "stop": 28550,
-   "target_pct": 14.15,
-   "stop_pct": -7.15,
-   "atr_pct": 11.24,
+   "score": 85,
+   "entry": 67400,
+   "target": 76900,
+   "stop": 62600,
+   "target_pct": 14.09,
+   "stop_pct": -7.12,
+   "atr_pct": 8.79,
    "market_blocked": false,
    "advisory_only": false
   }
@@ -110,7 +110,7 @@
    "entry": 335500,
    "target": 382500,
    "stop": 312000,
-   "atr_pct": 6.54,
+   "atr_pct": 6.55,
    "market_blocked": false
   },
   {
@@ -126,6 +126,18 @@
    "market_blocked": false
   },
   {
+   "code": "030530",
+   "name": "원익홀딩스",
+   "signal": "BUY",
+   "score": 86,
+   "close": 30750,
+   "entry": 30750,
+   "target": 35100,
+   "stop": 28550,
+   "atr_pct": 11.36,
+   "market_blocked": false
+  },
+  {
    "code": "053800",
    "name": "안랩",
    "signal": "BUY",
@@ -135,6 +147,18 @@
    "target": 194100,
    "stop": 158200,
    "atr_pct": 9.77,
+   "market_blocked": false
+  },
+  {
+   "code": "437730",
+   "name": "삼현",
+   "signal": "BUY",
+   "score": 85,
+   "close": 67400,
+   "entry": 67400,
+   "target": 76900,
+   "stop": 62600,
+   "atr_pct": 8.79,
    "market_blocked": false
   },
   {
@@ -150,30 +174,6 @@
    "market_blocked": false
   },
   {
-   "code": "030530",
-   "name": "원익홀딩스",
-   "signal": "BUY",
-   "score": 82,
-   "close": 30750,
-   "entry": 30750,
-   "target": 35100,
-   "stop": 28550,
-   "atr_pct": 11.24,
-   "market_blocked": false
-  },
-  {
-   "code": "437730",
-   "name": "삼현",
-   "signal": "BUY",
-   "score": 81,
-   "close": 67400,
-   "entry": 67400,
-   "target": 76900,
-   "stop": 62600,
-   "atr_pct": 8.67,
-   "market_blocked": false
-  },
-  {
    "code": "0039P0",
    "name": "매드업",
    "signal": "BUY",
@@ -182,7 +182,7 @@
    "entry": 9970,
    "target": 11370,
    "stop": 9270,
-   "atr_pct": 8.7,
+   "atr_pct": 8.76,
    "market_blocked": false
   },
   {
@@ -201,12 +201,12 @@
    "code": "007810",
    "name": "코리아써키트",
    "signal": "WATCH",
-   "score": 57,
+   "score": 62,
    "close": 79300,
    "entry": 79300,
    "target": 90500,
    "stop": 73700,
-   "atr_pct": 11.11,
+   "atr_pct": 11.22,
    "market_blocked": false
   },
   {
@@ -230,7 +230,7 @@
    "entry": 1291000,
    "target": 1472000,
    "stop": 1200000,
-   "atr_pct": 7.72,
+   "atr_pct": 7.8,
    "market_blocked": false
   },
   {
@@ -242,7 +242,7 @@
    "entry": 77200,
    "target": 88100,
    "stop": 71700,
-   "atr_pct": 8.61,
+   "atr_pct": 8.71,
    "market_blocked": false
   },
   {
@@ -290,7 +290,7 @@
    "entry": 195500,
    "target": 223000,
    "stop": 181800,
-   "atr_pct": 6.41,
+   "atr_pct": 6.46,
    "market_blocked": false
   },
   {
@@ -314,7 +314,7 @@
    "entry": 197200,
    "target": 225000,
    "stop": 183300,
-   "atr_pct": 8.34,
+   "atr_pct": 8.36,
    "market_blocked": false
   },
   {
@@ -350,7 +350,7 @@
    "entry": 48700,
    "target": 55600,
    "stop": 45250,
-   "atr_pct": 6.3,
+   "atr_pct": 6.42,
    "market_blocked": false
   },
   {
@@ -374,7 +374,7 @@
    "entry": 165500,
    "target": 188700,
    "stop": 153900,
-   "atr_pct": 10.15,
+   "atr_pct": 10.29,
    "market_blocked": false
   },
   {
@@ -398,7 +398,7 @@
    "entry": 72500,
    "target": 82700,
    "stop": 67400,
-   "atr_pct": 7.48,
+   "atr_pct": 7.54,
    "market_blocked": false
   },
   {
@@ -410,7 +410,7 @@
    "entry": 37200,
    "target": 42450,
    "stop": 34550,
-   "atr_pct": 8.69,
+   "atr_pct": 8.83,
    "market_blocked": false
   },
   {
@@ -422,7 +422,7 @@
    "entry": 189800,
    "target": 216500,
    "stop": 176500,
-   "atr_pct": 6.62,
+   "atr_pct": 6.65,
    "market_blocked": false
   },
   {
@@ -434,7 +434,7 @@
    "entry": 117600,
    "target": 134100,
    "stop": 109300,
-   "atr_pct": 9.65,
+   "atr_pct": 9.76,
    "market_blocked": false
   },
   {
@@ -458,7 +458,7 @@
    "entry": 84600,
    "target": 96500,
    "stop": 78600,
-   "atr_pct": 11.49,
+   "atr_pct": 11.68,
    "market_blocked": false
   },
   {
@@ -494,7 +494,7 @@
    "entry": 2330,
    "target": 2660,
    "stop": 2165,
-   "atr_pct": 7.67,
+   "atr_pct": 7.7,
    "market_blocked": false
   },
   {
@@ -516,9 +516,9 @@
    "score": 32,
    "close": 166200,
    "entry": 166200,
-   "target": 187900,
+   "target": 188000,
    "stop": 155300,
-   "atr_pct": 4.35,
+   "atr_pct": 4.36,
    "market_blocked": false
   }
  ]

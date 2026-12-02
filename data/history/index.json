@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T15:48:31+09:00",
+ "generated_at": "2026-12-02T20:18:35+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -1001,7 +1001,7 @@
      "stop": 312000,
      "target_pct": 14.01,
      "stop_pct": -7.0,
-     "atr_pct": 6.54,
+     "atr_pct": 6.55,
      "market_blocked": false,
      "advisory_only": false
     },
@@ -1023,6 +1023,23 @@
      "advisory_only": false
     },
     {
+     "code": "030530",
+     "name": "원익홀딩스",
+     "market": "KOSDAQ",
+     "close": 30750,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 86,
+     "entry": 30750,
+     "target": 35100,
+     "stop": 28550,
+     "target_pct": 14.15,
+     "stop_pct": -7.15,
+     "atr_pct": 11.36,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
      "code": "053800",
      "name": "안랩",
      "market": "KOSDAQ",
@@ -1040,36 +1057,19 @@
      "advisory_only": false
     },
     {
-     "code": "020560",
-     "name": "아시아나항공",
-     "market": "KOSPI",
-     "close": 8260,
-     "signal": "BUY",
-     "signal_label": "🟢 매수",
-     "score": 83,
-     "entry": 8260,
-     "target": 9420,
-     "stop": 7680,
-     "target_pct": 14.04,
-     "stop_pct": -7.02,
-     "atr_pct": 4.79,
-     "market_blocked": false,
-     "advisory_only": false
-    },
-    {
-     "code": "030530",
-     "name": "원익홀딩스",
+     "code": "437730",
+     "name": "삼현",
      "market": "KOSDAQ",
-     "close": 30750,
+     "close": 67400,
      "signal": "BUY",
      "signal_label": "🟢 매수",
-     "score": 82,
-     "entry": 30750,
-     "target": 35100,
-     "stop": 28550,
-     "target_pct": 14.15,
-     "stop_pct": -7.15,
-     "atr_pct": 11.24,
+     "score": 85,
+     "entry": 67400,
+     "target": 76900,
+     "stop": 62600,
+     "target_pct": 14.09,
+     "stop_pct": -7.12,
+     "atr_pct": 8.79,
      "market_blocked": false,
      "advisory_only": false
     }
