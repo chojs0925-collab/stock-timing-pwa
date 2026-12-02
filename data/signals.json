@@ -1,7 +1,7 @@
 {
  "app": "국장 매매 타이밍",
  "version": 1,
- "generated_at": "2026-12-02T15:48:31+09:00",
+ "generated_at": "2026-12-02T16:42:21+09:00",
  "market_date": "2026-12-02",
  "source": "네이버 금융 일봉 (fchart.stock.naver.com/sise.nhn)",
  "params": {
@@ -115,7 +115,10 @@
    "basis": "atr",
    "history_days": 160,
    "market_blocked": false,
-   "advisory_only": false
+   "advisory_only": false,
+   "after_price": 334000,
+   "after_change_pct": 2.14,
+   "after_status": "OPEN"
   },
   {
    "code": "068270",
@@ -151,7 +154,10 @@
    "basis": "atr",
    "history_days": 160,
    "market_blocked": false,
-   "advisory_only": false
+   "advisory_only": false,
+   "after_price": 221500,
+   "after_change_pct": -0.45,
+   "after_status": "OPEN"
   },
   {
    "code": "053800",
@@ -187,7 +193,10 @@
    "basis": "atr",
    "history_days": 160,
    "market_blocked": false,
-   "advisory_only": false
+   "advisory_only": false,
+   "after_price": null,
+   "after_change_pct": null,
+   "after_status": null
   },
   {
    "code": "020560",
@@ -223,7 +232,10 @@
    "basis": "atr",
    "history_days": 160,
    "market_blocked": false,
-   "advisory_only": false
+   "advisory_only": false,
+   "after_price": 8280,
+   "after_change_pct": -1.9,
+   "after_status": "OPEN"
   },
   {
    "code": "030530",
@@ -259,7 +271,10 @@
    "basis": "atr",
    "history_days": 160,
    "market_blocked": false,
-   "advisory_only": false
+   "advisory_only": false,
+   "after_price": null,
+   "after_change_pct": null,
+   "after_status": null
   }
  ],
  "stocks": [
@@ -296,7 +311,10 @@
    "stop_pct": -7.0,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 334000,
+   "after_change_pct": 2.14,
+   "after_status": "OPEN"
   },
   {
    "code": "068270",
@@ -331,7 +349,10 @@
    "stop_pct": -5.39,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 221500,
+   "after_change_pct": -0.45,
+   "after_status": "OPEN"
   },
   {
    "code": "053800",
@@ -366,7 +387,10 @@
    "stop_pct": -7.05,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": null,
+   "after_change_pct": null,
+   "after_status": null
   },
   {
    "code": "020560",
@@ -401,7 +425,10 @@
    "stop_pct": -7.02,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 8280,
+   "after_change_pct": -1.9,
+   "after_status": "OPEN"
   },
   {
    "code": "030530",
@@ -436,7 +463,10 @@
    "stop_pct": -7.15,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": null,
+   "after_change_pct": null,
+   "after_status": null
   },
   {
    "code": "437730",
@@ -471,7 +501,10 @@
    "stop_pct": -7.12,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 66800,
+   "after_change_pct": -1.91,
+   "after_status": "OPEN"
   },
   {
    "code": "0039P0",
@@ -506,7 +539,10 @@
    "stop_pct": -7.02,
    "basis": "atr",
    "history_days": 105,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": null,
+   "after_change_pct": null,
+   "after_status": null
   },
   {
    "code": "263860",
@@ -541,7 +577,10 @@
    "stop_pct": -7.04,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": null,
+   "after_change_pct": null,
+   "after_status": null
   },
   {
    "code": "007810",
@@ -576,7 +615,10 @@
    "stop_pct": -7.06,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 78700,
+   "after_change_pct": -0.63,
+   "after_status": "OPEN"
   },
   {
    "code": "000270",
@@ -613,7 +655,10 @@
    "stop_pct": -6.72,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 97800,
+   "after_change_pct": -0.91,
+   "after_status": "OPEN"
   },
   {
    "code": "000660",
@@ -650,7 +695,10 @@
    "stop_pct": -7.05,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 1287000,
+   "after_change_pct": 2.14,
+   "after_status": "OPEN"
   },
   {
    "code": "000990",
@@ -687,7 +735,10 @@
    "stop_pct": -7.12,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 76600,
+   "after_change_pct": 1.19,
+   "after_status": "OPEN"
   },
   {
    "code": "001510",
@@ -724,7 +775,10 @@
    "stop_pct": -7.02,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": null,
+   "after_change_pct": null,
+   "after_status": null
   },
   {
    "code": "004170",
@@ -761,7 +815,10 @@
    "stop_pct": -7.1,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 259000,
+   "after_change_pct": 0.0,
+   "after_status": "OPEN"
   },
   {
    "code": "005380",
@@ -798,7 +855,10 @@
    "stop_pct": -7.13,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 271500,
+   "after_change_pct": -3.04,
+   "after_status": "OPEN"
   },
   {
    "code": "005930",
@@ -835,7 +895,10 @@
    "stop_pct": -7.01,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 194700,
+   "after_change_pct": 0.78,
+   "after_status": "OPEN"
   },
   {
    "code": "009150",
@@ -872,7 +935,10 @@
    "stop_pct": -7.04,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 992000,
+   "after_change_pct": 5.42,
+   "after_status": "OPEN"
   },
   {
    "code": "010060",
@@ -909,7 +975,10 @@
    "stop_pct": -7.05,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 197200,
+   "after_change_pct": 1.86,
+   "after_status": "OPEN"
   },
   {
    "code": "010170",
@@ -946,7 +1015,10 @@
    "stop_pct": -7.01,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": null,
+   "after_change_pct": null,
+   "after_status": null
   },
   {
    "code": "012450",
@@ -983,7 +1055,10 @@
    "stop_pct": -7.05,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 693000,
+   "after_change_pct": 0.58,
+   "after_status": "OPEN"
   },
   {
    "code": "034020",
@@ -1020,7 +1095,10 @@
    "stop_pct": -7.08,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 48450,
+   "after_change_pct": -0.1,
+   "after_status": "OPEN"
   },
   {
    "code": "035720",
@@ -1057,7 +1135,10 @@
    "stop_pct": -6.22,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": null,
+   "after_change_pct": null,
+   "after_status": null
   },
   {
    "code": "036930",
@@ -1094,7 +1175,10 @@
    "stop_pct": -7.01,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": null,
+   "after_change_pct": null,
+   "after_status": null
   },
   {
    "code": "062040",
@@ -1131,7 +1215,10 @@
    "stop_pct": -7.03,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 140900,
+   "after_change_pct": 9.48,
+   "after_status": "OPEN"
   },
   {
    "code": "086520",
@@ -1168,7 +1255,10 @@
    "stop_pct": -7.03,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 72600,
+   "after_change_pct": -1.76,
+   "after_status": "OPEN"
   },
   {
    "code": "089030",
@@ -1205,7 +1295,10 @@
    "stop_pct": -7.12,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": null,
+   "after_change_pct": null,
+   "after_status": null
   },
   {
    "code": "196170",
@@ -1242,7 +1335,10 @@
    "stop_pct": -7.01,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 189300,
+   "after_change_pct": -0.79,
+   "after_status": "OPEN"
   },
   {
    "code": "222800",
@@ -1279,7 +1375,10 @@
    "stop_pct": -7.06,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 117100,
+   "after_change_pct": 2.99,
+   "after_status": "OPEN"
   },
   {
    "code": "247540",
@@ -1316,7 +1415,10 @@
    "stop_pct": -7.0,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 91400,
+   "after_change_pct": -1.93,
+   "after_status": "OPEN"
   },
   {
    "code": "353200",
@@ -1353,7 +1455,10 @@
    "stop_pct": -7.09,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": null,
+   "after_change_pct": null,
+   "after_status": null
   },
   {
    "code": "373220",
@@ -1390,7 +1495,10 @@
    "stop_pct": -7.04,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 319000,
+   "after_change_pct": -1.09,
+   "after_status": "OPEN"
   },
   {
    "code": "403870",
@@ -1427,7 +1535,10 @@
    "stop_pct": -7.09,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": null,
+   "after_change_pct": null,
+   "after_status": null
   },
   {
    "code": "475040",
@@ -1464,7 +1575,10 @@
    "stop_pct": -7.08,
    "basis": "atr",
    "history_days": 106,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": null,
+   "after_change_pct": null,
+   "after_status": null
   },
   {
    "code": "105560",
@@ -1501,7 +1615,10 @@
    "stop_pct": -6.0,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 148300,
+   "after_change_pct": -1.2,
+   "after_status": "OPEN"
   },
   {
    "code": "035420",
@@ -1538,8 +1655,15 @@
    "stop_pct": -6.56,
    "basis": "atr",
    "history_days": 160,
-   "market_blocked": false
+   "market_blocked": false,
+   "after_price": 165800,
+   "after_change_pct": 0.73,
+   "after_status": "OPEN"
   }
  ],
- "errors": []
+ "errors": [],
+ "quote_session": {
+  "mode": "after",
+  "updated_at": "2026-12-02T16:42:21+09:00"
+ }
 }

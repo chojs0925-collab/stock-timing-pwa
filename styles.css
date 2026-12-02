@@ -594,6 +594,65 @@ main { flex: 1; }
 
 .hidden { display: none !important; }
 
+/* ------------------------------------------------ 정규 / 애프터 금액 구분 */
+.px-tag {
+  font-size: 9.5px; font-weight: 700; letter-spacing: .02em; line-height: 1.5;
+  padding: 1px 6px; border-radius: 6px; white-space: nowrap;
+  border: 1px solid var(--line); background: #0F171F; color: var(--muted);
+}
+.px-tag.reg { color: #A7B7C8; }
+.px-tag.aft { color: #8FB4FF; border-color: rgba(111, 168, 255, .32); background: rgba(111, 168, 255, .1); }
+.after-chip {
+  font-size: 9.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+}
+.after-chip.open { color: var(--green); background: var(--green-dim); border: 1px solid rgba(61, 220, 151, .32); }
+.after-chip.closed { color: var(--muted); background: var(--card-2); border: 1px solid var(--line); }
+
+/* 픽 카드 */
+.pick-price { flex-direction: column; align-items: stretch; gap: 0; }
+.pp-main { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.px-after { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+.px-after b { font-size: 15px; font-weight: 700; letter-spacing: -.2px; }
+.px-after .won { font-size: 11.5px; color: var(--muted); }
+.px-after .chg { font-size: 11.5px; }
+
+/* 반등 관찰 카드 */
+.rb-after { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); white-space: normal; }
+.rb-after .chg { display: inline; font-size: 11px; }
+.rb-after em { font-style: normal; }
+
+/* 전체 종목 리스트 */
+.row-right .rr-line { display: flex; align-items: baseline; justify-content: flex-end; gap: 4px; }
+.row-right .rr-line b { font-size: 13px; }
+.row-right .rr-line .chg { display: inline; font-size: 10.5px; margin-top: 0; }
+.row-right .rr-line.aft { margin-top: 2px; }
+.row-right .rr-line.aft b { font-size: 12.5px; color: #C9D6E4; }
+
+/* 내 종목 */
+.total-after {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 9px;
+  padding: 7px 10px; border-radius: 12px; font-size: 11.5px; color: #C8D4E1;
+  background: rgba(111, 168, 255, .08); border: 1px solid rgba(111, 168, 255, .22);
+}
+.total-after b { font-size: 13px; }
+.total-after em { font-style: normal; color: var(--muted); }
+.hold-after {
+  display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap;
+  margin-top: 7px; font-size: 11.5px; color: var(--muted);
+}
+.hold-after b { font-size: 13px; color: #D6E2EF; }
+.hold-after .won { margin-right: 2px; }
+.hold-after em { font-style: normal; flex-basis: 100%; font-size: 10.5px; color: var(--muted-2); }
+
+/* 상세 시트 */
+.sheet-price { flex-direction: column; align-items: stretch; gap: 0; }
+.sp-line { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.sp-line.aft { margin-top: 4px; }
+.sp-line.aft b { font-size: 19px; }
+.sp-line.aft .won { font-size: 12px; color: var(--muted); }
+.sp-line.aft .chg { font-size: 12px; }
+.sheet-after-note { margin-top: 7px; font-size: 11px; color: var(--muted-2); line-height: 1.5; }
+
 @media (min-width: 481px) {
   body { background: #080B0F; }
   .app { background: var(--bg); box-shadow: 0 0 60px rgba(0, 0, 0, .6); }

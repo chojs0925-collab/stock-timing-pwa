@@ -32,6 +32,32 @@ const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => (
 const signalClass = (signal) => ({ BUY: 'buy', WATCH: 'watch', SELL: 'sell' }[signal] || 'na');
 const pnlClass = (v) => (v > 0 ? 'up' : v < 0 ? 'down' : 'flat');
 
+/* -------------------------------------- 정규장·애프터마켓 금액 구분
+ * signals.json 은 정규장 금액(close·change_pct)과 애프터마켓 금액
+ * (after_price·after_change_pct·after_status)을 따로 담는다.
+ * after_price 가 없으면 기존처럼 정규장 금액만 보여준다.
+ */
+const hasAfter = (s) => Number(s?.after_price) > 0;
+const afterOpen = (s) => hasAfter(s) && s.after_status === 'OPEN';
+function afterState(s) {
+  return s.after_status === 'OPEN'
+    ? { k: 'open', t: '진행중' }
+    : { k: 'closed', t: '마감' };
+}
+const afterChip = (s) => {
+  const st = afterState(s);
+  return `<span class="after-chip ${st.k}">${st.t}</span>`;
+};
+const afterLine = (s, big = false) => {
+  if (!hasAfter(s)) return '';
+  return `<div class="px-after${big ? ' big' : ''}">
+      <span class="px-tag aft">애프터</span>
+      <b>${fmt(s.after_price)}</b><span class="won">원</span>
+      <span class="chg ${pnlClass(s.after_change_pct)}">${fmtPct(s.after_change_pct)}</span>
+      ${afterChip(s)}
+    </div>`;
+};
+
 /* 지수 5일선 상태 — analyze.py index_summary() 의 allow_new_buy */
 function marketInfo(market) {
   const idx = state.data?.index || {};
@@ -281,7 +307,8 @@ function renderHeader() {
   const updated = new Date(state.data.generated_at);
   const hh = String(updated.getHours()).padStart(2, '0');
   const mm = String(updated.getMinutes()).padStart(2, '0');
-  $('#marketDate').textContent = `기준일 ${fmtDateLabel(state.data.market_date)} · ${hh}:${mm} 갱신`;
+  const liveAfter = (state.data.stocks || []).some(afterOpen);
+  $('#marketDate').textContent = `기준일 ${fmtDateLabel(state.data.market_date)} · ${hh}:${mm} 갱신${liveAfter ? ' · 애프터마켓 진행 중' : ''}`;
 }
 
 function renderMarketCard() {
@@ -364,12 +391,16 @@ function pickCard(s) {
     </div>
     ${blockedFlag}
     <div class="pick-price">
-      <b>${fmt(s.close)}</b><span class="won">원</span>
-      <span class="chg ${chg}">${fmtPct(s.change_pct)}</span>
-      <div class="score-wrap">
-        <div class="score-bar"><i style="width:${s.score}%; background:${s.signal === 'BUY' ? 'var(--green)' : s.signal === 'WATCH' ? 'var(--amber)' : 'var(--red)'}"></i></div>
-        <span class="score-num"><b>${s.score}</b>점</span>
+      <div class="pp-main">
+        ${hasAfter(s) ? '<span class="px-tag reg">정규</span>' : ''}
+        <b>${fmt(s.close)}</b><span class="won">원</span>
+        <span class="chg ${chg}">${fmtPct(s.change_pct)}</span>
+        <div class="score-wrap">
+          <div class="score-bar"><i style="width:${s.score}%; background:${s.signal === 'BUY' ? 'var(--green)' : s.signal === 'WATCH' ? 'var(--amber)' : 'var(--red)'}"></i></div>
+          <span class="score-num"><b>${s.score}</b>점</span>
+        </div>
       </div>
+      ${afterLine(s)}
     </div>
     <div class="price-grid">
       <div><span>진입가</span><b>${fmt(s.entry)}</b></div>
@@ -423,8 +454,10 @@ function reboundCard(s) {
         <div class="rb-meta">${s.code} · ${escapeHtml(s.market)}</div>
       </div>
       <div class="rb-price">
+        ${hasAfter(s) ? '<span class="px-tag reg">정규</span>' : ''}
         <b>${fmt(s.close)}</b><span class="won">원</span>
         <span class="chg ${chg}">${fmtPct(s.change_pct)}</span>
+        ${hasAfter(s) ? `<span class="rb-after"><span class="px-tag aft">애프터</span> ${fmt(s.after_price)}원 <em class="chg ${pnlClass(s.after_change_pct)}">${fmtPct(s.after_change_pct)}</em> ${afterChip(s)}</span>` : ''}
       </div>
     </div>
     <div class="rb-row">
@@ -466,7 +499,10 @@ function renderAllList() {
         <div class="row-sub">RSI ${s.rsi14} · 거래량 ${s.vol_ratio}배 · 고점대비 ${fmtPct(s.drawdown_from_high20, 1)}</div>
       </div>
       <div class="row-score">${s.score}점</div>
-      <div class="row-right"><b>${fmt(s.close)}</b><span class="chg ${chg}">${fmtPct(s.change_pct)}</span></div>
+      <div class="row-right">
+        <div class="rr-line">${hasAfter(s) ? '<span class="px-tag reg">정규</span>' : ''}<b>${fmt(s.close)}</b><span class="chg ${chg}">${fmtPct(s.change_pct)}</span></div>
+        ${hasAfter(s) ? `<div class="rr-line aft"><span class="px-tag aft">애프터</span><b>${fmt(s.after_price)}</b><span class="chg ${pnlClass(s.after_change_pct)}">${fmtPct(s.after_change_pct)}</span></div>` : ''}
+      </div>
     </div>`;
   }).join('');
   $$('#allList [data-code]').forEach((el) => el.addEventListener('click', () => openSheet(el.dataset.code)));
@@ -495,6 +531,7 @@ function exitInfo(h, close) {
 function holdingView(h) {
   const stock = state.stockMap.get(h.code);
   const close = stock?.close ?? h.avg_price;
+  const afterPx = stock && hasAfter(stock) ? Number(stock.after_price) : null;
   const value = close * h.qty;
   const cost = h.avg_price * h.qty;
   const pnl = value - cost;
@@ -522,7 +559,7 @@ function holdingView(h) {
     <div class="hold-top">
       <div>
         <div class="hold-name">${escapeHtml(h.name)}</div>
-        <div class="hold-meta">${h.qty}주 · 평균 ${fmt(h.avg_price)}원 · 현재 ${fmt(close)}원</div>
+        <div class="hold-meta">${h.qty}주 · 평균 ${fmt(h.avg_price)}원 · ${afterPx !== null ? '정규' : '현재'} ${fmt(close)}원</div>
       </div>
       <div class="hold-tags">
         ${exit.badge}
@@ -533,6 +570,12 @@ function holdingView(h) {
       <b>${fmt(value)}원</b>
       <span class="pnl ${pnlClass(pnl)}">${pnl >= 0 ? '+' : ''}${fmt(pnl)}원 (${fmtPct(pnlPct, 1)})</span>
     </div>
+    ${afterPx !== null ? `<div class="hold-after">
+      <span class="px-tag aft">애프터</span><b>${fmt(afterPx)}</b><span class="won">원</span>
+      <span class="chg ${pnlClass(stock.after_change_pct)}">${fmtPct(stock.after_change_pct)}</span>
+      ${afterChip(stock)}
+      <em>애프터 기준 평가 ${fmt(afterPx * h.qty)}원 (${(afterPx - h.avg_price) * h.qty >= 0 ? '+' : ''}${fmt((afterPx - h.avg_price) * h.qty)}원)</em>
+    </div>` : ''}
     ${exit.line}
     ${range}
     ${targetDist !== null ? `<div class="hold-meta" style="margin-top:8px">목표까지 ${fmtPct(targetDist, 1)} · 손절까지 ${fmtPct(stopDist, 1)}</div>` : ''}
@@ -545,16 +588,31 @@ function holdingView(h) {
 }
 
 function renderHoldings() {
+  const afterOf = (h) => {
+    const stock = state.stockMap.get(h.code);
+    return stock && hasAfter(stock) ? Number(stock.after_price) : null;
+  };
   const totalValue = state.holdings.reduce((acc, h) => acc + (state.stockMap.get(h.code)?.close ?? h.avg_price) * h.qty, 0);
   const totalCost = state.holdings.reduce((acc, h) => acc + h.avg_price * h.qty, 0);
   const pnl = totalValue - totalCost;
   const pnlPct = totalCost ? (pnl / totalCost) * 100 : 0;
   const winners = state.holdings.filter((h) => (state.stockMap.get(h.code)?.close ?? h.avg_price) > h.avg_price).length;
+  // 애프터마켓 시세가 있는 종목이 하나라도 있으면 애프터 기준 평가금액을 참고로 같이 보여준다.
+  const afterValue = state.holdings.reduce((acc, h) => {
+    const a = afterOf(h);
+    return acc + (a !== null ? a : (state.stockMap.get(h.code)?.close ?? h.avg_price)) * h.qty;
+  }, 0);
+  const anyAfter = state.holdings.some((h) => afterOf(h) !== null);
+  const afterPnl = afterValue - totalCost;
+  const afterDiff = afterValue - totalValue;
 
   $('#holdSummary').innerHTML = `
-    <div class="total-label">내 계좌 평가금액</div>
+    <div class="total-label">내 계좌 평가금액 · 정규장 종가 기준</div>
     <div class="total-value">${fmt(totalValue)}원</div>
     <div class="total-pnl ${pnlClass(pnl)}">${pnl >= 0 ? '+' : ''}${fmt(pnl)}원 (${fmtPct(pnlPct, 1)})</div>
+    ${anyAfter ? `<div class="total-after"><span class="px-tag aft">애프터</span> 애프터마켓 기준 <b>${fmt(afterValue)}원</b>
+      <span class="chg ${pnlClass(afterDiff)}">${afterDiff >= 0 ? '+' : ''}${fmt(afterDiff)}원</span>
+      <em>수익 ${afterPnl >= 0 ? '+' : ''}${fmt(afterPnl)}원</em></div>` : ''}
     <div class="total-grid">
       <div><span>매입금액</span><b>${fmt(totalCost)}원</b></div>
       <div><span>보유 종목</span><b>${state.holdings.length}개</b></div>
@@ -627,6 +685,7 @@ function renderDataNotes() {
   const p = state.data.params || {};
   const notes = [
     `신호는 ${fmtDateLabel(state.data.market_date)} 종가 기준 일봉으로 계산했습니다. 장중 실시간 가격은 새로고침 때 반영돼요.`,
+    '정규장 금액(정규)과 애프터마켓 금액(애프터)을 따로 표시합니다. 장 마감 뒤 일봉 종가가 시간외·애프터마켓 체결가로 덮이지 않도록 정규장 종가는 15:40 기준으로 고정하고, 애프터마켓(넥스트레이드, 15:40~20:00) 금액만 따로 갱신해요.',
     `손절·목표는 종목별 14일 변동성(ATR)으로 정합니다. 손절 = 1.5×ATR14(3.5~7.0%), 목표 = 손절의 2배(7~14%), 수익 +3%에 닿으면 손절선을 본전(진입가)으로 옮깁니다.`,
     `코스피·코스닥 지수가 각각 5일선 아래면 그 시장 종목은 매수 조건을 채워도 🟡 관망으로 내려 “신규 매수 보류”로 표시합니다.`,
     `수수료는 삼성증권 평생혜택 비대면 ${(p.fee_presets?.benefit?.rate * 100 || 0.00364).toFixed(5)}%, 일반 온라인 ${(p.fee_presets?.standard?.rate * 100 || 0.015).toFixed(3)}% 중 선택해 계산합니다.`,
@@ -769,10 +828,19 @@ function openSheet(code) {
     </div>
 
     <div class="sheet-price">
-      <b>${fmt(stock.close)}</b><span class="won">원</span>
-      <span class="chg ${chg}">${fmtPct(stock.change_pct)}</span>
-      <span class="pill ${cls}" style="margin-left:auto">${stock.signal_label}</span>
+      <div class="sp-line">
+        ${hasAfter(stock) ? '<span class="px-tag reg">정규</span>' : ''}
+        <b>${fmt(stock.close)}</b><span class="won">원</span>
+        <span class="chg ${chg}">${fmtPct(stock.change_pct)}</span>
+        <span class="pill ${cls}" style="margin-left:auto">${stock.signal_label}</span>
+      </div>
+      ${hasAfter(stock) ? `<div class="sp-line aft">
+        <span class="px-tag aft">애프터</span><b>${fmt(stock.after_price)}</b><span class="won">원</span>
+        <span class="chg ${pnlClass(stock.after_change_pct)}">${fmtPct(stock.after_change_pct)}</span>
+        ${afterChip(stock)}
+      </div>` : ''}
     </div>
+    ${hasAfter(stock) ? '<p class="sheet-after-note">정규장 종가는 그대로 두고, 애프터마켓(넥스트레이드) 금액을 따로 표시해요. 주문 계산·목표·손절은 정규장 종가 기준입니다.</p>' : ''}
     <p class="sheet-reason">${escapeHtml(stock.reason)}</p>
 
     <div class="metric-chips">

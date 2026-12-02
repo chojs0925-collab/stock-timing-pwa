@@ -18,7 +18,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, time as dtime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -56,6 +56,32 @@ def save_raw(code: str, payload: dict) -> None:
     os.makedirs(RAW, exist_ok=True)
     with open(os.path.join(RAW, f"{code}.json"), "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
+
+
+# 장 마감(15:30) 뒤에는 네이버 일봉의 당일 종가가 시간외·애프터마켓 체결가로 덮여
+# 내려올 수 있다. 그 뒤 재실행할 때는 이미 저장된 같은 날 정규장 종가를 보존한다.
+REGULAR_CLOSE_AT = dtime(15, 30)
+
+
+def load_previous_signals() -> dict | None:
+    path = os.path.join(DATA, "signals.json")
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def parse_iso(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(value))
+    except ValueError:
+        return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
 def build_catalog() -> list[dict]:
@@ -186,6 +212,19 @@ def main() -> int:
     errors: list[dict] = []
     market_date = ""
 
+    # 직전 signals.json — 정규장 종가 보존과 애프터마켓 값 승계에 쓴다.
+    prev = load_previous_signals()
+    prev_by_code = {s["code"]: s for s in (prev.get("stocks") or []) if s.get("code")} if prev else {}
+    prev_market_date = (prev or {}).get("market_date")
+    now_kst = naver.now_kst()
+    prev_gen = parse_iso((prev or {}).get("generated_at"))
+    prev_is_today = bool(prev_gen and prev_gen.astimezone(naver.KST).date() == now_kst.date())
+    # 15:30 이후에 만들어진 같은 날 스냅샷이면 그 close 는 이미 정규장 종가다.
+    prev_has_regular_close = bool(
+        prev_is_today and prev_gen.time() >= REGULAR_CLOSE_AT
+    )
+    preserved_close = 0
+
     # 지수 5일선 상태를 먼저 구해 두어야 종목별 신규 매수 차단을 적용할 수 있다.
     indexes: dict[str, dict] = {}
     for sym, key in (("KOSPI", "kospi"), ("KOSDAQ", "kosdaq")):
@@ -218,6 +257,20 @@ def main() -> int:
             errors.append({"code": code, "name": item["name"], "error": "데이터 없음"})
             continue
 
+        last_date = rows[-1]["date"]
+        prev_item = prev_by_code.get(code)
+        if (
+            prev_has_regular_close
+            and last_date == prev_market_date
+            and prev_item
+            and prev_item.get("close")
+        ):
+            # 당일 일봉 종가가 시간외·애프터마켓 체결가로 덮였을 수 있으므로
+            # 저장해 둔 정규장 종가로 되돌린 뒤 지표·신호를 계산한다.
+            rows = [dict(r) for r in rows]
+            rows[-1]["close"] = float(prev_item["close"])
+            preserved_close += 1
+
         try:
             result = evaluate(rows)  # 손절·목표는 14일 ATR 변동성 기준
         except Exception as exc:
@@ -237,9 +290,21 @@ def main() -> int:
             result["flags"] = list(result.get("flags", [])) + ["지수5일선하회"]
             result["blocked_from"] = "BUY"
 
-        last_date = rows[-1]["date"]
         if last_date > market_date:
             market_date = last_date
+        # 애프터마켓 금액은 정규장 close/change_pct와 절대 섞지 않는다.
+        after_fields = {"after_price": None, "after_change_pct": None, "after_status": None}
+        if (
+            prev_is_today
+            and last_date == prev_market_date
+            and prev_item
+            and prev_item.get("after_price")
+        ):
+            after_fields = {
+                "after_price": prev_item.get("after_price"),
+                "after_change_pct": prev_item.get("after_change_pct"),
+                "after_status": prev_item.get("after_status") or "CLOSE",
+            }
         stocks.append({
             "code": code,
             "name": item.get("name") or fetched_name or code,
@@ -247,6 +312,7 @@ def main() -> int:
             "sector": item.get("sector", ""),
             "date": last_date,
             **result,
+            **after_fields,
         })
         print(
             f"[{i:2d}/{len(universe)}] {item['name']:<12} {result['close']:>9,}원 "
@@ -295,6 +361,9 @@ def main() -> int:
             "sector": s.get("sector", ""),
             "close": s["close"],
             "change_pct": s["change_pct"],
+            "after_price": s.get("after_price"),
+            "after_change_pct": s.get("after_change_pct"),
+            "after_status": s.get("after_status"),
             "ret5": s["ret5"],
             "rsi14": s["rsi14"],
             "deep_rebound": bool(s["ret5"] is not None and s["ret5"] <= DEEP_REBOUND_RET5_MAX),
@@ -356,6 +425,7 @@ def main() -> int:
         "picks": picks,
         "stocks": stocks,
         "errors": errors,
+        "regular_close_preserved": preserved_close,
     }
 
     with open(os.path.join(DATA, "signals.json"), "w", encoding="utf-8") as f:
