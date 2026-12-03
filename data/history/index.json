@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T07:25:43+09:00",
+ "generated_at": "2026-12-03T15:45:03+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -1070,6 +1070,96 @@
      "target_pct": 14.04,
      "stop_pct": -7.02,
      "atr_pct": 4.79,
+     "market_blocked": false,
+     "advisory_only": false
+    }
+   ]
+  },
+  {
+   "market_date": "2026-12-03",
+   "picks": [
+    {
+     "code": "068270",
+     "name": "셀트리온",
+     "market": "KOSPI",
+     "close": 219000,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 96,
+     "entry": 219000,
+     "target": 243500,
+     "stop": 206500,
+     "target_pct": 11.19,
+     "stop_pct": -5.71,
+     "atr_pct": 3.7,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "192820",
+     "name": "코스맥스",
+     "market": "KOSPI",
+     "close": 334500,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 91,
+     "entry": 334500,
+     "target": 381500,
+     "stop": 311000,
+     "target_pct": 14.05,
+     "stop_pct": -7.03,
+     "atr_pct": 6.46,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "010170",
+     "name": "대한광통신",
+     "market": "KOSDAQ",
+     "close": 14670,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 87,
+     "entry": 14670,
+     "target": 16730,
+     "stop": 13640,
+     "target_pct": 14.04,
+     "stop_pct": -7.02,
+     "atr_pct": 7.16,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "020560",
+     "name": "아시아나항공",
+     "market": "KOSPI",
+     "close": 8360,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 86,
+     "entry": 8360,
+     "target": 9520,
+     "stop": 7780,
+     "target_pct": 13.88,
+     "stop_pct": -6.94,
+     "atr_pct": 4.59,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "263860",
+     "name": "지니언스",
+     "market": "KOSDAQ",
+     "close": 49550,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 86,
+     "entry": 49550,
+     "target": 56500,
+     "stop": 46050,
+     "target_pct": 14.03,
+     "stop_pct": -7.06,
+     "atr_pct": 10.48,
      "market_blocked": false,
      "advisory_only": false
     }
