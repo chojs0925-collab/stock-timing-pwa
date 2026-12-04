@@ -1,7 +1,7 @@
 {
- "run_at": "2026-11-27T15:45:37+09:00",
+ "run_at": "2026-12-04T15:44:27+09:00",
  "mode": "rotate",
- "ref_date": "2026-11-27",
+ "ref_date": "2026-12-04",
  "dry_run": false,
  "total": 35,
  "bucket_quota": {
@@ -12,19 +12,45 @@
  },
  "added": [
   {
-   "code": "403870",
-   "name": "HPSP",
-   "market": "KOSDAQ",
-   "bucket": "KOSDAQ_M",
-   "liq20_eok": 648.6
+   "code": "402340",
+   "name": "SK스퀘어",
+   "market": "KOSPI",
+   "bucket": "KOSPI_L",
+   "liq20_eok": 4787.4
+  },
+  {
+   "code": "006340",
+   "name": "대원전선",
+   "market": "KOSPI",
+   "bucket": "KOSPI_M",
+   "liq20_eok": 443.7
+  },
+  {
+   "code": "006360",
+   "name": "GS건설",
+   "market": "KOSPI",
+   "bucket": "KOSPI_M",
+   "liq20_eok": 374.2
   }
  ],
  "removed": [
   {
-   "code": "277810",
-   "name": "레인보우로보틱스",
-   "market": "KOSDAQ",
-   "bucket": "KOSDAQ_L"
+   "code": "012450",
+   "name": "한화에어로스페이스",
+   "market": "KOSPI",
+   "bucket": "KOSPI_L"
+  },
+  {
+   "code": "000270",
+   "name": "기아",
+   "market": "KOSPI",
+   "bucket": "KOSPI_L"
+  },
+  {
+   "code": "062040",
+   "name": "산일전기",
+   "market": "KOSPI",
+   "bucket": "KOSPI_M"
   }
  ],
  "pinned": [
@@ -34,10 +60,9 @@
   "001510",
   "020560",
   "247540",
-  "010170",
   "437730",
-  "089030",
   "0039P0",
+  "089030",
   "475040"
  ],
  "skipped": [
@@ -52,13 +77,13 @@
    "reason": "리츠/펀드"
   },
   {
-   "code": "360750",
-   "name": "TIGER 미국S&P500",
+   "code": "069500",
+   "name": "KODEX 200",
    "reason": "ETF/ETN"
   },
   {
-   "code": "069500",
-   "name": "KODEX 200",
+   "code": "360750",
+   "name": "TIGER 미국S&P500",
    "reason": "ETF/ETN"
   },
   {
@@ -87,13 +112,13 @@
    "reason": "ETF/ETN"
   },
   {
-   "code": "459580",
-   "name": "KODEX CD금리액티브(합성)",
+   "code": "396500",
+   "name": "TIGER 반도체TOP10",
    "reason": "ETF/ETN"
   },
   {
-   "code": "396500",
-   "name": "TIGER 반도체TOP10",
+   "code": "459580",
+   "name": "KODEX CD금리액티브(합성)",
    "reason": "ETF/ETN"
   },
   {
@@ -112,13 +137,13 @@
    "reason": "ETF/ETN"
   },
   {
-   "code": "458730",
-   "name": "TIGER 미국배당다우존스",
+   "code": "229200",
+   "name": "KODEX 코스닥150",
    "reason": "ETF/ETN"
   },
   {
-   "code": "229200",
-   "name": "KODEX 코스닥150",
+   "code": "458730",
+   "name": "TIGER 미국배당다우존스",
    "reason": "ETF/ETN"
   },
   {
@@ -137,33 +162,8 @@
    "reason": "ETF/ETN"
   },
   {
-   "code": "357870",
-   "name": "TIGER CD금리투자KIS(합성)",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "360200",
-   "name": "ACE 미국S&P500",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "091160",
-   "name": "KODEX 반도체",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "233740",
-   "name": "KODEX 코스닥150레버리지",
-   "reason": "ETF/ETN"
-  },
-  {
    "code": "0167A0",
    "name": "SOL AI반도체TOP2플러스",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "455890",
-   "name": "RISE 머니마켓액티브",
    "reason": "ETF/ETN"
   },
   {
@@ -172,13 +172,23 @@
    "reason": "ETF/ETN"
   },
   {
+   "code": "091160",
+   "name": "KODEX 반도체",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "357870",
+   "name": "TIGER CD금리투자KIS(합성)",
+   "reason": "ETF/ETN"
+  },
+  {
    "code": "423160",
    "name": "KODEX KOFR금리액티브(합성)",
    "reason": "ETF/ETN"
   },
   {
-   "code": "381170",
-   "name": "TIGER 미국테크TOP10 INDXX",
+   "code": "360200",
+   "name": "ACE 미국S&P500",
    "reason": "ETF/ETN"
   },
   {
@@ -187,13 +197,23 @@
    "reason": "ETF/ETN"
   },
   {
-   "code": "411060",
-   "name": "ACE KRX금현물",
+   "code": "148020",
+   "name": "RISE 200",
    "reason": "ETF/ETN"
   },
   {
-   "code": "367380",
-   "name": "ACE 미국나스닥100",
+   "code": "455890",
+   "name": "RISE 머니마켓액티브",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "381170",
+   "name": "TIGER 미국테크TOP10 INDXX",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "233740",
+   "name": "KODEX 코스닥150레버리지",
    "reason": "ETF/ETN"
   },
   {
@@ -202,13 +222,23 @@
    "reason": "우선주"
   },
   {
-   "code": "148020",
-   "name": "RISE 200",
+   "code": "367380",
+   "name": "ACE 미국나스닥100",
    "reason": "ETF/ETN"
   },
   {
    "code": "273130",
    "name": "KODEX 종합채권(AA-이상)액티브",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "411060",
+   "name": "ACE KRX금현물",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "395160",
+   "name": "KODEX AI반도체TOP2플러스",
    "reason": "ETF/ETN"
   },
   {
@@ -222,13 +252,13 @@
    "reason": "ETF/ETN"
   },
   {
-   "code": "395160",
-   "name": "KODEX AI반도체TOP2플러스",
+   "code": "486290",
+   "name": "TIGER 미국나스닥100타겟데일리커버드콜",
    "reason": "ETF/ETN"
   },
   {
-   "code": "486290",
-   "name": "TIGER 미국나스닥100타겟데일리커버드콜",
+   "code": "395270",
+   "name": "HANARO Fn K-반도체",
    "reason": "ETF/ETN"
   },
   {
@@ -242,13 +272,13 @@
    "reason": "ETF/ETN"
   },
   {
-   "code": "449170",
-   "name": "TIGER KOFR금리액티브(합성)",
+   "code": "487240",
+   "name": "KODEX AI전력핵심설비",
    "reason": "ETF/ETN"
   },
   {
-   "code": "395270",
-   "name": "HANARO Fn K-반도체",
+   "code": "449170",
+   "name": "TIGER KOFR금리액티브(합성)",
    "reason": "ETF/ETN"
   },
   {
@@ -267,33 +297,8 @@
    "reason": "ETF/ETN"
   },
   {
-   "code": "487240",
-   "name": "KODEX AI전력핵심설비",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "214980",
-   "name": "KODEX 단기채권PLUS",
-   "reason": "ETF/ETN"
-  },
-  {
    "code": "278540",
    "name": "KODEX MSCI Korea TR",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "441640",
-   "name": "KODEX 미국배당커버드콜액티브",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "477080",
-   "name": "RISE CD금리액티브(합성)",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "284430",
-   "name": "KODEX 200미국채혼합50",
    "reason": "ETF/ETN"
   },
   {
@@ -302,13 +307,28 @@
    "reason": "ETF/ETN"
   },
   {
-   "code": "610063",
-   "name": "메리츠 KIS CD금리투자 ETN",
+   "code": "214980",
+   "name": "KODEX 단기채권PLUS",
    "reason": "ETF/ETN"
   },
   {
-   "code": "305720",
-   "name": "KODEX 2차전지산업",
+   "code": "284430",
+   "name": "KODEX 200미국채혼합50",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "477080",
+   "name": "RISE CD금리액티브(합성)",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "441640",
+   "name": "KODEX 미국배당커버드콜액티브",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "610063",
+   "name": "메리츠 KIS CD금리투자 ETN",
    "reason": "ETF/ETN"
   },
   {
@@ -317,13 +337,28 @@
    "reason": "ETF/ETN"
   },
   {
+   "code": "368590",
+   "name": "RISE 미국나스닥100",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "305720",
+   "name": "KODEX 2차전지산업",
+   "reason": "ETF/ETN"
+  },
+  {
    "code": "395400",
    "name": "SK리츠",
    "reason": "리츠/펀드"
   },
   {
-   "code": "368590",
-   "name": "RISE 미국나스닥100",
+   "code": "456600",
+   "name": "TIME 글로벌AI인공지능액티브",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "105190",
+   "name": "ACE 200",
    "reason": "ETF/ETN"
   },
   {
@@ -337,13 +372,18 @@
    "reason": "ETF/ETN"
   },
   {
-   "code": "456600",
-   "name": "TIME 글로벌AI인공지능액티브",
+   "code": "294400",
+   "name": "KIWOOM 200TR",
    "reason": "ETF/ETN"
   },
   {
-   "code": "105190",
-   "name": "ACE 200",
+   "code": "292150",
+   "name": "TIGER 코리아TOP10",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "0177N0",
+   "name": "KODEX 삼성전자SK하이닉스채권혼합50",
    "reason": "ETF/ETN"
   },
   {
@@ -357,18 +397,8 @@
    "reason": "ETF/ETN"
   },
   {
-   "code": "0177N0",
-   "name": "KODEX 삼성전자SK하이닉스채권혼합50",
-   "reason": "ETF/ETN"
-  },
-  {
    "code": "475630",
    "name": "TIGER CD1년금리액티브(합성)",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "294400",
-   "name": "KIWOOM 200TR",
    "reason": "ETF/ETN"
   },
   {
@@ -377,58 +407,13 @@
    "reason": "ETF/ETN"
   },
   {
-   "code": "438080",
-   "name": "ACE 미국S&P500미국채혼합50액티브",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "487340",
-   "name": "ACE 머니마켓액티브",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "292150",
-   "name": "TIGER 코리아TOP10",
-   "reason": "ETF/ETN"
-  },
-  {
    "code": "415640",
    "name": "KB발해인프라",
    "reason": "리츠/펀드"
   },
   {
-   "code": "465580",
-   "name": "ACE 미국빅테크TOP7 Plus",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "436140",
-   "name": "SOL 종합채권(AA-이상)액티브",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "448330",
-   "name": "KODEX 삼성전자채권혼합",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "469830",
-   "name": "SOL 초단기채권액티브",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "446770",
-   "name": "ACE 글로벌반도체TOP4 Plus",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "152100",
-   "name": "PLUS 200",
-   "reason": "ETF/ETN"
-  },
-  {
-   "code": "0139F0",
-   "name": "TIGER 12월자동연장금융채(AA-이상)액티브",
+   "code": "438080",
+   "name": "ACE 미국S&P500미국채혼합50액티브",
    "reason": "ETF/ETN"
   },
   {
@@ -437,8 +422,48 @@
    "reason": "ETF/ETN"
   },
   {
-   "code": "530031",
-   "name": "삼성 레버리지 WTI원유 선물 ETN",
+   "code": "436140",
+   "name": "SOL 종합채권(AA-이상)액티브",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "487340",
+   "name": "ACE 머니마켓액티브",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "448330",
+   "name": "KODEX 삼성전자채권혼합",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "152100",
+   "name": "PLUS 200",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "00680K",
+   "name": "미래에셋증권2우B",
+   "reason": "우선주"
+  },
+  {
+   "code": "465580",
+   "name": "ACE 미국빅테크TOP7 Plus",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "000815",
+   "name": "삼성화재우",
+   "reason": "우선주"
+  },
+  {
+   "code": "0219E0",
+   "name": "KODEX 200커버드콜액티브",
+   "reason": "ETF/ETN"
+  },
+  {
+   "code": "446770",
+   "name": "ACE 글로벌반도체TOP4 Plus",
    "reason": "ETF/ETN"
   }
  ]
