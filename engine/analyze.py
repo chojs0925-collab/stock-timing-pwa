@@ -23,15 +23,18 @@ from datetime import datetime, time as dtime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import naver  # noqa: E402
+import disclosure  # noqa: E402
+import supply  # noqa: E402
 from indicators import (  # noqa: E402
     DEEP_REBOUND_RET5_MAX, DEFAULT_FEE_RATE, FEE_PRESETS, REBOUND_RET5_MAX, REBOUND_RSI_MAX,
-    TAX_RATE, evaluate,
+    TAX_RATE, evaluate, signal_for_score,
 )
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 RAW = os.path.join(DATA, "raw")
 HIST = os.path.join(DATA, "history")
+EXTRAS = os.path.join(RAW, "extras")  # 공시·수급 원자료 캐시(공개 저장소 제외)
 
 TARGET_PCT = 0.08   # 기존 호환용 기본값 — 실제 손절·목표는 14일 ATR 로 종목별 산출
 STOP_PCT = 0.04
@@ -56,6 +59,85 @@ def save_raw(code: str, payload: dict) -> None:
     os.makedirs(RAW, exist_ok=True)
     with open(os.path.join(RAW, f"{code}.json"), "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
+
+
+# ---------------------------------------------------- 공시 · 수급 원자료
+# 네이버 공개 API에서 종목별 공시 목록과 투자자별 매매동향을 받아 캐시한다.
+# 조회가 실패해도 분석은 계속한다(빈 목록 → 감점·가산 없음, UI에는 조회 실패 표시).
+def load_extra_cache(code: str) -> dict:
+    path = os.path.join(EXTRAS, f"{code}.json")
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_extra_cache(code: str, payload: dict) -> None:
+    try:
+        os.makedirs(EXTRAS, exist_ok=True)
+        with open(os.path.join(EXTRAS, f"{code}.json"), "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=1)
+    except OSError as exc:
+        print(f"[warn] {code} 공시·수급 캐시 저장 실패: {exc}", file=sys.stderr)
+
+
+def collect_flow(code: str, offline: bool) -> dict:
+    """공시·수급 원자료. 실패 시 예외 없이 빈 목록으로 폴백한다."""
+    out = {"disclosures": [], "deal_trend": [], "disclosure_ok": False, "supply_ok": False}
+    cached = load_extra_cache(code)
+    if offline:
+        out["disclosures"] = cached.get("disclosures") or []
+        out["deal_trend"] = cached.get("deal_trend") or []
+        out["disclosure_ok"] = bool(cached.get("disclosure_ok"))
+        out["supply_ok"] = bool(cached.get("supply_ok"))
+        return out
+
+    disclosure_ok = supply_ok = False
+    try:
+        out["disclosures"] = naver.fetch_disclosures(code)
+        disclosure_ok = True
+    except Exception as exc:  # 공시 조회 실패는 종목 분석을 막지 않는다
+        print(f"[warn] {code} 공시 조회 실패: {exc}", file=sys.stderr)
+    try:
+        out["deal_trend"] = naver.fetch_deal_trend(code)
+        supply_ok = True
+    except Exception as exc:  # 수급 조회 실패도 마찬가지
+        print(f"[warn] {code} 수급 조회 실패: {exc}", file=sys.stderr)
+
+    if not disclosure_ok and cached.get("disclosures"):
+        out["disclosures"] = cached["disclosures"]
+        disclosure_ok = bool(cached.get("disclosure_ok"))
+    if not supply_ok and cached.get("deal_trend"):
+        out["deal_trend"] = cached["deal_trend"]
+        supply_ok = bool(cached.get("supply_ok"))
+    out["disclosure_ok"], out["supply_ok"] = disclosure_ok, supply_ok
+    if disclosure_ok or supply_ok:
+        save_extra_cache(code, {
+            "fetched_at": naver.now_kst().isoformat(timespec="seconds"),
+            "disclosure_ok": disclosure_ok,
+            "supply_ok": supply_ok,
+            "disclosures": out["disclosures"],
+            "deal_trend": out["deal_trend"],
+        })
+    return out
+
+
+def prev_disclosure(prev_item: dict | None) -> dict | None:
+    """직전 signals.json 의 공시 결과. 이번 조회가 실패했을 때 그대로 승계한다."""
+    if not prev_item or "disclosure_penalty" not in prev_item:
+        return None
+    return {
+        "level": prev_item.get("disclosure_risk"),
+        "penalty": int(prev_item.get("disclosure_penalty") or 0),
+        "alerts": prev_item.get("disclosure_alerts") or [],
+        "recent_count": prev_item.get("disclosure_recent") or 0,
+        "window_days": disclosure.WINDOW_DAYS,
+        "checked": bool(prev_item.get("disclosure_checked")),
+    }
 
 
 # 장 마감(15:30) 뒤에는 네이버 일봉의 당일 종가가 시간외·애프터마켓 체결가로 덮여
@@ -186,10 +268,15 @@ def load_holdings(stocks: list[dict]) -> dict:
                 "signal": s["signal"],
                 "signal_label": s["signal_label"],
                 "score": s["score"],
+                "base_score": s.get("base_score"),
+                "score_adjust": s.get("score_adjust"),
                 "target": s["target"],
                 "stop": s["stop"],
                 "rsi14": s["rsi14"],
                 "vol_ratio": s["vol_ratio"],
+                "disclosure_risk": s.get("disclosure_risk"),
+                "disclosure_alerts": s.get("disclosure_alerts") or [],
+                "supply_info": s.get("supply_info"),
             })
         out.append(item)
     spec["holdings"] = out
@@ -281,10 +368,37 @@ def main() -> int:
             continue
 
         market = item.get("market", "KOSPI")
+
+        # ---- 공시 악재 감점 · 외국인·기관 수급 가산 (0~100점)
+        flow = collect_flow(code, args.offline)
+        disc = disclosure.summarize(flow["disclosures"], today=now_kst.date()) if flow["disclosure_ok"] else None
+        if disc is None:
+            disc = prev_disclosure(prev_item) or disclosure.empty()
+        sup = supply.summarize(flow["deal_trend"]) if flow["supply_ok"] else None
+        if sup is None and prev_item and prev_item.get("supply_info"):
+            sup = prev_item["supply_info"]
+        bonus = int((sup or {}).get("bonus") or 0)
+        penalty = int(disc["penalty"])
+        base_score = int(result["score"])
+        adjusted = max(0, min(100, base_score + bonus - penalty))
+        result["base_score"] = base_score
+        result["score_adjust"] = {"supply": bonus, "disclosure": -penalty, "total": adjusted - base_score}
+        if adjusted != base_score:
+            result["score"] = adjusted
+            result["signal"], result["signal_label"] = signal_for_score(adjusted)
+        result["disclosure_alerts"] = disc["alerts"]
+        result["disclosure_recent"] = disc["recent_count"]
+        result["disclosure_risk"] = disc["level"]
+        result["disclosure_penalty"] = penalty
+        result["disclosure_checked"] = bool(disc["checked"] and flow["disclosure_ok"])
+        result["supply_info"] = sup
+        if disc["level"] == "strong":
+            result["flags"] = list(result.get("flags", [])) + ["공시주의"]
+
         blocked = allow_new_buy.get(str(market).upper()) is False
         result["market_blocked"] = blocked
         if blocked and result["signal"] == "BUY":
-            # 지수가 5일선 아래면 점수가 높아도 신규 매수 차단 → 관망으로 내린다
+            # 지수가 5일선 아래면 점수·수급이 좋아도 신규 매수 차단 → 관망으로 내린다
             result["signal"] = "WATCH"
             result["signal_label"] = "🟡 관망"
             result["flags"] = list(result.get("flags", [])) + ["지수5일선하회"]
@@ -316,7 +430,8 @@ def main() -> int:
         })
         print(
             f"[{i:2d}/{len(universe)}] {item['name']:<12} {result['close']:>9,}원 "
-            f"{result['signal_label']} {result['score']:>3}점 "
+            f"{result['signal_label']} {result['score']:>3}점"
+            f"{' (기술 ' + str(base_score) + ')' if result['score'] != base_score else ''} "
             f"(MA20 {result['ma20']:,} / RSI {result['rsi14']} / 거래량 {result['vol_ratio']}배)"
         )
         time.sleep(0.25)
@@ -326,18 +441,34 @@ def main() -> int:
         return 1
 
     stocks.sort(key=lambda s: (-s["score"], s["code"]))
+    # 악재 공시(강) 종목은 오늘의 픽 후보에서 뺀다 — 점수를 깎고도 상위에 남을 수 있다.
+    risk_codes = {s["code"] for s in stocks if s.get("disclosure_risk") == "strong"}
+    eligible = [s for s in stocks if s["code"] not in risk_codes]
     # 오늘의 픽: 매수 적합도(점수) 상위 5종목. 신규 매수 차단 시장이 있으면
     # 그 시장 종목은 "신규 매수 보류" 참고용으로 최대 5개까지 보여준다.
     blocked_markets = [k for k, v in allow_new_buy.items() if not v]
     fill_target = 5 if blocked_markets else 3
-    buys = [s for s in stocks if s["signal"] == "BUY"][:5]
+    buys = [s for s in eligible if s["signal"] == "BUY"][:5]
     picks = list(buys)
-    for s in stocks:
+    for s in eligible:
         if len(picks) >= fill_target:
             break
         if s not in picks:
             picks.append(s)
     picks.sort(key=lambda s: -s["score"])
+
+    # 픽에서는 빠졌지만 기술 점수만 보면 후보였을 공시 주의 종목 — 별도 경고 섹션용
+    disclosure_watch = sorted(
+        (s for s in stocks if s["code"] in risk_codes and (s.get("base_score") or 0) >= 60),
+        key=lambda s: (-(s.get("base_score") or 0), s["code"]),
+    )[:5]
+    disclosure_watch = [
+        {k: s.get(k) for k in (
+            "code", "name", "market", "sector", "close", "change_pct", "signal", "signal_label",
+            "score", "base_score", "entry", "target", "stop", "disclosure_alerts", "disclosure_recent",
+        )}
+        for s in disclosure_watch
+    ]
     # picks 를 그대로 담으면 stocks 객체와 섞이므로 얇은 사본에 표시용 필드를 붙인다
     # advisory_only = 오늘 매수 신호가 아니라 "점수 참고용/보류" 카드
     picks = [{**s, "advisory_only": s["signal"] != "BUY"} for s in picks]
@@ -389,11 +520,22 @@ def main() -> int:
             "stop_max_pct": 0.070,
             "target_rr": 2.0,
             "breakeven_trigger_pct": 0.03,
+            "disclosure_window_days": disclosure.WINDOW_DAYS,
+            "disclosure_penalty": disclosure.STRONG_PENALTY,
+            "disclosure_caution_penalty": disclosure.CAUTION_PENALTY,
+            "supply_days": supply.DAYS,
+            "supply_bonus_max": supply.BONUS_MAX,
             "index_ma": INDEX_MA,
             "rules": (
                 "3단 콤보 — ① 손절 = 1.5×ATR14(3.5~7.0% 클램프) · 목표 = 손절×2(7~14%) "
                 "② +3% 도달 시 손절가를 본전(진입가)으로 이동 "
                 "③ 지수(코스피·코스닥) 5일선 위에서만 신규 매수"
+            ),
+            "flow_rule": (
+                f"공시·수급 — 최근 {disclosure.WINDOW_DAYS}일 악재 공시(유상증자·CB·BW·주식담보·"
+                f"불성실공시·투자경고 등)는 -{disclosure.STRONG_PENALTY}점·오늘의 픽 제외, "
+                f"합병·분할·투자주의 등은 -{disclosure.CAUTION_PENALTY}점. "
+                f"최근 {supply.DAYS}거래일 외국인·기관 동반 순매수는 최대 +{supply.BONUS_MAX}점(100점 상한)"
             ),
             "rebound_rule": (
                 f"과매도 반등 관찰(참고 전용, 매수 신호 아님) — 5일 수익률 {REBOUND_RET5_MAX}% 이하 "
@@ -418,9 +560,14 @@ def main() -> int:
             "blocked_buy": sum(1 for s in stocks if s.get("blocked_from") == "BUY"),
             "blocked_markets": blocked_markets,
             "rebound_watch": len(rebound),
+            "disclosure_risk": len(risk_codes),
+            "disclosure_watch": len(disclosure_watch),
+            "supply_bonus": sum(1 for s in stocks if (s.get("score_adjust") or {}).get("supply")),
+            "disclosure_checked": sum(1 for s in stocks if s.get("disclosure_checked")),
         },
         "index": indexes,
         "rebound_watch": rebound,
+        "disclosure_watch": disclosure_watch,
         "holdings_seed": holdings,
         "picks": picks,
         "stocks": stocks,
@@ -465,6 +612,7 @@ def main() -> int:
 
     print()
     print(f"기준일 {market_date} · 분석 {len(stocks)}종목 · 매수 {counts['BUY']} / 관망 {counts['WATCH']} / 주의 {counts['SELL']}")
+    print(f"공시 주의 {len(risk_codes)}종목(픽 제외 {len(disclosure_watch)}) · 수급 가산 {payload['summary']['supply_bonus']}종목 · 공시 조회 {payload['summary']['disclosure_checked']}/{len(stocks)}")
     print("오늘의 픽:", ", ".join(f"{s['name']}({s['score']})" for s in picks))
     if errors:
         print(f"실패 {len(errors)}건:", errors, file=sys.stderr)

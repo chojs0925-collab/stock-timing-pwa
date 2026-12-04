@@ -27,11 +27,15 @@
 │  ├─ history/           기준일별 추천 스냅샷 + index.json
 │  └─ universe_rotation.json  마지막 주간 교체 결과(편입·편출 기록)
 └─ engine/
-   ├─ naver.py           네이버 금융 일봉/종목목록 수집
+   ├─ naver.py           네이버 금융 일봉/종목목록 + 공시·투자자별 매매동향 수집
    ├─ indicators.py      지표·KRX 호가단위·점수·수수료 계산
+   ├─ disclosure.py      최근 14일 공시 악재 키워드 필터(감점)
+   ├─ supply.py          외국인·기관 5거래일 수급 가산
    ├─ analyze.py         분석 실행 → data/signals.json
    ├─ rotate_universe.py 주 1회 분석 대상 교체 → engine/universe.json
    ├─ backtest.py        신호 과거 검증 → data/backtest.json
+   ├─ test_indicators.py 지표·호가단위·비용 단위 테스트
+   ├─ test_extras.py     공시·수급 단위 테스트
    ├─ universe.json      분석 대상 35종목(pinned=자동 교체 제외)
    ├─ make_icons.py      아이콘 생성
    └─ verify_ui.py       Playwright UI 자동 검증
@@ -40,8 +44,10 @@
 ## 실행
 
 ```bash
-python3 engine/analyze.py          # 최신 일봉으로 signals.json 갱신 (약 30초)
-python3 engine/analyze.py --offline # 네트워크 없이 data/raw 캐시로 재계산
+python3 engine/analyze.py          # 최신 일봉 + 공시·수급으로 signals.json 갱신 (약 1분)
+python3 engine/analyze.py --offline # 네트워크 없이 data/raw·extras 캐시로 재계산
+python3 engine/test_indicators.py  # 지표·호가단위·비용 단위 테스트
+python3 engine/test_extras.py      # 공시·수급 단위 테스트
 python3 engine/rotate_universe.py --dry-run   # 이번 주에 교체하면 어떻게 되는지 확인(파일 안 씀)
 python3 engine/rotate_universe.py              # 실제 교체 → engine/universe.json 갱신
 python3 engine/backtest.py         # 신호 과거 검증 갱신
@@ -92,9 +98,16 @@ python3 -m http.server 8765        # 로컬 확인: http://127.0.0.1:8765/index.
 - **점수(0~100)**: 추세 40 + RSI 25 + 거래량 20 + 눌림 15.
   - 70점 이상 🟢 매수, 45~69 🟡 관망, 45 미만 🔴 주의
   - 20·60일선 역배열은 42점 상한, RSI 78 이상은 68점 상한, 고점 대비 -25% 이하는 50점 상한.
-- **주문가**: 진입가=현재가, 목표가=+8%(호가 올림), 손절가=-4%(호가 내림).
+- **주문가**: 진입가=현재가, 손절가=1.5×ATR14(3.5~7.0% 클램프), 목표가=손절×2(7~14%),
+  +3% 도달 시 손절선을 본전으로. 지수가 5일선 아래면 그 시장 신규 매수는 🟡 관망으로 내린다.
   KRX 호가단위(2,000원 미만 1원 / 5,000원 미만 5원 / 2만원 미만 10원 / 5만원 미만 50원 /
   20만원 미만 100원 / 50만원 미만 500원 / 이상 1,000원)로 반올림.
+- **공시 악재(최근 14일)**: 유상증자·전환사채(CB)·BW·EB·주식담보·불성실공시·투자경고/관리종목·
+  감사의견·횡령/배임·채무불이행 등은 **-15점**을 깎고 `오늘의 픽`에서 제외한다(앱에 `공시 주의 · 픽 제외` 섹션).
+  합병·분할·투자주의·소송 등은 **-5점** 경고만 준다. 공시는 네이버 금융 공시 목록(KOSCOM 경유 DART/KIND, API 키 불필요)을 쓰고,
+  조회에 실패하면 감점 없이 넘어가며 종목 상세에 "공시 조회 실패"를 표시한다.
+- **수급 가산(최근 5거래일)**: 외국인·기관 동반 순매수 3일↑ **+8점**, 2일 **+6점**,
+  한쪽만 4일 이상 **+5점**(100점 상한). 네이버 투자자별 매매동향 기준.
 - **비용**: 수수료 0.00364% 기본(일반 온라인 0.015% 토글),
   매도세는 코스피·코스닥 모두 0.20%(2026년: 증권거래세 0.05% + 농특세 0.15%).
 
@@ -113,7 +126,8 @@ python3 engine/verify_ui.py       # 로컬 서버가 떠 있어야 함
 
 412×915 모바일 뷰포트에서 렌더링, 탭 전환, 주문 계산(예산·수수료 토글), `#import=` 가져오기와 해시 제거,
 내 종목 추가·수정·삭제·새로고침 유지, 카탈로그 종목(분석 전) 추가, 오프라인 캐시, 360px 폭,
-콘솔/런타임 에러 0건을 확인한다. (마지막 실행 39/39 통과)
+공시 주의 섹션·수급/공시 배지·상세 시트 수급 분해·+3% 본전손절 배지,
+콘솔/런타임 에러 0건을 확인한다. (마지막 실행 75/75 통과)
 
 검증 스크립트는 Playwright + 로컬 headless Chrome을 쓴다. Chrome 실행 파일 경로는 `CHROME_BIN` 환경변수로 지정한다.
 

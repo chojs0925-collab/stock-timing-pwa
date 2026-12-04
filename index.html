@@ -45,6 +45,13 @@
       </div>
       <div id="pickList" class="pick-list"><div class="card placeholder">불러오는 중…</div></div>
 
+      <!-- 참고 전용: 악재 공시로 오늘의 픽에서 빠진 종목 -->
+      <div class="section-head hidden" id="newsRiskHead">
+        <h2>공시 주의 · 픽 제외</h2>
+        <span class="hint" id="newsRiskCount"></span>
+      </div>
+      <div id="newsRiskList" class="risk-list hidden"></div>
+
       <!-- 참고 전용: 매수 신호와 섞지 않는 과매도 반등 관찰 목록 -->
       <div class="section-head">
         <h2>과매도 반등 관찰</h2>
@@ -133,6 +140,13 @@
         <span class="rule-no">04</span>
         <h3>한 번에 계획 금액의 절반만</h3>
         <p>1차는 진입가에서 절반, 2차는 20일선까지 눌리면 나머지. 한 번에 다 사면 손절선이 멀어져 손실이 커져요. 신호가 🔴로 바뀌면 보유분도 정리합니다.</p>
+      </div>
+
+      <div class="section-head"><h2>공시 · 수급 필터</h2><span class="hint">감점·가산</span></div>
+      <div class="card rule">
+        <span class="rule-no">05</span>
+        <h3>악재 공시는 감점, 외인·기관 수급은 가산</h3>
+        <p>최근 14일 공시에서 유상증자·전환사채(CB)·BW·주식담보·불성실공시·투자경고 같은 악재가 잡히면 <b>-15점</b>을 깎고 <b>오늘의 픽에서 제외</b>해요(합병·분할·투자주의 등은 -5점 경고). 반대로 최근 5거래일 외국인·기관이 함께 순매수한 종목은 최대 <b>+8점</b>을 더합니다(100점 상한). 공시 조회에 실패한 날은 감점 없이 넘어가고, 그 사실을 종목 상세에 표시합니다.</p>
       </div>
 
       <div class="section-head"><h2>추천 기록</h2><span class="hint">성과 트래킹</span></div>

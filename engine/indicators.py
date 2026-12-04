@@ -219,6 +219,19 @@ def trade_estimate(entry: int, target: int, stop: int, qty: int, market: str,
 
 
 # ------------------------------------------------------------------ 신호등
+BUY_SCORE = 70
+WATCH_SCORE = 45
+
+
+def signal_for_score(score: int) -> tuple[str, str]:
+    """점수 → (신호, 표시). 공시·수급 가산·감점 뒤 신호를 다시 계산할 때 쓴다."""
+    if score >= BUY_SCORE:
+        return "BUY", "🟢 매수"
+    if score >= WATCH_SCORE:
+        return "WATCH", "🟡 관망"
+    return "SELL", "🔴 주의"
+
+
 def _rsi_score(v: float) -> int:
     if 50 <= v < 65:
         return 25
@@ -317,12 +330,7 @@ def evaluate(rows: list[dict], target_pct: float | None = None,
         notes.append("추세훼손")
     score = int(max(0, min(100, round(score))))
 
-    if score >= 70:
-        signal, label = "BUY", "🟢 매수"
-    elif score >= 45:
-        signal, label = "WATCH", "🟡 관망"
-    else:
-        signal, label = "SELL", "🔴 주의"
+    signal, label = signal_for_score(score)
 
     # 과매도 반등 관찰 — 매수 신호가 아니라 '지켜볼 목록' 플래그다.
     # signal/picks/order_prices/score 는 이 값과 무관하게 그대로 계산된다.

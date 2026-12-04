@@ -20,6 +20,9 @@ UA = (
 
 CHART_URL = "https://fchart.stock.naver.com/sise.nhn?symbol={symbol}&timeframe=day&count={count}&requestType=0"
 LIST_URL = "https://m.stock.naver.com/api/stocks/marketValue/{market}?page={page}&pageSize={size}"
+# 공시 목록(KOSCOM 경유 DART/KIND) · 투자자별 매매동향(외국인·기관 순매수)
+DISCLOSURE_URL = "https://m.stock.naver.com/api/stock/{code}/disclosure"
+INTEGRATION_URL = "https://m.stock.naver.com/api/stock/{code}/integration"
 
 _ITEM_RE = re.compile(r'<item data="([^"]+)"')
 _NAME_RE = re.compile(r'name="([^"]*)"')
@@ -130,6 +133,27 @@ def fetch_market_list(market: str, size: int = 100, pages: int = 1, start_page: 
             )
         time.sleep(0.15)
     return out
+
+
+def fetch_json(url: str, timeout: int = 15) -> object:
+    """네이버 금융 JSON 응답. 실패하면 예외를 그대로 올려 호출부가 폴백하게 한다."""
+    return json.loads(_get(url, timeout=timeout).decode("utf-8"))
+
+
+def fetch_disclosures(code: str) -> list[dict]:
+    """종목 공시 목록(최근 20건). [{title, datetime, disclosureId, author}, ...] 최신순.
+
+    DART API 키 없이 쓸 수 있는 공개 경로다. 응답이 목록이 아니면 빈 목록.
+    """
+    data = fetch_json(DISCLOSURE_URL.format(code=code))
+    return data if isinstance(data, list) else []
+
+
+def fetch_deal_trend(code: str) -> list[dict]:
+    """투자자별 매매동향 최근 5거래일. [{bizdate, foreignerPureBuyQuant, organPureBuyQuant, closePrice}, ...] 최신순."""
+    data = fetch_json(INTEGRATION_URL.format(code=code))
+    rows = data.get("dealTrendInfos") if isinstance(data, dict) else None
+    return rows if isinstance(rows, list) else []
 
 
 def now_kst() -> datetime:

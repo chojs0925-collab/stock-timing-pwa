@@ -69,6 +69,43 @@ function marketAllows(market) {
 }
 const marketName = (key) => (key === 'kospi' ? '코스피' : key === 'kosdaq' ? '코스닥' : key);
 
+/* ---------------------------------------- 공시·수급 (engine/analyze.py)
+ * disclosure_risk: 'strong'(악재, 픽 제외) | 'caution'(주의) | null
+ * disclosure_alerts: [{date, title, level, label}] 최근 14일
+ * supply_info: {foreign_buy_days, organ_buy_days, bonus, label, ...} 5거래일
+ * score_adjust: {supply, disclosure, total} — 기술 점수(base_score)에 반영한 가산·감점
+ */
+const riskOf = (s) => (s?.disclosure_risk === 'strong' ? 'strong'
+  : s?.disclosure_risk === 'caution' ? 'caution' : null);
+const supplyOf = (s) => (s?.supply_info && Number(s.supply_info.bonus) > 0 ? s.supply_info : null);
+const fmtDay = (iso) => String(iso || '').slice(5).replace('-', '/');
+const fmtSigned = (n) => `${Number(n) > 0 ? '+' : ''}${fmt(n)}`;
+
+function newsBadge(s, compact = false) {
+  const risk = riskOf(s);
+  if (!risk) return '';
+  if (compact) {
+    return risk === 'strong'
+      ? '<span class="mini-flag news">⚠️ 공시</span>'
+      : '<span class="mini-flag news soft">공시</span>';
+  }
+  return risk === 'strong'
+    ? `<span class="news-badge strong">⚠️ 공시주의 <b>-${s.disclosure_penalty ?? 15}</b></span>`
+    : `<span class="news-badge soft">공시 참고 <b>-${s.disclosure_penalty ?? 5}</b></span>`;
+}
+
+function supplyBadge(s, compact = false) {
+  const sup = supplyOf(s);
+  if (!sup) return '';
+  if (compact) return `<span class="mini-flag flow">수급 +${sup.bonus}</span>`;
+  return `<span class="flow-badge">📈 ${escapeHtml(sup.label || '외인·기관 수급')} <b>+${sup.bonus}</b></span>`;
+}
+
+function flowTags(s) {
+  const tags = `${newsBadge(s)}${supplyBadge(s)}`;
+  return tags ? `<div class="pick-tags">${tags}</div>` : '';
+}
+
 /* ----------------------------------------------------------------- state */
 const state = {
   data: null,
@@ -294,6 +331,7 @@ function renderAll() {
   renderMarketCard();
   renderChips();
   renderPicks();
+  renderDisclosureWatch();
   renderRebound();
   renderAllList();
   renderHoldings();
@@ -389,6 +427,7 @@ function pickCard(s) {
       </div>
       <span class="pill ${cls}">${s.signal_label}</span>
     </div>
+    ${flowTags(s)}
     ${blockedFlag}
     <div class="pick-price">
       <div class="pp-main">
@@ -468,6 +507,51 @@ function reboundCard(s) {
   </article>`;
 }
 
+/* -------------------------- 공시 주의 — 오늘의 픽에서 제외된 종목
+ * engine/analyze.py 의 disclosure_watch. 최근 14일 악재 공시(유상증자·CB·BW·주식담보·
+ * 불성실공시·투자경고 등)로 감점된 뒤 픽 후보에서 뺀 종목만 모은 별도 경고 목록이다.
+ */
+function riskCard(s) {
+  const alerts = Array.isArray(s.disclosure_alerts) ? s.disclosure_alerts : [];
+  const items = alerts.slice(0, 3).map((a) => `<li>
+      <em>${fmtDay(a.date)}</em>
+      <span>${escapeHtml(a.title)}</span>
+      <i>${escapeHtml(a.label)}</i>
+    </li>`).join('');
+  return `
+  <article class="risk-card" data-code="${s.code}" role="button" tabindex="0" aria-label="${escapeHtml(s.name)} 상세 열기">
+    <div class="risk-top">
+      <div>
+        <div class="risk-name">${escapeHtml(s.name)}</div>
+        <div class="risk-meta">${s.code} · ${escapeHtml(s.market)} · ${s.signal_label} · 기술 ${s.base_score ?? s.score}점 → 반영 <b>${s.score}점</b></div>
+      </div>
+      <span class="risk-pill">⚠️ 픽 제외</span>
+    </div>
+    <ul class="risk-alerts">${items || '<li>최근 14일 공시 내역을 불러오지 못했어요.</li>'}</ul>
+    <div class="risk-note">악재 공시로 <b>-${s.disclosure_penalty ?? 15}점</b> 감점 · 오늘의 픽에서 제외</div>
+  </article>`;
+}
+
+function renderDisclosureWatch() {
+  const list = state.data?.disclosure_watch || [];
+  const head = $('#newsRiskHead');
+  const box = $('#newsRiskList');
+  const count = $('#newsRiskCount');
+  if (!head || !box) return;
+  const show = list.length > 0;
+  head.classList.toggle('hidden', !show);
+  box.classList.toggle('hidden', !show);
+  if (!show) { box.innerHTML = ''; return; }
+  if (count) count.textContent = `${list.length}종목 · 점수 참고용`;
+  box.innerHTML = list.map(riskCard).join('');
+  $$('#newsRiskList [data-code]').forEach((el) => {
+    el.addEventListener('click', () => openSheet(el.dataset.code));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet(el.dataset.code); }
+    });
+  });
+}
+
 function renderRebound() {
   const list = state.data.rebound_watch || [];
   const hint = $('#reboundCount');
@@ -492,11 +576,13 @@ function renderAllList() {
     const cls = signalClass(s.signal);
     const chg = s.change_pct > 0 ? 'up' : s.change_pct < 0 ? 'down' : 'flat';
     const held = s.blocked_from === 'BUY' || (s.flags || []).includes('지수5일선하회');
+    const sup = s.supply_info;
+    const flow = sup && sup.bonus ? ` · 외인 ${sup.foreign_buy_days}/5·기관 ${sup.organ_buy_days}/5` : '';
     return `<div class="row" data-code="${s.code}" role="button" tabindex="0">
       <span class="dot ${cls}"></span>
       <div>
-        <div class="row-name">${escapeHtml(s.name)}<small>${s.code}</small>${held ? '<span class="mini-flag">5일선↓ 보류</span>' : ''}</div>
-        <div class="row-sub">RSI ${s.rsi14} · 거래량 ${s.vol_ratio}배 · 고점대비 ${fmtPct(s.drawdown_from_high20, 1)}</div>
+        <div class="row-name">${escapeHtml(s.name)}<small>${s.code}</small>${held ? '<span class="mini-flag">5일선↓ 보류</span>' : ''}${newsBadge(s, true)}</div>
+        <div class="row-sub">RSI ${s.rsi14} · 거래량 ${s.vol_ratio}배 · 고점대비 ${fmtPct(s.drawdown_from_high20, 1)}${flow}</div>
       </div>
       <div class="row-score">${s.score}점</div>
       <div class="row-right">
@@ -528,6 +614,29 @@ function exitInfo(h, close) {
   return { badge, line: `<div class="exit-line">${parts.join('<i>·</i>')}</div>` };
 }
 
+/* +3% 본전 손절 구간 — 장중 감시(check.sh HOLD_BREAKEVEN)와 같은 기준 */
+const BE_TRIGGER_PCT = 3;
+function breakevenInfo(h, close, stock) {
+  const avg = Number(h.avg_price) || 0;
+  if (!avg || !close) return { badge: '', line: '' };
+  const pct = (close / avg - 1) * 100;
+  const trigger = avg * (1 + BE_TRIGGER_PCT / 100);
+  if (close >= trigger) {
+    const stopAbove = stock && stock.stop && stock.stop > avg;
+    return {
+      badge: '<span class="be-badge">🛡️ +3% 본전손절 구간</span>',
+      line: stopAbove
+        ? `<div class="be-line">평단 대비 ${fmtPct(pct, 1)} — 앱 ATR 손절선(${fmt(stock.stop)}원)이 이미 평단 위라 본전 손절은 충족된 상태예요.</div>`
+        : `<div class="be-line">평단 대비 ${fmtPct(pct, 1)} — 손절선을 평단(${fmt(avg)}원)으로 올려 본전 이하 손실을 막는 구간이에요.</div>`,
+    };
+  }
+  const toGo = (trigger / close - 1) * 100;
+  return {
+    badge: '',
+    line: `<div class="be-line muted">🛡️ 본전손절 구간(평단 +3%)까지 ${fmtPct(toGo, 1)} · 평단 ${fmt(avg)}원</div>`,
+  };
+}
+
 function holdingView(h) {
   const stock = state.stockMap.get(h.code);
   const close = stock?.close ?? h.avg_price;
@@ -553,6 +662,7 @@ function holdingView(h) {
   const targetDist = stock?.target ? ((stock.target / close - 1) * 100) : null;
   const stopDist = stock?.stop ? ((stock.stop / close - 1) * 100) : null;
   const exit = exitInfo(h, close);
+  const be = breakevenInfo(h, close, stock);
 
   return `
   <article class="hold-card" data-code="${h.code}">
@@ -562,6 +672,7 @@ function holdingView(h) {
         <div class="hold-meta">${h.qty}주 · 평균 ${fmt(h.avg_price)}원 · ${afterPx !== null ? '정규' : '현재'} ${fmt(close)}원</div>
       </div>
       <div class="hold-tags">
+        ${be.badge}
         ${exit.badge}
         <span class="pill ${cls}">${stock?.signal_label || '분석 전'}</span>
       </div>
@@ -577,6 +688,7 @@ function holdingView(h) {
       <em>애프터 기준 평가 ${fmt(afterPx * h.qty)}원 (${(afterPx - h.avg_price) * h.qty >= 0 ? '+' : ''}${fmt((afterPx - h.avg_price) * h.qty)}원)</em>
     </div>` : ''}
     ${exit.line}
+    ${be.line}
     ${range}
     ${targetDist !== null ? `<div class="hold-meta" style="margin-top:8px">목표까지 ${fmtPct(targetDist, 1)} · 손절까지 ${fmtPct(stopDist, 1)}</div>` : ''}
     ${stock?.stop && h.avg_price > stock.stop ? '<p class="hold-note">평균단가가 손절선보다 높아요. 표시된 목표·손절가는 지금 새로 진입할 때 기준입니다.</p>' : ''}
@@ -688,6 +800,9 @@ function renderDataNotes() {
     '정규장 금액(정규)과 애프터마켓 금액(애프터)을 따로 표시합니다. 장 마감 뒤 일봉 종가가 시간외·애프터마켓 체결가로 덮이지 않도록 정규장 종가는 15:40 기준으로 고정하고, 애프터마켓(넥스트레이드, 15:40~20:00) 금액만 따로 갱신해요.',
     `손절·목표는 종목별 14일 변동성(ATR)으로 정합니다. 손절 = 1.5×ATR14(3.5~7.0%), 목표 = 손절의 2배(7~14%), 수익 +3%에 닿으면 손절선을 본전(진입가)으로 옮깁니다.`,
     `코스피·코스닥 지수가 각각 5일선 아래면 그 시장 종목은 매수 조건을 채워도 🟡 관망으로 내려 “신규 매수 보류”로 표시합니다.`,
+    `최근 14일 공시에서 유상증자·전환사채(CB)·BW·주식담보·불성실공시·투자경고 같은 악재가 잡히면 -15점을 깎고 오늘의 픽에서 빼요. 합병·분할·투자주의 등은 -5점 경고만 붙입니다. 공시는 네이버 금융 공시 목록(KOSCOM 경유 DART/KIND)을 쓰고, 조회에 실패하면 감점 없이 넘어갑니다.`,
+    `최근 5거래일 외국인·기관 순매수 일수를 보고, 3일 이상 동반 순매수면 +8점, 2일이면 +6점, 한쪽만 4일 이상이면 +5점을 더합니다(100점 상한). 출처는 네이버 금융 투자자별 매매동향이에요.`,
+    `내 종목의 🛡️ +3% 본전손절 배지는 정규장 종가를 평단가와 비교해 표시합니다. 장중 실시간 +3% 도달 알림은 장중 감시가 따로 보냅니다.`,
     `수수료는 삼성증권 평생혜택 비대면 ${(p.fee_presets?.benefit?.rate * 100 || 0.00364).toFixed(5)}%, 일반 온라인 ${(p.fee_presets?.standard?.rate * 100 || 0.015).toFixed(3)}% 중 선택해 계산합니다.`,
     '매도 세금은 코스피·코스닥 모두 0.20%(증권거래세 0.05% + 농특세 0.15%, 2026년 기준)로 계산했어요.',
     `주문가는 KRX 호가단위로 맞췄습니다. ${p.tick_table || ''}`,
@@ -785,6 +900,38 @@ function planCellsHTML(stock, plan) {
       <small>수수료율 ${(plan.feeRate * 100).toFixed(5)}% · 매도세 ${(plan.taxRate * 100).toFixed(2)}% · 남은 예산 ${fmt(plan.remain)}원</small></div>`;
 }
 
+/* ---------------------------------------- 수급 · 공시 상세 (시트) */
+function flowSection(stock) {
+  const sup = stock.supply_info;
+  const alerts = Array.isArray(stock.disclosure_alerts) ? stock.disclosure_alerts : [];
+  const adj = stock.score_adjust || {};
+  const base = stock.base_score ?? stock.score;
+  const checked = stock.disclosure_checked !== false;
+
+  const flowCells = sup ? `
+    <div class="flow-grid">
+      <div class="flow-cell"><span>외국인</span><b class="${sup.foreign_buy_days >= 3 ? 'up' : ''}">${sup.foreign_buy_days}/5일</b><small>${fmtSigned(sup.foreign_latest)}주</small></div>
+      <div class="flow-cell"><span>기관</span><b class="${sup.organ_buy_days >= 3 ? 'up' : ''}">${sup.organ_buy_days}/5일</b><small>${fmtSigned(sup.organ_latest)}주</small></div>
+      <div class="flow-cell"><span>동반 순매수</span><b>${sup.both_buy_days}일</b><small>${sup.bonus ? `점수 +${sup.bonus}` : '가산 없음'}</small></div>
+    </div>
+    <p class="warn-line">${escapeHtml(sup.label || '최근 5거래일 수급')} · 네이버 투자자별 매매동향 ${sup.days || 5}거래일, ${fmtDay(sup.latest_date)} 기준</p>`
+    : '<p class="warn-line">외국인·기관 수급을 불러오지 못했어요 — 이번 계산에는 가산하지 않았습니다.</p>';
+
+  const news = alerts.length
+    ? `<ul class="sheet-news">${alerts.map((a) => `<li class="${a.level === 'strong' ? 'strong' : 'soft'}">
+        <em>${fmtDay(a.date)}</em><span>${escapeHtml(a.title)}</span><i>${escapeHtml(a.label)}</i></li>`).join('')}</ul>`
+    : `<p class="warn-line">${checked ? '최근 14일 악재 공시 없음' : '공시를 불러오지 못했어요 — 이번 계산에는 공시 필터를 적용하지 못했습니다.'}</p>`;
+
+  const total = Number(adj.total) || 0;
+  return `
+    <div class="sheet-section">
+      <h3>수급 · 공시</h3>
+      ${flowCells}
+      ${news}
+      <p class="warn-line">종합 ${stock.score}점 = 기술 ${base}점${adj.supply ? ` + 수급 ${adj.supply}` : ''}${adj.disclosure ? ` − 공시 ${Math.abs(adj.disclosure)}` : ''}${total === 0 ? ' (가산·감점 없음)' : ''}</p>
+    </div>`;
+}
+
 /* ----------------------------------------------------------------- 시트 */
 function openSheet(code) {
   const stock = state.stockMap.get(code);
@@ -851,6 +998,8 @@ function openSheet(code) {
       <span class="metric">고점대비 <b>${fmtPct(stock.drawdown_from_high20, 1)}</b></span>
       ${stock.atr_pct ? `<span class="metric">ATR14 <b>${stock.atr_pct}%</b></span>` : ''}
     </div>
+
+    ${flowSection(stock)}
 
     <div class="sheet-section">
       <h3>3단 콤보 주문 기준</h3>

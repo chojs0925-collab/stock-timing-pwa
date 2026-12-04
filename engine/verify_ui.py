@@ -148,6 +148,25 @@ def main() -> int:
         pills = page.locator(".pick-card .pill").first.get_attribute("class")
         check("pill" in pills and any(k in pills for k in ("buy", "watch", "sell")), "신호등 배지", pills)
 
+        # ---------- 공시·수급 배지 ----------
+        sup_picks = [p for p in data["picks"] if (p.get("supply_info") or {}).get("bonus")]
+        flow_badges = page.locator(".pick-card .flow-badge").count()
+        check(flow_badges == len(sup_picks), "픽 카드 수급 배지",
+              f"배지 {flow_badges}장 / 데이터 {len(sup_picks)}종목")
+        caution_picks = [p for p in data["picks"] if p.get("disclosure_risk") == "caution"]
+        pick_news = page.locator(".pick-card .news-badge").count()
+        check(pick_news == len(caution_picks), "픽 카드 공시 주의 배지",
+              f"배지 {pick_news}장 / 데이터 {len(caution_picks)}종목")
+        check(all(p.get("disclosure_risk") != "strong" for p in data["picks"]),
+              "악재 공시 종목은 픽에서 제외", f"픽 {len(data['picks'])}종목 중 악재 0")
+        risk_n = sum(1 for s in data["stocks"] if s.get("disclosure_risk"))
+        all_flags = page.locator("#allList .mini-flag.news").count()
+        check(all_flags == risk_n, "전체 목록 공시 배지", f"{all_flags}/{risk_n}종목")
+        sup_n = sum(1 for s in data["stocks"] if (s.get("supply_info") or {}).get("bonus"))
+        if sup_n:
+            check("외인 " in page.locator("#allList").inner_text(), "전체 목록 수급 줄 표시",
+                  f"수급 가산 {sup_n}종목")
+
         # 그리드 3열이 뷰포트 안에 들어오는지(가로 스크롤 없음)
         overflow = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         check(overflow <= 1, "가로 스크롤 없음", f"overflow {overflow}px")
@@ -237,6 +256,31 @@ def main() -> int:
         page.evaluate("() => { state.data.rebound_watch = window.__rbBackup2; renderRebound(); }")
         check(page.locator("#reboundList .rebound-card").count() == len(rb), "반등 목록 복원", f"{len(rb)}장")
 
+        # ---------- 공시 주의 · 픽 제외 섹션 ----------
+        dw = data.get("disclosure_watch") or []
+        risk_head = page.locator("#newsRiskHead")
+        risk_cards = page.locator("#newsRiskList .risk-card").count()
+        if dw:
+            check(risk_head.is_visible() and risk_cards == len(dw), "공시 주의(픽 제외) 섹션",
+                  f"{risk_cards}장 / 데이터 {len(dw)}종목")
+            top = dw[0]
+            first_txt = page.locator("#newsRiskList .risk-card").first.inner_text()
+            check(top["name"] in first_txt and top["disclosure_alerts"][0]["label"] in first_txt,
+                  "공시 주의 카드 종목·사유", first_txt.replace("\n", " ")[:120])
+            check(f"-{top.get('disclosure_penalty', 15)}" in first_txt, "공시 감점 표시",
+                  f"-{top.get('disclosure_penalty', 15)}점")
+            page.locator("#newsRiskList .risk-card").first.click()
+            page.wait_for_selector("#sheet:not(.hidden)")
+            sheet_txt = page.locator("#sheet").inner_text()
+            check(page.locator("#sheetTitle").inner_text() == top["name"],
+                  "공시 주의 카드 → 상세 시트", page.locator("#sheetTitle").inner_text())
+            check("수급 · 공시" in sheet_txt and top["disclosure_alerts"][0]["title"][:12] in sheet_txt,
+                  "시트 공시 내역 표시", [l for l in sheet_txt.splitlines() if "공시" in l][:2])
+            page.locator("#sheet .sheet-close").click()
+            page.wait_for_timeout(250)
+        else:
+            check(not risk_head.is_visible() and risk_cards == 0, "공시 주의 없음 — 섹션 숨김", "0장")
+
         # ---------- 시트: 예산 계산 ----------
         first_card = page.locator(".pick-card").first
         first_code = first_card.get_attribute("data-code")
@@ -258,6 +302,17 @@ def main() -> int:
               f"{want_t} / {want_s}")
         sheet_txt = page.locator("#sheet").inner_text()
         check("ATR" in sheet_txt, "시트 ATR 변동성 표시", [l for l in sheet_txt.splitlines() if "ATR" in l][:1])
+
+        # 수급 · 공시 섹션 (픽 종목 기준)
+        check("수급 · 공시" in sheet_txt, "시트 수급·공시 섹션",
+              [l for l in sheet_txt.splitlines() if "수급" in l][:1])
+        sup = stock.get("supply_info") or {}
+        if sup:
+            check(f"{sup['foreign_buy_days']}/5일" in sheet_txt and f"{sup['organ_buy_days']}/5일" in sheet_txt,
+                  "시트 외인·기관 순매수 일수", f"외인 {sup['foreign_buy_days']}/5 · 기관 {sup['organ_buy_days']}/5")
+        base = stock.get("base_score", stock["score"])
+        check(f"기술 {base}점" in sheet_txt, "시트 기술 점수·가산·감점 분해",
+              [l for l in sheet_txt.splitlines() if "기술" in l][:1])
 
         page.locator('#quickChips [data-budget="2000000"]').click()
         page.wait_for_timeout(150)
@@ -294,6 +349,28 @@ def main() -> int:
         page.wait_for_selector("#view-holdings.active")
         cards = page.locator(".hold-card").count()
         check(cards == len(seed), "보유 종목 자동 로드", f"{cards}개 (시드 {len(seed)}개)")
+
+        # +3% 본전 손절 배지 — 정규장 종가 기준 평단 대비 +3% 이상
+        def expected_breakeven() -> int:
+            n = 0
+            for h in seed:
+                stock_row = next((x for x in data["stocks"] if x["code"] == h["code"]), None)
+                close = stock_row["close"] if stock_row else (h.get("avg_price") or h.get("avgPrice") or 0)
+                avg = h.get("avg_price") or h.get("avgPrice") or 0
+                if avg and close >= avg * 1.03:
+                    n += 1
+            return n
+
+        if seed:
+            be_n = page.locator(".hold-card .be-badge").count()
+            want_be = expected_breakeven()
+            check(be_n == want_be, "+3% 본전손절 배지", f"배지 {be_n}개 / 기준 {want_be}개")
+            check(page.locator(".hold-card .be-line").count() == len(seed),
+                  "보유 종목 본전손절 안내 줄", f"{len(seed)}개")
+            if want_be:
+                check("본전손절 구간" in page.locator(".hold-card").first.inner_text()
+                      or "본전손절 구간" in page.locator("#holdingList").inner_text(),
+                      "본전손절 문구 노출", "+3% 구간/까지")
 
         hold_text = page.locator("#holdingList").inner_text()
         if not seed:
@@ -369,6 +446,8 @@ def main() -> int:
         check("스윙 3단 콤보" in rules_text and "brokerAdapter" in rules_text, "원칙·연동 탭 콘텐츠")
         check("5일선 위에서만" in rules_text and "ATR" in rules_text and "본전 손절" in rules_text,
               "3단 콤보 원칙 문구", "지수 5일선 · ATR · 본전 손절")
+        check("악재 공시는 감점" in rules_text and "+8점" in rules_text, "공시·수급 필터 원칙 문구",
+              "공시 -15점 · 수급 +8점")
         check("추천 기록" in rules_text, "추천 기록 섹션")
         rec_rows = page.locator("#recordCard .record-row").count()
         check(rec_rows >= 1, "추천 기록 저장", f"{rec_rows}일치")
