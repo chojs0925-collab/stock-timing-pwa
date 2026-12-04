@@ -9,7 +9,11 @@
 보유 종목: 실제 보유분은 data/holdings.local.json에만 두고(공개 저장소 제외 대상),
 공개 배포용 data/holdings.json은 빈 배열로 둔다.
 
-데이터 출처: 네이버 금융 공개 일봉 (fchart.stock.naver.com/sise.nhn)
+데이터 출처: 네이버 금융 공개 일봉 (fchart.stock.naver.com/sise.nhn),
+공시 목록(m.stock.naver.com/api/stock/{code}/disclosure, KOSCOM 경유 DART/KIND),
+투자자별 매매동향(m.stock.naver.com/api/stock/{code}/integration).
+공시·수급은 engine/disclosure.py · engine/supply.py 가 점수 가감점으로 바꾸고,
+조회 실패는 빈 목록으로 폴백해 분석을 막지 않는다.
 """
 from __future__ import annotations
 
