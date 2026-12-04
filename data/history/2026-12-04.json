@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-04",
- "generated_at": "2026-12-04T15:47:55+09:00",
+ "generated_at": "2026-12-04T20:16:19+09:00",
  "index": {
   "kospi": {
    "level": 5241.55,
@@ -78,7 +78,7 @@
    "stop": 9000,
    "target_pct": 14.05,
    "stop_pct": -7.02,
-   "atr_pct": 9.39,
+   "atr_pct": 9.44,
    "market_blocked": true,
    "advisory_only": true
   },
@@ -146,7 +146,7 @@
    "entry": 9680,
    "target": 11040,
    "stop": 9000,
-   "atr_pct": 9.39,
+   "atr_pct": 9.44,
    "market_blocked": true
   },
   {
@@ -213,7 +213,7 @@
    "code": "007810",
    "name": "코리아써키트",
    "signal": "WATCH",
-   "score": 55,
+   "score": 56,
    "close": 71500,
    "entry": 71500,
    "target": 81600,
@@ -350,7 +350,7 @@
    "entry": 2340,
    "target": 2670,
    "stop": 2175,
-   "atr_pct": 8.51,
+   "atr_pct": 8.6,
    "market_blocked": true
   },
   {
@@ -398,7 +398,7 @@
    "entry": 35600,
    "target": 40600,
    "stop": 33100,
-   "atr_pct": 9.48,
+   "atr_pct": 9.53,
    "market_blocked": true
   },
   {
@@ -513,7 +513,7 @@
    "code": "035420",
    "name": "NAVER",
    "signal": "SELL",
-   "score": 16,
+   "score": 21,
    "close": 162200,
    "entry": 162200,
    "target": 184600,
