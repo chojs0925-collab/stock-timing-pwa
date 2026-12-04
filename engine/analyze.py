@@ -565,6 +565,7 @@ def main() -> int:
             "blocked_markets": blocked_markets,
             "rebound_watch": len(rebound),
             "disclosure_risk": len(risk_codes),
+            "disclosure_caution": sum(1 for s in stocks if s.get("disclosure_risk") == "caution"),
             "disclosure_watch": len(disclosure_watch),
             "supply_bonus": sum(1 for s in stocks if (s.get("score_adjust") or {}).get("supply")),
             "disclosure_checked": sum(1 for s in stocks if s.get("disclosure_checked")),
