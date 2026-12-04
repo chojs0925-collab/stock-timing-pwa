@@ -61,6 +61,12 @@ def parse_date(value) -> date | None:
 def classify(title: str) -> tuple[str | None, str | None]:
     """공시 제목 → ('strong'|'caution'|None, 표시 이름)."""
     text = str(title or "")
+    # 우선주(예: SK증권우) 단기과열·투자경고는 보통주와 별개라 건너뛴다.
+    if re.search(r"우선주|우\)|우\s*\(", text) and re.search(r"투자경고|투자위험|단기과열", text):
+        return None, None
+    # 종속회사·자회사의 증자·사채는 모회사 지분 희석이 간접적이라 강한 악재에서 뺀다.
+    if re.search(r"종속회사|자회사", text) and re.search(r"유상증자|전환사채|신주인수권|교환사채", text):
+        return "caution", "종속회사 증자·사채"
     for label, rx in STRONG_RULES:
         if rx.search(text):
             return "strong", label

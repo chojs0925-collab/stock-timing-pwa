@@ -36,6 +36,10 @@ eq(disclosure.classify("(주)나래 횡령·배임 혐의 발생")[0], "strong",
 eq(disclosure.classify("(주)별빛 감사의견 거절")[0], "strong", "감사의견 거절 = 악재")
 
 eq(disclosure.classify("(주)하늘 투자주의종목 지정")[0], "caution", "투자주의 = 주의")
+eq(disclosure.classify("SK증권(주) 단기과열종목 지정 연장(SK증권우)")[0], None,
+   "우선주 단기과열은 보통주와 별개 — 무시")
+eq(disclosure.classify("(주)엘지에너지솔루션 (정정)유상증자결정(종속회사의 주요경영사항)")[0],
+   "caution", "종속회사 유상증자는 주의")
 eq(disclosure.classify("(주)미래 합병 결정")[0], "caution", "합병 = 주의")
 eq(disclosure.classify("(주)미래 인적분할 결정")[0], "caution", "인적분할 = 주의")
 
