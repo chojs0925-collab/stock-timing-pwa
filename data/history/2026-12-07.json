@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-07",
- "generated_at": "2026-12-07T15:47:12+09:00",
+ "generated_at": "2026-12-07T20:22:05+09:00",
  "index": {
   "kospi": {
    "level": 5223.94,
@@ -66,6 +66,23 @@
    "advisory_only": true
   },
   {
+   "code": "437730",
+   "name": "삼현",
+   "market": "KOSDAQ",
+   "close": 60300,
+   "signal": "WATCH",
+   "signal_label": "🟡 관망",
+   "score": 81,
+   "entry": 60300,
+   "target": 68800,
+   "stop": 56000,
+   "target_pct": 14.1,
+   "stop_pct": -7.13,
+   "atr_pct": 9.86,
+   "market_blocked": true,
+   "advisory_only": true
+  },
+  {
    "code": "0039P0",
    "name": "매드업",
    "market": "KOSDAQ",
@@ -79,23 +96,6 @@
    "target_pct": 14.11,
    "stop_pct": -7.05,
    "atr_pct": 10.28,
-   "market_blocked": true,
-   "advisory_only": true
-  },
-  {
-   "code": "437730",
-   "name": "삼현",
-   "market": "KOSDAQ",
-   "close": 60300,
-   "signal": "WATCH",
-   "signal_label": "🟡 관망",
-   "score": 76,
-   "entry": 60300,
-   "target": 68800,
-   "stop": 56000,
-   "target_pct": 14.1,
-   "stop_pct": -7.13,
-   "atr_pct": 9.86,
    "market_blocked": true,
    "advisory_only": true
   }
@@ -150,6 +150,18 @@
    "market_blocked": true
   },
   {
+   "code": "437730",
+   "name": "삼현",
+   "signal": "WATCH",
+   "score": 81,
+   "close": 60300,
+   "entry": 60300,
+   "target": 68800,
+   "stop": 56000,
+   "atr_pct": 9.86,
+   "market_blocked": true
+  },
+  {
    "code": "0039P0",
    "name": "매드업",
    "signal": "WATCH",
@@ -162,18 +174,6 @@
    "market_blocked": true
   },
   {
-   "code": "437730",
-   "name": "삼현",
-   "signal": "WATCH",
-   "score": 76,
-   "close": 60300,
-   "entry": 60300,
-   "target": 68800,
-   "stop": 56000,
-   "atr_pct": 9.86,
-   "market_blocked": true
-  },
-  {
    "code": "053800",
    "name": "안랩",
    "signal": "WATCH",
@@ -183,18 +183,6 @@
    "target": 220000,
    "stop": 179200,
    "atr_pct": 9.91,
-   "market_blocked": true
-  },
-  {
-   "code": "263860",
-   "name": "지니언스",
-   "signal": "WATCH",
-   "score": 74,
-   "close": 70700,
-   "entry": 70700,
-   "target": 80600,
-   "stop": 65700,
-   "atr_pct": 9.17,
    "market_blocked": true
   },
   {
@@ -231,6 +219,18 @@
    "target": 32550,
    "stop": 26550,
    "atr_pct": 11.51,
+   "market_blocked": true
+  },
+  {
+   "code": "263860",
+   "name": "지니언스",
+   "signal": "WATCH",
+   "score": 59,
+   "close": 70700,
+   "entry": 70700,
+   "target": 80600,
+   "stop": 65700,
+   "atr_pct": 9.17,
    "market_blocked": true
   },
   {
@@ -291,18 +291,6 @@
    "target": 296000,
    "stop": 241000,
    "atr_pct": 6.54,
-   "market_blocked": true
-  },
-  {
-   "code": "196170",
-   "name": "알테오젠",
-   "signal": "WATCH",
-   "score": 47,
-   "close": 180600,
-   "entry": 180600,
-   "target": 206000,
-   "stop": 167900,
-   "atr_pct": 6.73,
    "market_blocked": true
   },
   {
@@ -387,6 +375,18 @@
    "target": 38450,
    "stop": 31300,
    "atr_pct": 10.05,
+   "market_blocked": true
+  },
+  {
+   "code": "196170",
+   "name": "알테오젠",
+   "signal": "SELL",
+   "score": 42,
+   "close": 180600,
+   "entry": 180600,
+   "target": 206000,
+   "stop": 167900,
+   "atr_pct": 6.73,
    "market_blocked": true
   },
   {
