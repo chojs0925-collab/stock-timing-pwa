@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T07:29:59+09:00",
+ "generated_at": "2026-12-07T15:47:12+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -1250,6 +1250,96 @@
      "target_pct": 14.02,
      "stop_pct": -7.01,
      "atr_pct": 9.42,
+     "market_blocked": true,
+     "advisory_only": true
+    }
+   ]
+  },
+  {
+   "market_date": "2026-12-07",
+   "picks": [
+    {
+     "code": "006360",
+     "name": "GS건설",
+     "market": "KOSPI",
+     "close": 32300,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 93,
+     "entry": 32300,
+     "target": 36850,
+     "stop": 30000,
+     "target_pct": 14.09,
+     "stop_pct": -7.12,
+     "atr_pct": 6.97,
+     "market_blocked": true,
+     "advisory_only": true
+    },
+    {
+     "code": "068270",
+     "name": "셀트리온",
+     "market": "KOSPI",
+     "close": 217500,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 91,
+     "entry": 217500,
+     "target": 241000,
+     "stop": 205500,
+     "target_pct": 10.8,
+     "stop_pct": -5.52,
+     "atr_pct": 3.53,
+     "market_blocked": true,
+     "advisory_only": true
+    },
+    {
+     "code": "192820",
+     "name": "코스맥스",
+     "market": "KOSPI",
+     "close": 330500,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 91,
+     "entry": 330500,
+     "target": 377000,
+     "stop": 307000,
+     "target_pct": 14.07,
+     "stop_pct": -7.11,
+     "atr_pct": 6.4,
+     "market_blocked": true,
+     "advisory_only": true
+    },
+    {
+     "code": "0039P0",
+     "name": "매드업",
+     "market": "KOSDAQ",
+     "close": 8930,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 76,
+     "entry": 8930,
+     "target": 10190,
+     "stop": 8300,
+     "target_pct": 14.11,
+     "stop_pct": -7.05,
+     "atr_pct": 10.28,
+     "market_blocked": true,
+     "advisory_only": true
+    },
+    {
+     "code": "437730",
+     "name": "삼현",
+     "market": "KOSDAQ",
+     "close": 60300,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 76,
+     "entry": 60300,
+     "target": 68800,
+     "stop": 56000,
+     "target_pct": 14.1,
+     "stop_pct": -7.13,
+     "atr_pct": 9.86,
      "market_blocked": true,
      "advisory_only": true
     }
