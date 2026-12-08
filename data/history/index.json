@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T15:45:52+09:00",
+ "generated_at": "2026-12-08T20:17:34+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -1389,7 +1389,7 @@
      "close": 9310,
      "signal": "BUY",
      "signal_label": "🟢 매수",
-     "score": 87,
+     "score": 92,
      "entry": 9310,
      "target": 10620,
      "stop": 8650,

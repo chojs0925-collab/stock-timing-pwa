@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-08",
- "generated_at": "2026-12-08T15:45:52+09:00",
+ "generated_at": "2026-12-08T20:17:34+09:00",
  "index": {
   "kospi": {
    "level": 5328.41,
@@ -55,7 +55,7 @@
    "close": 9310,
    "signal": "BUY",
    "signal_label": "🟢 매수",
-   "score": 87,
+   "score": 92,
    "entry": 9310,
    "target": 10620,
    "stop": 8650,
@@ -141,7 +141,7 @@
    "code": "0039P0",
    "name": "매드업",
    "signal": "BUY",
-   "score": 87,
+   "score": 92,
    "close": 9310,
    "entry": 9310,
    "target": 10620,
@@ -218,7 +218,7 @@
    "entry": 30450,
    "target": 34750,
    "stop": 28300,
-   "atr_pct": 10.64,
+   "atr_pct": 10.66,
    "market_blocked": false
   },
   {
@@ -242,7 +242,7 @@
    "entry": 72700,
    "target": 82900,
    "stop": 67600,
-   "atr_pct": 11.96,
+   "atr_pct": 12.0,
    "market_blocked": true
   },
   {
@@ -254,7 +254,7 @@
    "entry": 184900,
    "target": 211000,
    "stop": 171900,
-   "atr_pct": 9.08,
+   "atr_pct": 9.1,
    "market_blocked": true
   },
   {
@@ -266,7 +266,7 @@
    "entry": 1893,
    "target": 2160,
    "stop": 1760,
-   "atr_pct": 5.52,
+   "atr_pct": 5.54,
    "market_blocked": true
   },
   {
@@ -290,7 +290,7 @@
    "entry": 85600,
    "target": 97600,
    "stop": 79600,
-   "atr_pct": 11.47,
+   "atr_pct": 11.66,
    "market_blocked": true
   },
   {
@@ -314,7 +314,7 @@
    "entry": 2370,
    "target": 2705,
    "stop": 2200,
-   "atr_pct": 8.54,
+   "atr_pct": 8.75,
    "market_blocked": false
   },
   {
@@ -338,7 +338,7 @@
    "entry": 1270000,
    "target": 1448000,
    "stop": 1181000,
-   "atr_pct": 8.13,
+   "atr_pct": 8.14,
    "market_blocked": true
   },
   {
@@ -362,7 +362,7 @@
    "entry": 49700,
    "target": 56700,
    "stop": 46200,
-   "atr_pct": 7.19,
+   "atr_pct": 7.21,
    "market_blocked": true
   },
   {
@@ -374,7 +374,7 @@
    "entry": 154900,
    "target": 176600,
    "stop": 144000,
-   "atr_pct": 11.0,
+   "atr_pct": 11.01,
    "market_blocked": false
   },
   {
@@ -446,7 +446,7 @@
    "entry": 34600,
    "target": 39450,
    "stop": 32150,
-   "atr_pct": 9.55,
+   "atr_pct": 9.58,
    "market_blocked": false
   },
   {
@@ -458,7 +458,7 @@
    "entry": 187000,
    "target": 213500,
    "stop": 173900,
-   "atr_pct": 6.69,
+   "atr_pct": 6.71,
    "market_blocked": true
   },
   {
@@ -468,9 +468,9 @@
    "score": 37,
    "close": 31250,
    "entry": 31250,
-   "target": 34900,
-   "stop": 29400,
-   "atr_pct": 3.89,
+   "target": 35050,
+   "stop": 29350,
+   "atr_pct": 4.02,
    "market_blocked": true
   },
   {
@@ -506,7 +506,7 @@
    "entry": 41600,
    "target": 47450,
    "stop": 38650,
-   "atr_pct": 8.68,
+   "atr_pct": 8.7,
    "market_blocked": false
   },
   {
