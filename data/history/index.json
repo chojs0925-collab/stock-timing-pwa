@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T07:26:33+09:00",
+ "generated_at": "2026-12-08T15:45:52+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -1342,6 +1342,96 @@
      "atr_pct": 9.69,
      "market_blocked": true,
      "advisory_only": true
+    }
+   ]
+  },
+  {
+   "market_date": "2026-12-08",
+   "picks": [
+    {
+     "code": "068270",
+     "name": "셀트리온",
+     "market": "KOSPI",
+     "close": 219500,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 96,
+     "entry": 219500,
+     "target": 242500,
+     "stop": 208000,
+     "target_pct": 10.48,
+     "stop_pct": -5.24,
+     "atr_pct": 3.47,
+     "market_blocked": true,
+     "advisory_only": true
+    },
+    {
+     "code": "192820",
+     "name": "코스맥스",
+     "market": "KOSPI",
+     "close": 319500,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 96,
+     "entry": 319500,
+     "target": 364500,
+     "stop": 297000,
+     "target_pct": 14.08,
+     "stop_pct": -7.04,
+     "atr_pct": 6.59,
+     "market_blocked": true,
+     "advisory_only": true
+    },
+    {
+     "code": "0039P0",
+     "name": "매드업",
+     "market": "KOSDAQ",
+     "close": 9310,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 87,
+     "entry": 9310,
+     "target": 10620,
+     "stop": 8650,
+     "target_pct": 14.07,
+     "stop_pct": -7.09,
+     "atr_pct": 10.12,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "006360",
+     "name": "GS건설",
+     "market": "KOSPI",
+     "close": 32300,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 79,
+     "entry": 32300,
+     "target": 36850,
+     "stop": 30000,
+     "target_pct": 14.09,
+     "stop_pct": -7.12,
+     "atr_pct": 6.88,
+     "market_blocked": true,
+     "advisory_only": true
+    },
+    {
+     "code": "437730",
+     "name": "삼현",
+     "market": "KOSDAQ",
+     "close": 61100,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 76,
+     "entry": 61100,
+     "target": 69700,
+     "stop": 56800,
+     "target_pct": 14.08,
+     "stop_pct": -7.04,
+     "atr_pct": 9.34,
+     "market_blocked": false,
+     "advisory_only": false
     }
    ]
   }
