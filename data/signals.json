@@ -1,7 +1,7 @@
 {
  "app": "국장 매매 타이밍",
  "version": 1,
- "generated_at": "2026-12-09T13:12:42+09:00",
+ "generated_at": "2026-12-09T15:42:40+09:00",
  "market_date": "2026-12-08",
  "source": "네이버 금융 일봉 (fchart.stock.naver.com/sise.nhn)",
  "params": {
@@ -317,9 +317,9 @@
    },
    "market_blocked": true,
    "blocked_from": "BUY",
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null,
+   "after_price": 221500,
+   "after_change_pct": 0.91,
+   "after_status": "OPEN",
    "advisory_only": true
   },
   {
@@ -381,9 +381,9 @@
    },
    "market_blocked": true,
    "blocked_from": "BUY",
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null,
+   "after_price": 331000,
+   "after_change_pct": 3.6,
+   "after_status": "OPEN",
    "advisory_only": true
   },
   {
@@ -567,9 +567,9 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null,
+   "after_price": 66700,
+   "after_change_pct": 9.17,
+   "after_status": "OPEN",
    "advisory_only": false
   }
  ],
@@ -633,9 +633,9 @@
    },
    "market_blocked": true,
    "blocked_from": "BUY",
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 221500,
+   "after_change_pct": 0.91,
+   "after_status": "OPEN"
   },
   {
    "code": "192820",
@@ -696,9 +696,9 @@
    },
    "market_blocked": true,
    "blocked_from": "BUY",
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 331000,
+   "after_change_pct": 3.6,
+   "after_status": "OPEN"
   },
   {
    "code": "020560",
@@ -779,9 +779,9 @@
    },
    "market_blocked": true,
    "blocked_from": "BUY",
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 8390,
+   "after_change_pct": -0.83,
+   "after_status": "OPEN"
   },
   {
    "code": "0039P0",
@@ -1033,9 +1033,9 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 66700,
+   "after_change_pct": 9.17,
+   "after_status": "OPEN"
   },
   {
    "code": "053800",
@@ -1393,9 +1393,9 @@
     "label": "외인 순매수 우위"
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 73100,
+   "after_change_pct": 0.55,
+   "after_status": "OPEN"
   },
   {
    "code": "001510",
@@ -1517,9 +1517,9 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 182400,
+   "after_change_pct": -1.35,
+   "after_status": "OPEN"
   },
   {
    "code": "036930",
@@ -1641,9 +1641,9 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 153900,
+   "after_change_pct": -0.52,
+   "after_status": "OPEN"
   },
   {
    "code": "247540",
@@ -1703,9 +1703,9 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 97500,
+   "after_change_pct": 0.1,
+   "after_status": "OPEN"
   },
   {
    "code": "353200",
@@ -1827,9 +1827,9 @@
     "label": "외인 순매수 우위"
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 268500,
+   "after_change_pct": -2.54,
+   "after_status": "OPEN"
   },
   {
    "code": "475040",
@@ -1958,9 +1958,9 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 180000,
+   "after_change_pct": -1.91,
+   "after_status": "OPEN"
   },
   {
    "code": "000660",
@@ -2020,9 +2020,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 1227000,
+   "after_change_pct": -3.39,
+   "after_status": "OPEN"
   },
   {
    "code": "005380",
@@ -2082,9 +2082,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 274000,
+   "after_change_pct": 1.29,
+   "after_status": "OPEN"
   },
   {
    "code": "009150",
@@ -2144,9 +2144,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 945000,
+   "after_change_pct": -2.38,
+   "after_status": "OPEN"
   },
   {
    "code": "034020",
@@ -2206,9 +2206,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 49850,
+   "after_change_pct": 0.3,
+   "after_status": "OPEN"
   },
   {
    "code": "086520",
@@ -2268,9 +2268,9 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 74200,
+   "after_change_pct": -1.46,
+   "after_status": "OPEN"
   },
   {
    "code": "402340",
@@ -2330,9 +2330,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 736000,
+   "after_change_pct": -4.42,
+   "after_status": "OPEN"
   },
   {
    "code": "000990",
@@ -2392,9 +2392,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 76600,
+   "after_change_pct": -1.79,
+   "after_status": "OPEN"
   },
   {
    "code": "089030",
@@ -2516,9 +2516,9 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 182100,
+   "after_change_pct": -2.62,
+   "after_status": "OPEN"
   },
   {
    "code": "035720",
@@ -2666,9 +2666,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 332500,
+   "after_change_pct": 1.99,
+   "after_status": "OPEN"
   },
   {
    "code": "222800",
@@ -2742,9 +2742,9 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 103800,
+   "after_change_pct": -3.98,
+   "after_status": "OPEN"
   },
   {
    "code": "403870",
@@ -2882,15 +2882,15 @@
     "label": "외인 순매수 우위"
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 163800,
+   "after_change_pct": 0.55,
+   "after_status": "OPEN"
   }
  ],
  "errors": [],
  "regular_close_preserved": 0,
  "quote_session": {
-  "mode": "regular",
-  "updated_at": "2026-12-09T13:12:42+09:00"
+  "mode": "after",
+  "updated_at": "2026-12-09T15:42:40+09:00"
  }
 }
