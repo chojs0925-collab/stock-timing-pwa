@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T15:48:27+09:00",
+ "generated_at": "2026-12-09T20:18:05+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -1439,23 +1439,6 @@
    "market_date": "2026-12-09",
    "picks": [
     {
-     "code": "0039P0",
-     "name": "매드업",
-     "market": "KOSDAQ",
-     "close": 10840,
-     "signal": "WATCH",
-     "signal_label": "🟡 관망",
-     "score": 96,
-     "entry": 10840,
-     "target": 12360,
-     "stop": 10080,
-     "target_pct": 14.02,
-     "stop_pct": -7.01,
-     "atr_pct": 9.52,
-     "market_blocked": true,
-     "advisory_only": true
-    },
-    {
      "code": "068270",
      "name": "셀트리온",
      "market": "KOSPI",
@@ -1507,13 +1490,30 @@
      "advisory_only": true
     },
     {
+     "code": "0039P0",
+     "name": "매드업",
+     "market": "KOSDAQ",
+     "close": 10840,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 89,
+     "entry": 10840,
+     "target": 12360,
+     "stop": 10080,
+     "target_pct": 14.02,
+     "stop_pct": -7.01,
+     "atr_pct": 9.52,
+     "market_blocked": true,
+     "advisory_only": true
+    },
+    {
      "code": "030530",
      "name": "원익홀딩스",
      "market": "KOSDAQ",
      "close": 31900,
      "signal": "WATCH",
      "signal_label": "🟡 관망",
-     "score": 81,
+     "score": 86,
      "entry": 31900,
      "target": 36400,
      "stop": 29650,

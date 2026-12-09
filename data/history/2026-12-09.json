@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-09",
- "generated_at": "2026-12-09T15:48:27+09:00",
+ "generated_at": "2026-12-09T20:18:05+09:00",
  "index": {
   "kospi": {
    "level": 5260.88,
@@ -14,23 +14,6 @@
   }
  },
  "picks": [
-  {
-   "code": "0039P0",
-   "name": "매드업",
-   "market": "KOSDAQ",
-   "close": 10840,
-   "signal": "WATCH",
-   "signal_label": "🟡 관망",
-   "score": 96,
-   "entry": 10840,
-   "target": 12360,
-   "stop": 10080,
-   "target_pct": 14.02,
-   "stop_pct": -7.01,
-   "atr_pct": 9.52,
-   "market_blocked": true,
-   "advisory_only": true
-  },
   {
    "code": "068270",
    "name": "셀트리온",
@@ -83,13 +66,30 @@
    "advisory_only": true
   },
   {
+   "code": "0039P0",
+   "name": "매드업",
+   "market": "KOSDAQ",
+   "close": 10840,
+   "signal": "WATCH",
+   "signal_label": "🟡 관망",
+   "score": 89,
+   "entry": 10840,
+   "target": 12360,
+   "stop": 10080,
+   "target_pct": 14.02,
+   "stop_pct": -7.01,
+   "atr_pct": 9.52,
+   "market_blocked": true,
+   "advisory_only": true
+  },
+  {
    "code": "030530",
    "name": "원익홀딩스",
    "market": "KOSDAQ",
    "close": 31900,
    "signal": "WATCH",
    "signal_label": "🟡 관망",
-   "score": 81,
+   "score": 86,
    "entry": 31900,
    "target": 36400,
    "stop": 29650,
@@ -101,18 +101,6 @@
   }
  ],
  "all": [
-  {
-   "code": "0039P0",
-   "name": "매드업",
-   "signal": "WATCH",
-   "score": 96,
-   "close": 10840,
-   "entry": 10840,
-   "target": 12360,
-   "stop": 10080,
-   "atr_pct": 9.52,
-   "market_blocked": true
-  },
   {
    "code": "068270",
    "name": "셀트리온",
@@ -150,6 +138,30 @@
    "market_blocked": true
   },
   {
+   "code": "0039P0",
+   "name": "매드업",
+   "signal": "WATCH",
+   "score": 89,
+   "close": 10840,
+   "entry": 10840,
+   "target": 12360,
+   "stop": 10080,
+   "atr_pct": 9.52,
+   "market_blocked": true
+  },
+  {
+   "code": "030530",
+   "name": "원익홀딩스",
+   "signal": "WATCH",
+   "score": 86,
+   "close": 31900,
+   "entry": 31900,
+   "target": 36400,
+   "stop": 29650,
+   "atr_pct": 9.97,
+   "market_blocked": true
+  },
+  {
    "code": "020560",
    "name": "아시아나항공",
    "signal": "WATCH",
@@ -159,18 +171,6 @@
    "target": 9570,
    "stop": 7800,
    "atr_pct": 4.7,
-   "market_blocked": true
-  },
-  {
-   "code": "030530",
-   "name": "원익홀딩스",
-   "signal": "WATCH",
-   "score": 81,
-   "close": 31900,
-   "entry": 31900,
-   "target": 36400,
-   "stop": 29650,
-   "atr_pct": 9.97,
    "market_blocked": true
   },
   {
@@ -254,7 +254,7 @@
    "entry": 1877,
    "target": 2140,
    "stop": 1745,
-   "atr_pct": 5.3,
+   "atr_pct": 5.31,
    "market_blocked": true
   },
   {
