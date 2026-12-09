@@ -1,7 +1,7 @@
 {
  "app": "국장 매매 타이밍",
  "version": 1,
- "generated_at": "2026-12-10T07:24:29+09:00",
+ "generated_at": "2026-12-10T08:48:10+09:00",
  "market_date": "2026-12-09",
  "source": "네이버 금융 일봉 (fchart.stock.naver.com/sise.nhn)",
  "params": {
@@ -44,23 +44,23 @@
   "tick_table": "KRX 호가단위: <2,000원 1원 / ~5,000원 5원 / ~20,000원 10원 / ~50,000원 50원 / ~200,000원 100원 / ~500,000원 500원 / 이상 1,000원"
  },
  "summary": {
-  "analyzed": 35,
+  "analyzed": 36,
   "buy": 0,
-  "watch": 20,
+  "watch": 21,
   "sell": 15,
-  "avg_change_pct": -0.09,
-  "avg_score": 52.7,
+  "avg_change_pct": -0.17,
+  "avg_score": 52.5,
   "blocked_buy": 7,
   "blocked_markets": [
    "KOSPI",
    "KOSDAQ"
   ],
   "rebound_watch": 0,
-  "disclosure_risk": 8,
+  "disclosure_risk": 9,
   "disclosure_caution": 4,
   "disclosure_watch": 5,
   "supply_bonus": 19,
-  "disclosure_checked": 35
+  "disclosure_checked": 36
  },
  "index": {
   "kospi": {
@@ -1575,13 +1575,13 @@
    "rsi14": 54.0,
    "ret5": 3.75,
    "rebound_watch": false,
-   "vol_ratio": 0.73,
+   "vol_ratio": 0.76,
    "drawdown_from_high20": -5.44,
    "high20": 163700,
    "score": 48,
    "signal": "WATCH",
    "signal_label": "🟡 관망",
-   "reason": "20일선(151,540원)은 지키고 있지만 60일선과의 배열은 아직 엇갈려요. 거래량은 20일 평균의 0.7배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(146,200원 · 14일 변동성(ATR 3.7%))를 지키세요.",
+   "reason": "20일선(151,540원)은 지키고 있지만 60일선과의 배열은 아직 엇갈려요. 거래량은 20일 평균의 0.8배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(146,200원 · 14일 변동성(ATR 3.7%))를 지키세요.",
    "flags": [
     "역배열"
    ],
@@ -1871,6 +1871,75 @@
    "after_status": null
   },
   {
+   "code": "032790",
+   "name": "엠젠솔루션",
+   "market": "KOSDAQ",
+   "sector": "ICT·AI안전",
+   "date": "2026-12-09",
+   "close": 1212,
+   "prev_close": 1249,
+   "change_pct": -2.96,
+   "ma20": 1087,
+   "ma60": 1169,
+   "ma20_slope5": 5.08,
+   "rsi14": 56.3,
+   "ret5": -8.73,
+   "rebound_watch": false,
+   "vol_ratio": 0.42,
+   "drawdown_from_high20": -22.01,
+   "high20": 1554,
+   "score": 45,
+   "signal": "WATCH",
+   "signal_label": "🟡 관망",
+   "reason": "20일선(1,087원)은 지키고 있지만 60일선과의 배열은 아직 엇갈려요. 거래량은 20일 평균의 0.4배로 아직 조용해요. 고점 대비 22% 빠진 상태라 반등 확인이 먼저예요. 지금은 추격보다 1,127원 손절선(-7.0%)을 염두에 둔 소액 분할이 안전해요. 손절·목표 폭은 14일 변동성(ATR 11.6%)으로 정했어요.",
+   "flags": [
+    "공시주의"
+   ],
+   "atr14": 140.52,
+   "atr_pct": 11.59,
+   "breakeven_trigger_pct": 3.0,
+   "entry": 1212,
+   "target": 1382,
+   "stop": 1127,
+   "target_pct": 14.03,
+   "stop_pct": -7.01,
+   "basis": "atr",
+   "history_days": 160,
+   "base_score": 60,
+   "score_adjust": {
+    "supply": 0,
+    "disclosure": -15,
+    "total": -15
+   },
+   "disclosure_alerts": [
+    {
+     "date": "2026-12-09",
+     "title": "(주)엠젠솔루션 (정정)전환사채권발행결정(제26회차)",
+     "level": "strong",
+     "label": "전환사채(CB)"
+    }
+   ],
+   "disclosure_recent": 1,
+   "disclosure_risk": "strong",
+   "disclosure_penalty": 15,
+   "disclosure_checked": true,
+   "supply_info": {
+    "days": 5,
+    "latest_date": "2026-12-09",
+    "foreign_buy_days": 2,
+    "organ_buy_days": 2,
+    "both_buy_days": 0,
+    "foreign_latest": 26366,
+    "organ_latest": 0,
+    "bonus": 0,
+    "label": ""
+   },
+   "market_blocked": true,
+   "after_price": null,
+   "after_change_pct": null,
+   "after_status": null
+  },
+  {
    "code": "196170",
    "name": "알테오젠",
    "market": "KOSDAQ",
@@ -1954,13 +2023,13 @@
    "rsi14": 49.0,
    "ret5": -2.61,
    "rebound_watch": false,
-   "vol_ratio": 0.54,
+   "vol_ratio": 0.56,
    "drawdown_from_high20": -13.91,
    "high20": 1431000,
    "score": 42,
    "signal": "SELL",
    "signal_label": "🔴 주의",
-   "reason": "20일선(1,183,000원)은 지키고 있지만 60일선과의 배열은 아직 엇갈려요. 거래량은 20일 평균의 0.5배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(1,145,000원 · 14일 변동성(ATR 8.0%))를 지키세요.",
+   "reason": "20일선(1,183,000원)은 지키고 있지만 60일선과의 배열은 아직 엇갈려요. 거래량은 20일 평균의 0.6배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(1,145,000원 · 14일 변동성(ATR 8.0%))를 지키세요.",
    "flags": [
     "역배열"
    ],
@@ -2264,7 +2333,7 @@
    "rsi14": 45.9,
    "ret5": -10.04,
    "rebound_watch": false,
-   "vol_ratio": 0.76,
+   "vol_ratio": 0.79,
    "drawdown_from_high20": -18.51,
    "high20": 902000,
    "score": 42,
@@ -2670,7 +2739,7 @@
    "rsi14": 42.2,
    "ret5": -5.0,
    "rebound_watch": false,
-   "vol_ratio": 0.67,
+   "vol_ratio": 0.68,
    "drawdown_from_high20": -15.56,
    "high20": 216000,
    "score": 26,

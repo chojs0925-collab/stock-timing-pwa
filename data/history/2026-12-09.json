@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-09",
- "generated_at": "2026-12-10T07:24:29+09:00",
+ "generated_at": "2026-12-10T08:48:10+09:00",
  "index": {
   "kospi": {
    "level": 5260.88,
@@ -339,6 +339,18 @@
    "target": 208000,
    "stop": 169400,
    "atr_pct": 8.79,
+   "market_blocked": true
+  },
+  {
+   "code": "032790",
+   "name": "엠젠솔루션",
+   "signal": "WATCH",
+   "score": 45,
+   "close": 1212,
+   "entry": 1212,
+   "target": 1382,
+   "stop": 1127,
+   "atr_pct": 11.59,
    "market_blocked": true
   },
   {

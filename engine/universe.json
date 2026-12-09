@@ -1,6 +1,6 @@
 {
   "note": "분석 대상 종목 = engine/rotate_universe.py 가 금요일 장후 주 1회 자동 교체하는 목록 (코스피·코스닥 시총 3,000억원 이상, 스팩·ETF·ETN·우선주·리츠·거래정지 제외, 최근 20거래일 평균 거래대금 순). pinned=true 는 자동 교체에서 제외하는 고정 종목이다. 실제 보유 수량·평균단가는 이 파일에 없다.",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-10",
   "rotation": {
     "run_at": "2026-12-04T15:44:27+09:00",
     "ref_date": "2026-12-04",
@@ -58,6 +58,7 @@
     {"code": "437730", "name": "삼현", "market": "KOSDAQ", "sector": "자동차부품", "bucket": "KOSDAQ_M", "pinned": true, "liq20_eok": 480.2},
     {"code": "0039P0", "name": "매드업", "market": "KOSDAQ", "sector": "광고·AI", "bucket": "KOSDAQ_M", "pinned": true, "liq20_eok": 191.0},
     {"code": "089030", "name": "테크윙", "market": "KOSDAQ", "sector": "반도체장비", "bucket": "KOSDAQ_M", "pinned": true, "liq20_eok": 162.0},
-    {"code": "475040", "name": "스트라드비젼", "market": "KOSDAQ", "sector": "자율주행 반도체", "bucket": "KOSDAQ_M", "pinned": true, "liq20_eok": 3.4}
+    {"code": "475040", "name": "스트라드비젼", "market": "KOSDAQ", "sector": "자율주행 반도체", "bucket": "KOSDAQ_M", "pinned": true, "liq20_eok": 3.4},
+    {"code": "032790", "name": "엠젠솔루션", "market": "KOSDAQ", "sector": "ICT·AI안전", "bucket": "KOSDAQ_M", "pinned": true, "liq20_eok": 17.3}
   ]
 }
