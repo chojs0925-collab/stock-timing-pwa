@@ -56,7 +56,7 @@
     {"code": "403870", "name": "HPSP", "market": "KOSDAQ", "sector": "", "bucket": "KOSDAQ_M", "pinned": false, "liq20_eok": 767.8},
     {"code": "010170", "name": "대한광통신", "market": "KOSDAQ", "sector": "통신장비", "bucket": "KOSDAQ_M", "pinned": false, "liq20_eok": 630.0},
     {"code": "437730", "name": "삼현", "market": "KOSDAQ", "sector": "자동차부품", "bucket": "KOSDAQ_M", "pinned": true, "liq20_eok": 480.2},
-    {"code": "0039P0", "name": "매드업", "market": "KOSDAQ", "sector": "광고·AI", "bucket": "KOSDAQ_M", "pinned": true, "liq20_eok": 191.0},
+    {"code": "0039P0", "name": "매드업", "market": "KOSDAQ", "sector": "광고·AI", "bucket": "KOSDAQ_M", "pinned": false, "liq20_eok": 191.0},
     {"code": "089030", "name": "테크윙", "market": "KOSDAQ", "sector": "반도체장비", "bucket": "KOSDAQ_M", "pinned": true, "liq20_eok": 162.0},
     {"code": "475040", "name": "스트라드비젼", "market": "KOSDAQ", "sector": "자율주행 반도체", "bucket": "KOSDAQ_M", "pinned": true, "liq20_eok": 3.4},
     {"code": "032790", "name": "엠젠솔루션", "market": "KOSDAQ", "sector": "ICT·AI안전", "bucket": "KOSDAQ_M", "pinned": true, "liq20_eok": 17.3}
