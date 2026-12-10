@@ -20,11 +20,12 @@
 선정 기준
     - 버킷: 대형주 = 시총 4조원 이상, 중소형주 = 시총 3,000억~4조원
     - 순위: 최근 20거래일 평균 거래대금(종가×거래량) — 하루짜리 급등 거래량에 휘둘리지 않게
-    - 정원(기본 35): 코스피 대형 12 · 코스피 중소형 9 · 코스닥 대형 5 · 코스닥 중소형 9
+    - 정원(기본 36): 코스피 대형 12 · 코스피 중소형 9 · 코스닥 대형 5 · 코스닥 중소형 10
       (직전 35종목 구성의 시장·규모 배분과 중소형 비중 약 50%를 유지하면서 코스닥 대형
-       주도주 슬롯을 2→5로 늘린 값. BUCKET_QUOTA 상수로 조정한다)
+       주도주 슬롯을 2→5로 늘린 값. 12-10 엠젠솔루션 고정 편입으로 코스닥 중소형을 9→10으로
+       한 칸 늘려 기존 종목이 정원 부족으로 밀려나지 않게 했다. BUCKET_QUOTA 상수로 조정한다)
     - 유지 우선: 지금 들어 있는 종목은 정원의 1.5배 순위 안이면 그대로 두고, 새 종목은
-      정원 안(상위 N위)에 들 때만 넣는다. 매주 35종목이 통째로 갈리는 것을 막는 장치다.
+      정원 안(상위 N위)에 들 때만 넣는다. 매주 36종목이 통째로 갈리는 것을 막는 장치다.
 
 한계
     - 네이버 공개 데이터에는 '관리종목' 지정 여부가 없다. 거래정지·거래대금 0 필터와
@@ -56,7 +57,7 @@ UNIVERSE_PATH = os.path.join(ENGINE, "universe.json")
 ROTATION_PATH = os.path.join(DATA, "universe_rotation.json")
 EXCLUDE_FILE = os.path.join(ENGINE, "exclude.local.json")
 
-TOTAL_TARGET = 35
+TOTAL_TARGET = 36
 BUCKETS = ("KOSPI_L", "KOSPI_M", "KOSDAQ_L", "KOSDAQ_M")
 BUCKET_LABEL = {
     "KOSPI_L": "코스피 대형(4조원↑)",
@@ -64,7 +65,7 @@ BUCKET_LABEL = {
     "KOSDAQ_L": "코스닥 대형(4조원↑)",
     "KOSDAQ_M": "코스닥 중소형(3,000억~4조원)",
 }
-BUCKET_QUOTA = {"KOSPI_L": 12, "KOSPI_M": 9, "KOSDAQ_L": 5, "KOSDAQ_M": 9}
+BUCKET_QUOTA = {"KOSPI_L": 12, "KOSPI_M": 9, "KOSDAQ_L": 5, "KOSDAQ_M": 10}
 
 LARGE_MIN_EOK = 40_000      # 4조원
 MID_MIN_EOK = 3_000         # 3,000억원
