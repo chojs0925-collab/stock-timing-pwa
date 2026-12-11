@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T07:26:45+09:00",
+ "generated_at": "2026-12-11T15:47:30+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -1612,6 +1612,96 @@
      "atr_pct": 8.2,
      "market_blocked": false,
      "advisory_only": false
+    }
+   ]
+  },
+  {
+   "market_date": "2026-12-11",
+   "picks": [
+    {
+     "code": "064400",
+     "name": "LG씨엔에스",
+     "market": "KOSPI",
+     "close": 91100,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 100,
+     "entry": 91100,
+     "target": 103900,
+     "stop": 84700,
+     "target_pct": 14.05,
+     "stop_pct": -7.03,
+     "atr_pct": 7.51,
+     "market_blocked": true,
+     "advisory_only": true
+    },
+    {
+     "code": "437730",
+     "name": "삼현",
+     "market": "KOSDAQ",
+     "close": 81400,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 96,
+     "entry": 81400,
+     "target": 92800,
+     "stop": 75700,
+     "target_pct": 14.0,
+     "stop_pct": -7.0,
+     "atr_pct": 8.16,
+     "market_blocked": true,
+     "advisory_only": true
+    },
+    {
+     "code": "192820",
+     "name": "코스맥스",
+     "market": "KOSPI",
+     "close": 339500,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 91,
+     "entry": 339500,
+     "target": 387500,
+     "stop": 315500,
+     "target_pct": 14.14,
+     "stop_pct": -7.07,
+     "atr_pct": 6.11,
+     "market_blocked": true,
+     "advisory_only": true
+    },
+    {
+     "code": "277810",
+     "name": "레인보우로보틱스",
+     "market": "KOSDAQ",
+     "close": 551000,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 91,
+     "entry": 551000,
+     "target": 629000,
+     "stop": 512000,
+     "target_pct": 14.16,
+     "stop_pct": -7.08,
+     "atr_pct": 7.51,
+     "market_blocked": true,
+     "advisory_only": true
+    },
+    {
+     "code": "475040",
+     "name": "스트라드비젼",
+     "market": "KOSDAQ",
+     "close": 2515,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 75,
+     "entry": 2515,
+     "target": 2870,
+     "stop": 2335,
+     "target_pct": 14.12,
+     "stop_pct": -7.16,
+     "atr_pct": 8.21,
+     "market_blocked": true,
+     "advisory_only": true
     }
    ]
   }
