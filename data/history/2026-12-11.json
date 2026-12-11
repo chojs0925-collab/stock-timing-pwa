@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-11",
- "generated_at": "2026-12-11T15:47:30+09:00",
+ "generated_at": "2026-12-11T20:17:38+09:00",
  "index": {
   "kospi": {
    "level": 5064.32,
@@ -49,23 +49,6 @@
    "advisory_only": true
   },
   {
-   "code": "192820",
-   "name": "코스맥스",
-   "market": "KOSPI",
-   "close": 339500,
-   "signal": "WATCH",
-   "signal_label": "🟡 관망",
-   "score": 91,
-   "entry": 339500,
-   "target": 387500,
-   "stop": 315500,
-   "target_pct": 14.14,
-   "stop_pct": -7.07,
-   "atr_pct": 6.11,
-   "market_blocked": true,
-   "advisory_only": true
-  },
-  {
    "code": "277810",
    "name": "레인보우로보틱스",
    "market": "KOSDAQ",
@@ -79,6 +62,23 @@
    "target_pct": 14.16,
    "stop_pct": -7.08,
    "atr_pct": 7.51,
+   "market_blocked": true,
+   "advisory_only": true
+  },
+  {
+   "code": "192820",
+   "name": "코스맥스",
+   "market": "KOSPI",
+   "close": 339500,
+   "signal": "WATCH",
+   "signal_label": "🟡 관망",
+   "score": 86,
+   "entry": 339500,
+   "target": 387500,
+   "stop": 315500,
+   "target_pct": 14.14,
+   "stop_pct": -7.07,
+   "atr_pct": 6.11,
    "market_blocked": true,
    "advisory_only": true
   },
@@ -126,18 +126,6 @@
    "market_blocked": true
   },
   {
-   "code": "192820",
-   "name": "코스맥스",
-   "signal": "WATCH",
-   "score": 91,
-   "close": 339500,
-   "entry": 339500,
-   "target": 387500,
-   "stop": 315500,
-   "atr_pct": 6.11,
-   "market_blocked": true
-  },
-  {
    "code": "277810",
    "name": "레인보우로보틱스",
    "signal": "WATCH",
@@ -147,6 +135,18 @@
    "target": 629000,
    "stop": 512000,
    "atr_pct": 7.51,
+   "market_blocked": true
+  },
+  {
+   "code": "192820",
+   "name": "코스맥스",
+   "signal": "WATCH",
+   "score": 86,
+   "close": 339500,
+   "entry": 339500,
+   "target": 387500,
+   "stop": 315500,
+   "atr_pct": 6.11,
    "market_blocked": true
   },
   {
@@ -174,6 +174,18 @@
    "market_blocked": true
   },
   {
+   "code": "030530",
+   "name": "원익홀딩스",
+   "signal": "WATCH",
+   "score": 71,
+   "close": 29700,
+   "entry": 29700,
+   "target": 33900,
+   "stop": 27600,
+   "atr_pct": 10.64,
+   "market_blocked": true
+  },
+  {
    "code": "010170",
    "name": "대한광통신",
    "signal": "WATCH",
@@ -183,18 +195,6 @@
    "target": 17260,
    "stop": 14080,
    "atr_pct": 7.76,
-   "market_blocked": true
-  },
-  {
-   "code": "030530",
-   "name": "원익홀딩스",
-   "signal": "WATCH",
-   "score": 66,
-   "close": 29700,
-   "entry": 29700,
-   "target": 33900,
-   "stop": 27600,
-   "atr_pct": 10.64,
    "market_blocked": true
   },
   {
@@ -242,7 +242,7 @@
    "entry": 1815,
    "target": 2070,
    "stop": 1687,
-   "atr_pct": 5.3,
+   "atr_pct": 5.46,
    "market_blocked": true
   },
   {
@@ -297,7 +297,7 @@
    "code": "035420",
    "name": "NAVER",
    "signal": "WATCH",
-   "score": 46,
+   "score": 47,
    "close": 159000,
    "entry": 159000,
    "target": 179400,
@@ -402,6 +402,18 @@
    "market_blocked": true
   },
   {
+   "code": "036930",
+   "name": "주성엔지니어링",
+   "signal": "SELL",
+   "score": 39,
+   "close": 137100,
+   "entry": 137100,
+   "target": 156300,
+   "stop": 127500,
+   "atr_pct": 11.61,
+   "market_blocked": true
+  },
+  {
    "code": "196170",
    "name": "알테오젠",
    "signal": "SELL",
@@ -435,18 +447,6 @@
    "target": 1329000,
    "stop": 1083000,
    "atr_pct": 8.3,
-   "market_blocked": true
-  },
-  {
-   "code": "036930",
-   "name": "주성엔지니어링",
-   "signal": "SELL",
-   "score": 34,
-   "close": 137100,
-   "entry": 137100,
-   "target": 156300,
-   "stop": 127500,
-   "atr_pct": 11.61,
    "market_blocked": true
   },
   {

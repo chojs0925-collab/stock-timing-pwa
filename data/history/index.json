@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T15:47:30+09:00",
+ "generated_at": "2026-12-11T20:17:38+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -1653,23 +1653,6 @@
      "advisory_only": true
     },
     {
-     "code": "192820",
-     "name": "코스맥스",
-     "market": "KOSPI",
-     "close": 339500,
-     "signal": "WATCH",
-     "signal_label": "🟡 관망",
-     "score": 91,
-     "entry": 339500,
-     "target": 387500,
-     "stop": 315500,
-     "target_pct": 14.14,
-     "stop_pct": -7.07,
-     "atr_pct": 6.11,
-     "market_blocked": true,
-     "advisory_only": true
-    },
-    {
      "code": "277810",
      "name": "레인보우로보틱스",
      "market": "KOSDAQ",
@@ -1683,6 +1666,23 @@
      "target_pct": 14.16,
      "stop_pct": -7.08,
      "atr_pct": 7.51,
+     "market_blocked": true,
+     "advisory_only": true
+    },
+    {
+     "code": "192820",
+     "name": "코스맥스",
+     "market": "KOSPI",
+     "close": 339500,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 86,
+     "entry": 339500,
+     "target": 387500,
+     "stop": 315500,
+     "target_pct": 14.14,
+     "stop_pct": -7.07,
+     "atr_pct": 6.11,
      "market_blocked": true,
      "advisory_only": true
     },
