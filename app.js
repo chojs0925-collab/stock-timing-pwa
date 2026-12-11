@@ -615,7 +615,7 @@ function exitInfo(h, close) {
   const parts = [];
   if (et.value) {
     const gap = (et.value / close - 1) * 100;
-    parts.push(`<span class="${close >= et.value ? 'up' : ''}">내 정리 ${fmt(et.value)}원 ${et.fromAvg ? '<em class="avg-mark">평단 기준</em>' : ''}<em>${close >= et.value ? '도달' : `까지 ${fmtPct(gap, 1)}`}</em></span>`);
+    parts.push(`<span class="${close >= et.value ? 'up' : ''}">내 정리 ${fmt(et.value)}원 <em>${close >= et.value ? '도달' : `까지 ${fmtPct(gap, 1)}`}</em>${et.fromAvg ? ' <em class="avg-mark">평단 기준</em>' : ''}</span>`);
   }
   if (es) {
     const gap = (es / close - 1) * 100;
