@@ -594,18 +594,28 @@ function renderAllList() {
   $$('#allList [data-code]').forEach((el) => el.addEventListener('click', () => openSheet(el.dataset.code)));
 }
 
+/* 목표가 최소 평단가 원칙 (2026-12-11 지시)
+ * 평단가보다 낮게 잡힌 목표·정리 기준가는 평단가로 올려서 쓰고 보여준다.
+ * 기기에 저장된 값은 그대로 두고 표시·판정에만 적용하며, 수정 화면에는 올린 값이 채워진다. */
+function floorToAvg(rawTarget, avgPrice) {
+  const raw = Math.round(Number(rawTarget) || 0);
+  const avg = Math.round(Number(avgPrice) || 0);
+  if (raw > 0 && avg > raw) return { value: avg, raw, fromAvg: true };
+  return { value: raw, raw, fromAvg: false };
+}
+
 /* 내가 정한 정리·손절 기준가 (localStorage 전용) */
 function exitInfo(h, close) {
-  const et = Number(h.exitTarget) || 0;
+  const et = floorToAvg(h.exitTarget, h.avg_price);
   const es = Number(h.exitStop) || 0;
-  if (!et && !es) return { badge: '', line: '' };
+  if (!et.value && !es) return { badge: '', line: '' };
   let badge = '';
-  if (et && close >= et) badge = '<span class="exit-badge target">🎯 정리 구간 도달</span>';
+  if (et.value && close >= et.value) badge = '<span class="exit-badge target">🎯 정리 구간 도달</span>';
   else if (es && close <= es) badge = '<span class="exit-badge stop">⚠️ 손절선 이탈</span>';
   const parts = [];
-  if (et) {
-    const gap = (et / close - 1) * 100;
-    parts.push(`<span class="${close >= et ? 'up' : ''}">내 정리 ${fmt(et)}원 <em>${close >= et ? '도달' : `까지 ${fmtPct(gap, 1)}`}</em></span>`);
+  if (et.value) {
+    const gap = (et.value / close - 1) * 100;
+    parts.push(`<span class="${close >= et.value ? 'up' : ''}">내 정리 ${fmt(et.value)}원 ${et.fromAvg ? '<em class="avg-mark">평단 기준</em>' : ''}<em>${close >= et.value ? '도달' : `까지 ${fmtPct(gap, 1)}`}</em></span>`);
   }
   if (es) {
     const gap = (es / close - 1) * 100;
@@ -646,20 +656,21 @@ function holdingView(h) {
   const pnl = value - cost;
   const pnlPct = cost ? (pnl / cost) * 100 : 0;
   const cls = signalClass(stock?.signal);
+  const tgt = floorToAvg(stock?.target, h.avg_price);
   let range = '';
-  if (stock && stock.target && stock.stop) {
-    const pct = Math.min(100, Math.max(0, ((close - stock.stop) / (stock.target - stock.stop)) * 100));
+  if (tgt.value && stock?.stop) {
+    const pct = Math.min(100, Math.max(0, ((close - stock.stop) / (tgt.value - stock.stop)) * 100));
     range = `
       <div class="range">
         <div class="range-bar"><span class="range-dot" style="left:${pct}%"></span></div>
         <div class="range-labels">
           <span class="stop">손절 ${fmt(stock.stop)}</span>
           <span>현재 ${fmt(close)}</span>
-          <span class="target">목표 ${fmt(stock.target)}</span>
+          <span class="target">목표 ${fmt(tgt.value)}${tgt.fromAvg ? ' <em class="avg-mark">평단</em>' : ''}</span>
         </div>
       </div>`;
   }
-  const targetDist = stock?.target ? ((stock.target / close - 1) * 100) : null;
+  const targetDist = tgt.value ? ((tgt.value / close - 1) * 100) : null;
   const stopDist = stock?.stop ? ((stock.stop / close - 1) * 100) : null;
   const exit = exitInfo(h, close);
   const be = breakevenInfo(h, close, stock);
@@ -691,7 +702,8 @@ function holdingView(h) {
     ${be.line}
     ${range}
     ${targetDist !== null ? `<div class="hold-meta" style="margin-top:8px">목표까지 ${fmtPct(targetDist, 1)} · 손절까지 ${fmtPct(stopDist, 1)}</div>` : ''}
-    ${stock?.stop && h.avg_price > stock.stop ? '<p class="hold-note">평균단가가 손절선보다 높아요. 표시된 목표·손절가는 지금 새로 진입할 때 기준입니다.</p>' : ''}
+    ${tgt.fromAvg ? `<p class="hold-note avg">목표가는 평단가(${fmt(h.avg_price)}원) 아래로 내려가지 않게 맞췄어요 · ATR 목표 ${fmt(tgt.raw)}원</p>` : ''}
+    ${stock?.stop && h.avg_price > stock.stop ? '<p class="hold-note">평균단가가 손절선보다 높아요. 표시된 손절가는 지금 새로 진입할 때 기준입니다.</p>' : ''}
     <div class="hold-actions">
       <button type="button" data-act="edit" data-code="${h.code}">수정</button>
       <button type="button" data-act="delete" data-code="${h.code}">삭제</button>
@@ -965,6 +977,12 @@ function openSheet(code) {
   }
 
   const plan = computePlan(stock, budget, state.prefs.feeMode);
+  // 보유 중인 종목은 ATR 목표보다 평단가가 높으면 평단가 기준으로 안내한다 (목표가 최소 평단가 원칙)
+  const held = state.holdings.find((x) => x.code === stock.code);
+  const heldTgt = floorToAvg(stock.target, held?.avg_price);
+  const heldNote = (held && heldTgt.fromAvg)
+    ? `<p class="sheet-after-note">보유 중 · 평단 ${fmt(held.avg_price)}원 — ATR 목표(${fmt(heldTgt.raw)}원)보다 평단가가 높아 <b>내 종목 목표는 평단가 기준 ${fmt(heldTgt.value)}원</b>으로 표시해요. 아래 주문 기준은 지금 새로 진입할 때의 ATR 계산이에요.</p>`
+    : '';
   body.innerHTML = `
     <div class="sheet-head">
       <div>
@@ -1000,6 +1018,7 @@ function openSheet(code) {
     </div>
 
     ${flowSection(stock)}
+    ${heldNote}
 
     <div class="sheet-section">
       <h3>3단 콤보 주문 기준</h3>
@@ -1187,7 +1206,7 @@ function startEdit(code) {
   $('#stockSearch').value = h.name;
   $('#avgPriceInput').value = h.avg_price;
   $('#qtyInput').value = h.qty;
-  $('#exitTargetInput').value = h.exitTarget || '';
+  $('#exitTargetInput').value = floorToAvg(h.exitTarget, h.avg_price).value || '';
   $('#exitStopInput').value = h.exitStop || '';
   $('#saveHoldingBtn').textContent = '수정 저장';
   $('#formMsg').classList.add('hidden');

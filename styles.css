@@ -353,6 +353,10 @@ main { flex: 1; }
 }
 .hold-actions button:active { background: #222D39; }
 .hold-note { margin-top: 10px; font-size: 10.5px; line-height: 1.5; color: var(--amber); }
+.hold-note.avg { margin-top: 6px; color: var(--muted); }
+/* 평단가 기준 표시 (목표가 최소 평단가 원칙) */
+.avg-mark { font-style: normal; font-weight: 700; color: var(--amber); }
+.exit-line .avg-mark, .range-labels .avg-mark { color: var(--amber); }
 
 /* ----------------------------------------------------------------- 폼 */
 .add-form { margin-bottom: 12px; display: flex; flex-direction: column; gap: 11px; }

@@ -384,6 +384,47 @@ def main() -> int:
                 check(True, f"보유 종목 {len(seed)}건 표시",
                       "·".join(h["name"] for h in seed[:4]) + " 등")
 
+        # ---------- 목표가 최소 평단가 원칙 (2026-12-11 지시) ----------
+        # 평단가가 ATR 목표보다 높으면 카드의 목표가 범례에 평단가가 찍히고 '평단' 표시가 붙는다.
+        if seed:
+            floor_cases = []
+            for h in seed:
+                stock_row = next((x for x in data["stocks"] if x["code"] == h["code"]), None)
+                if not stock_row or not stock_row.get("target"):
+                    continue
+                avg = h.get("avg_price") or h.get("avgPrice") or 0
+                floor_cases.append((h, stock_row, max(stock_row["target"], avg)))
+            floored_n = sum(1 for _, s, w in floor_cases if w > s["target"])
+            ok_all, details = True, []
+            for h, stock_row, want in floor_cases:
+                lbl = page.locator(f'.hold-card[data-code="{h["code"]}"] .range-labels .target')
+                txt = lbl.inner_text() if lbl.count() else ""
+                marked = ("평단" in txt) if want > stock_row["target"] else True
+                if f"{want:,}" not in txt or not marked:
+                    ok_all = False
+                    details.append(f"{h['name']} 기대 {want:,} 실제 '{txt}'")
+            check(ok_all, "보유 종목 목표가 ≥ 평단가", "; ".join(details) if details else
+                  f"{len(floor_cases)}종목 · 평단가 적용 {floored_n}종목")
+            marks = page.locator(".hold-card .range-labels .avg-mark").count()
+            check(marks == floored_n, "평단가 기준 표시", f"{marks}개 / 평단 적용 {floored_n}종목")
+            notes = page.locator(".hold-card .hold-note.avg").count()
+            check(notes == floored_n, "평단 조정 안내 줄", f"{notes}개")
+
+            # 보유 종목 상세 시트에도 평단가 기준 안내
+            h0 = next(((h, s, w) for h, s, w in floor_cases if w > s["target"]), None)
+            if h0:
+                page.locator('.tabbar .tab[data-tab="picks"]').click()
+                page.wait_for_timeout(150)
+                page.locator(f'#allList .row[data-code="{h0[0]["code"]}"]').click()
+                page.wait_for_selector("#sheet:not(.hidden)")
+                stx = page.locator("#sheetBody").inner_text()
+                check("평단가 기준" in stx and f"{h0[2]:,}" in stx, "보유 종목 상세 시트 평단가 기준 안내",
+                      [l for l in stx.splitlines() if "평단" in l][:1])
+                page.locator("#sheet .sheet-close").click()
+                page.wait_for_timeout(200)
+                page.locator('.tabbar .tab[data-tab="holdings"]').click()
+                page.wait_for_timeout(150)
+
         total_txt = page.locator("#holdSummary").inner_text()
         check("평가금액" in total_txt and "매입금액" in total_txt, "계좌 요약", total_txt.splitlines()[0])
         check("NaN" not in total_txt, "계좌 요약 계산 정상")
@@ -410,15 +451,31 @@ def main() -> int:
               "정리·손절 기준가 localStorage 저장",
               f"exitTarget={stored_exit.get('exitTarget')} exitStop={stored_exit.get('exitStop')}")
 
-        # 정리 기준가를 현재가 아래로 낮추면 도달 배지가 뜨는지
-        page.locator('.hold-card [data-act="edit"]').last.click()
+        # 정리 기준가가 평단가보다 낮으면 평단가로 올려 표시한다 (기기 저장값은 그대로)
+        page.locator("#toggleAddBtn").click()
+        page.locator("#stockSearch").fill("코스맥스")
+        page.locator("#avgPriceInput").fill("500000")
+        page.locator("#qtyInput").fill("1")
         page.locator("#exitTargetInput").fill("1000")
-        page.locator("#exitStopInput").fill("500")
         page.locator("#saveHoldingBtn").click()
+        page.wait_for_timeout(250)
+        cm_card = page.locator(".hold-card").last
+        cm_txt = cm_card.inner_text()
+        check("500,000" in cm_txt and "평단" in cm_txt, "평단 아래 정리 기준가 → 평단가로 상향 표시",
+              [l for l in cm_txt.splitlines() if "내 정리" in l][:1])
+        check("정리 구간 도달" not in cm_txt, "평단가로 올린 기준가는 도달 배지 없음",
+              [l for l in cm_txt.splitlines() if "도달" in l][:1] or "배지 없음")
+        cm_range = cm_card.locator(".range-labels .target").inner_text()
+        check("500,000" in cm_range, "ATR 목표도 평단가 밑으로 내려가지 않음", cm_range)
+        cm_store = page.evaluate(
+            "(JSON.parse(localStorage.getItem('gj.holdings.v1')||'[]').slice(-1)[0]||{})"
+        )
+        check(cm_store.get("exitTarget") == 1000, "기기에 저장된 정리 기준가 원본 유지",
+              f"exitTarget={cm_store.get('exitTarget')}")
+        page.locator('.hold-card [data-act="delete"]').last.click()
         page.wait_for_timeout(200)
-        badge_txt = page.locator(".hold-card").last.inner_text()
-        check("정리 구간 도달" in badge_txt or "손절선 이탈" in badge_txt,
-              "정리/손절 기준 도달 배지", [l for l in badge_txt.splitlines() if "도달" in l or "이탈" in l][:1])
+        check(page.locator(".hold-card").count() == len(seed) + 1, "임시 종목 정리(코스맥스)",
+              f"{len(seed) + 1}개")
 
         # 수정
         page.locator('.hold-card [data-act="edit"]').last.click()
