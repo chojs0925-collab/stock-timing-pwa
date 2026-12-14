@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-14",
- "generated_at": "2026-12-14T15:52:08+09:00",
+ "generated_at": "2026-12-14T20:17:51+09:00",
  "index": {
   "kospi": {
    "level": 5131.24,
@@ -210,6 +210,18 @@
    "market_blocked": true
   },
   {
+   "code": "204270",
+   "name": "제이앤티씨",
+   "signal": "WATCH",
+   "score": 67,
+   "close": 19880,
+   "entry": 19880,
+   "target": 22700,
+   "stop": 18480,
+   "atr_pct": 7.85,
+   "market_blocked": false
+  },
+  {
    "code": "030530",
    "name": "원익홀딩스",
    "signal": "WATCH",
@@ -219,18 +231,6 @@
    "target": 33900,
    "stop": 27600,
    "atr_pct": 10.27,
-   "market_blocked": false
-  },
-  {
-   "code": "204270",
-   "name": "제이앤티씨",
-   "signal": "WATCH",
-   "score": 62,
-   "close": 19880,
-   "entry": 19880,
-   "target": 22700,
-   "stop": 18480,
-   "atr_pct": 7.71,
    "market_blocked": false
   },
   {
@@ -398,7 +398,7 @@
    "entry": 914000,
    "target": 1042000,
    "stop": 850000,
-   "atr_pct": 8.82,
+   "atr_pct": 8.83,
    "market_blocked": true
   },
   {
@@ -438,6 +438,18 @@
    "market_blocked": false
   },
   {
+   "code": "089030",
+   "name": "테크윙",
+   "signal": "SELL",
+   "score": 37,
+   "close": 31500,
+   "entry": 31500,
+   "target": 35950,
+   "stop": 29250,
+   "atr_pct": 9.43,
+   "market_blocked": false
+  },
+  {
    "code": "196170",
    "name": "알테오젠",
    "signal": "SELL",
@@ -472,18 +484,6 @@
    "stop": 135800,
    "atr_pct": 3.92,
    "market_blocked": true
-  },
-  {
-   "code": "089030",
-   "name": "테크윙",
-   "signal": "SELL",
-   "score": 33,
-   "close": 31500,
-   "entry": 31500,
-   "target": 35950,
-   "stop": 29250,
-   "atr_pct": 9.43,
-   "market_blocked": false
   },
   {
    "code": "005930",
@@ -542,7 +542,7 @@
    "entry": 1087,
    "target": 1240,
    "stop": 1010,
-   "atr_pct": 12.25,
+   "atr_pct": 12.4,
    "market_blocked": false
   }
  ]
