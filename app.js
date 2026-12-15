@@ -1359,6 +1359,15 @@ function toast(message) {
 /* ------------------------------------------------------------------ SW */
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+  // 이미 서비스 워커가 있던 기기에서 새 버전(sw.js VERSION 변경)이 활성화되면
+  // 한 번만 새로고침해 바뀐 화면(테마·CSS)이 바로 보이게 한다.
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloading) return;
+    reloading = true;
+    location.reload();
+  });
   navigator.serviceWorker.register('sw.js').catch((err) => {
     console.warn('서비스 워커 등록 실패:', err);
   });
