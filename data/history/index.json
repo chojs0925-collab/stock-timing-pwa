@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T15:50:17+09:00",
+ "generated_at": "2026-12-15T20:19:12+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -1811,7 +1811,24 @@
      "stop": 566000,
      "target_pct": 14.12,
      "stop_pct": -7.06,
-     "atr_pct": 6.77,
+     "atr_pct": 6.81,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "475040",
+     "name": "스트라드비젼",
+     "market": "KOSDAQ",
+     "close": 2650,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 88,
+     "entry": 2650,
+     "target": 3025,
+     "stop": 2460,
+     "target_pct": 14.15,
+     "stop_pct": -7.17,
+     "atr_pct": 7.89,
      "market_blocked": false,
      "advisory_only": false
     },
@@ -1833,36 +1850,19 @@
      "advisory_only": false
     },
     {
-     "code": "475040",
-     "name": "스트라드비젼",
-     "market": "KOSDAQ",
-     "close": 2650,
-     "signal": "BUY",
-     "signal_label": "🟢 매수",
-     "score": 83,
-     "entry": 2650,
-     "target": 3025,
-     "stop": 2460,
-     "target_pct": 14.15,
-     "stop_pct": -7.17,
-     "atr_pct": 7.74,
-     "market_blocked": false,
-     "advisory_only": false
-    },
-    {
      "code": "204270",
      "name": "제이앤티씨",
      "market": "KOSDAQ",
      "close": 20100,
      "signal": "BUY",
      "signal_label": "🟢 매수",
-     "score": 80,
+     "score": 85,
      "entry": 20100,
      "target": 22950,
      "stop": 18690,
      "target_pct": 14.18,
      "stop_pct": -7.01,
-     "atr_pct": 7.42,
+     "atr_pct": 7.7,
      "market_blocked": false,
      "advisory_only": false
     },
@@ -1873,13 +1873,13 @@
      "close": 32300,
      "signal": "BUY",
      "signal_label": "🟢 매수",
-     "score": 79,
+     "score": 84,
      "entry": 32300,
      "target": 36850,
      "stop": 30000,
      "target_pct": 14.09,
      "stop_pct": -7.12,
-     "atr_pct": 9.59,
+     "atr_pct": 9.72,
      "market_blocked": false,
      "advisory_only": false
     }

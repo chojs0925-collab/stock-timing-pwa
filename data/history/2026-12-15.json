@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-15",
- "generated_at": "2026-12-15T15:50:17+09:00",
+ "generated_at": "2026-12-15T20:19:12+09:00",
  "index": {
   "kospi": {
    "level": 5010.04,
@@ -27,7 +27,24 @@
    "stop": 566000,
    "target_pct": 14.12,
    "stop_pct": -7.06,
-   "atr_pct": 6.77,
+   "atr_pct": 6.81,
+   "market_blocked": false,
+   "advisory_only": false
+  },
+  {
+   "code": "475040",
+   "name": "스트라드비젼",
+   "market": "KOSDAQ",
+   "close": 2650,
+   "signal": "BUY",
+   "signal_label": "🟢 매수",
+   "score": 88,
+   "entry": 2650,
+   "target": 3025,
+   "stop": 2460,
+   "target_pct": 14.15,
+   "stop_pct": -7.17,
+   "atr_pct": 7.89,
    "market_blocked": false,
    "advisory_only": false
   },
@@ -49,36 +66,19 @@
    "advisory_only": false
   },
   {
-   "code": "475040",
-   "name": "스트라드비젼",
-   "market": "KOSDAQ",
-   "close": 2650,
-   "signal": "BUY",
-   "signal_label": "🟢 매수",
-   "score": 83,
-   "entry": 2650,
-   "target": 3025,
-   "stop": 2460,
-   "target_pct": 14.15,
-   "stop_pct": -7.17,
-   "atr_pct": 7.74,
-   "market_blocked": false,
-   "advisory_only": false
-  },
-  {
    "code": "204270",
    "name": "제이앤티씨",
    "market": "KOSDAQ",
    "close": 20100,
    "signal": "BUY",
    "signal_label": "🟢 매수",
-   "score": 80,
+   "score": 85,
    "entry": 20100,
    "target": 22950,
    "stop": 18690,
    "target_pct": 14.18,
    "stop_pct": -7.01,
-   "atr_pct": 7.42,
+   "atr_pct": 7.7,
    "market_blocked": false,
    "advisory_only": false
   },
@@ -89,13 +89,13 @@
    "close": 32300,
    "signal": "BUY",
    "signal_label": "🟢 매수",
-   "score": 79,
+   "score": 84,
    "entry": 32300,
    "target": 36850,
    "stop": 30000,
    "target_pct": 14.09,
    "stop_pct": -7.12,
-   "atr_pct": 9.59,
+   "atr_pct": 9.72,
    "market_blocked": false,
    "advisory_only": false
   }
@@ -122,7 +122,19 @@
    "entry": 609000,
    "target": 695000,
    "stop": 566000,
-   "atr_pct": 6.77,
+   "atr_pct": 6.81,
+   "market_blocked": false
+  },
+  {
+   "code": "475040",
+   "name": "스트라드비젼",
+   "signal": "BUY",
+   "score": 88,
+   "close": 2650,
+   "entry": 2650,
+   "target": 3025,
+   "stop": 2460,
+   "atr_pct": 7.89,
    "market_blocked": false
   },
   {
@@ -150,39 +162,27 @@
    "market_blocked": false
   },
   {
-   "code": "475040",
-   "name": "스트라드비젼",
-   "signal": "BUY",
-   "score": 83,
-   "close": 2650,
-   "entry": 2650,
-   "target": 3025,
-   "stop": 2460,
-   "atr_pct": 7.74,
-   "market_blocked": false
-  },
-  {
    "code": "204270",
    "name": "제이앤티씨",
    "signal": "BUY",
-   "score": 80,
+   "score": 85,
    "close": 20100,
    "entry": 20100,
    "target": 22950,
    "stop": 18690,
-   "atr_pct": 7.42,
+   "atr_pct": 7.7,
    "market_blocked": false
   },
   {
    "code": "030530",
    "name": "원익홀딩스",
    "signal": "BUY",
-   "score": 79,
+   "score": 84,
    "close": 32300,
    "entry": 32300,
    "target": 36850,
    "stop": 30000,
-   "atr_pct": 9.59,
+   "atr_pct": 9.72,
    "market_blocked": false
   },
   {
@@ -218,7 +218,7 @@
    "entry": 15670,
    "target": 17870,
    "stop": 14570,
-   "atr_pct": 7.36,
+   "atr_pct": 7.39,
    "market_blocked": false
   },
   {
@@ -230,7 +230,7 @@
    "entry": 10590,
    "target": 12080,
    "stop": 9840,
-   "atr_pct": 7.41,
+   "atr_pct": 7.5,
    "market_blocked": true
   },
   {
@@ -290,7 +290,7 @@
    "entry": 75000,
    "target": 85500,
    "stop": 69700,
-   "atr_pct": 10.16,
+   "atr_pct": 10.22,
    "market_blocked": true
   },
   {
@@ -330,6 +330,18 @@
    "market_blocked": true
   },
   {
+   "code": "036930",
+   "name": "주성엔지니어링",
+   "signal": "WATCH",
+   "score": 45,
+   "close": 145800,
+   "entry": 145800,
+   "target": 166300,
+   "stop": 135500,
+   "atr_pct": 9.95,
+   "market_blocked": false
+  },
+  {
    "code": "035720",
    "name": "카카오",
    "signal": "SELL",
@@ -362,7 +374,7 @@
    "entry": 20350,
    "target": 23200,
    "stop": 18920,
-   "atr_pct": 7.04,
+   "atr_pct": 7.06,
    "market_blocked": true
   },
   {
@@ -402,6 +414,18 @@
    "market_blocked": true
   },
   {
+   "code": "089030",
+   "name": "테크윙",
+   "signal": "SELL",
+   "score": 42,
+   "close": 31400,
+   "entry": 31400,
+   "target": 35800,
+   "stop": 29200,
+   "atr_pct": 9.21,
+   "market_blocked": false
+  },
+  {
    "code": "373220",
    "name": "LG에너지솔루션",
    "signal": "SELL",
@@ -422,7 +446,7 @@
    "entry": 41400,
    "target": 47200,
    "stop": 38500,
-   "atr_pct": 7.52,
+   "atr_pct": 7.53,
    "market_blocked": false
   },
   {
@@ -448,30 +472,6 @@
    "stop": 145700,
    "atr_pct": 4.32,
    "market_blocked": true
-  },
-  {
-   "code": "036930",
-   "name": "주성엔지니어링",
-   "signal": "SELL",
-   "score": 40,
-   "close": 145800,
-   "entry": 145800,
-   "target": 166300,
-   "stop": 135500,
-   "atr_pct": 9.92,
-   "market_blocked": false
-  },
-  {
-   "code": "089030",
-   "name": "테크윙",
-   "signal": "SELL",
-   "score": 38,
-   "close": 31400,
-   "entry": 31400,
-   "target": 35800,
-   "stop": 29200,
-   "atr_pct": 9.21,
-   "market_blocked": false
   },
   {
    "code": "105560",
@@ -530,7 +530,7 @@
    "entry": 1077,
    "target": 1228,
    "stop": 1001,
-   "atr_pct": 11.84,
+   "atr_pct": 12.08,
    "market_blocked": false
   },
   {
@@ -542,7 +542,7 @@
    "entry": 97300,
    "target": 111000,
    "stop": 90400,
-   "atr_pct": 10.3,
+   "atr_pct": 10.31,
    "market_blocked": false
   }
  ]
