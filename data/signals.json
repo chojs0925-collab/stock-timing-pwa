@@ -1,7 +1,7 @@
 {
  "app": "국장 매매 타이밍",
  "version": 1,
- "generated_at": "2026-12-16T15:53:05+09:00",
+ "generated_at": "2026-12-16T15:56:33+09:00",
  "market_date": "2026-12-16",
  "source": "네이버 금융 일봉 (fchart.stock.naver.com/sise.nhn)",
  "params": {
@@ -308,9 +308,9 @@
     "label": "외인·기관 3일↑ 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null,
+   "after_price": 559000,
+   "after_change_pct": -8.21,
+   "after_status": "OPEN",
    "advisory_only": false
   },
   {
@@ -369,9 +369,9 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null,
+   "after_price": 80400,
+   "after_change_pct": -6.4,
+   "after_status": "OPEN",
    "advisory_only": false
   },
   {
@@ -491,9 +491,9 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null,
+   "after_price": 97700,
+   "after_change_pct": 1.88,
+   "after_status": "OPEN",
    "advisory_only": false
   },
   {
@@ -615,9 +615,9 @@
     "label": "외인·기관 3일↑ 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 559000,
+   "after_change_pct": -8.21,
+   "after_status": "OPEN"
   },
   {
    "code": "437730",
@@ -675,9 +675,9 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 80400,
+   "after_change_pct": -6.4,
+   "after_status": "OPEN"
   },
   {
    "code": "064400",
@@ -808,9 +808,9 @@
    },
    "market_blocked": true,
    "blocked_from": "BUY",
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 349500,
+   "after_change_pct": -1.55,
+   "after_status": "OPEN"
   },
   {
    "code": "204270",
@@ -928,9 +928,9 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 97700,
+   "after_change_pct": 1.88,
+   "after_status": "OPEN"
   },
   {
    "code": "030530",
@@ -1051,9 +1051,9 @@
    },
    "market_blocked": true,
    "blocked_from": "BUY",
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 358000,
+   "after_change_pct": 2.73,
+   "after_status": "OPEN"
   },
   {
    "code": "020560",
@@ -1625,9 +1625,9 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 75200,
+   "after_change_pct": 0.27,
+   "after_status": "OPEN"
   },
   {
    "code": "001440",
@@ -1749,9 +1749,9 @@
     "label": "외인 순매수 우위"
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 189800,
+   "after_change_pct": 0.74,
+   "after_status": "OPEN"
   },
   {
    "code": "036930",
@@ -1954,9 +1954,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 1177000,
+   "after_change_pct": 1.9,
+   "after_status": "OPEN"
   },
   {
    "code": "001510",
@@ -2078,9 +2078,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 265000,
+   "after_change_pct": -1.49,
+   "after_status": "OPEN"
   },
   {
    "code": "006400",
@@ -2140,9 +2140,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 484500,
+   "after_change_pct": 1.57,
+   "after_status": "OPEN"
   },
   {
    "code": "009150",
@@ -2202,9 +2202,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 945000,
+   "after_change_pct": 3.96,
+   "after_status": "OPEN"
   },
   {
    "code": "034020",
@@ -2264,9 +2264,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 48250,
+   "after_change_pct": 0.94,
+   "after_status": "OPEN"
   },
   {
    "code": "086520",
@@ -2326,9 +2326,9 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 72300,
+   "after_change_pct": 1.12,
+   "after_status": "OPEN"
   },
   {
    "code": "222800",
@@ -2388,9 +2388,9 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 104400,
+   "after_change_pct": 7.3,
+   "after_status": "OPEN"
   },
   {
    "code": "403870",
@@ -2512,9 +2512,9 @@
     "label": "외인 순매수 우위"
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 700000,
+   "after_change_pct": 3.24,
+   "after_status": "OPEN"
   },
   {
    "code": "035420",
@@ -2574,9 +2574,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 148000,
+   "after_change_pct": -5.07,
+   "after_status": "OPEN"
   },
   {
    "code": "105560",
@@ -2636,9 +2636,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 135600,
+   "after_change_pct": 1.19,
+   "after_status": "OPEN"
   },
   {
    "code": "196170",
@@ -2705,9 +2705,9 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 177000,
+   "after_change_pct": -1.28,
+   "after_status": "OPEN"
   },
   {
    "code": "006360",
@@ -2836,9 +2836,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 173900,
+   "after_change_pct": 1.28,
+   "after_status": "OPEN"
   },
   {
    "code": "004170",
@@ -2898,9 +2898,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 240500,
+   "after_change_pct": -1.43,
+   "after_status": "OPEN"
   },
   {
    "code": "089030",
@@ -2966,5 +2966,9 @@
   }
  ],
  "errors": [],
- "regular_close_preserved": 37
+ "regular_close_preserved": 37,
+ "quote_session": {
+  "mode": "after",
+  "updated_at": "2026-12-16T15:56:33+09:00"
+ }
 }
