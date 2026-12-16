@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T15:53:05+09:00",
+ "generated_at": "2026-12-16T20:22:45+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -1935,7 +1935,7 @@
      "stop": 19430,
      "target_pct": 14.11,
      "stop_pct": -7.03,
-     "atr_pct": 7.28,
+     "atr_pct": 7.31,
      "market_blocked": false,
      "advisory_only": false
     },

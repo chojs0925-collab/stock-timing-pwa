@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-16",
- "generated_at": "2026-12-16T15:53:05+09:00",
+ "generated_at": "2026-12-16T20:22:45+09:00",
  "index": {
   "kospi": {
    "level": 5039.69,
@@ -61,7 +61,7 @@
    "stop": 19430,
    "target_pct": 14.11,
    "stop_pct": -7.03,
-   "atr_pct": 7.28,
+   "atr_pct": 7.31,
    "market_blocked": false,
    "advisory_only": false
   },
@@ -158,7 +158,7 @@
    "entry": 20900,
    "target": 23850,
    "stop": 19430,
-   "atr_pct": 7.28,
+   "atr_pct": 7.31,
    "market_blocked": false
   },
   {
@@ -285,12 +285,12 @@
    "code": "007810",
    "name": "코리아써키트",
    "signal": "WATCH",
-   "score": 48,
+   "score": 53,
    "close": 75200,
    "entry": 75200,
    "target": 85800,
    "stop": 69900,
-   "atr_pct": 9.9,
+   "atr_pct": 9.93,
    "market_blocked": true
   },
   {
@@ -302,7 +302,7 @@
    "entry": 20400,
    "target": 23300,
    "stop": 18970,
-   "atr_pct": 6.82,
+   "atr_pct": 6.85,
    "market_blocked": true
   },
   {
@@ -326,7 +326,7 @@
    "entry": 149400,
    "target": 170400,
    "stop": 138900,
-   "atr_pct": 9.56,
+   "atr_pct": 9.58,
    "market_blocked": false
   },
   {
@@ -498,6 +498,18 @@
    "market_blocked": false
   },
   {
+   "code": "089030",
+   "name": "테크윙",
+   "signal": "SELL",
+   "score": 33,
+   "close": 31750,
+   "entry": 31750,
+   "target": 36200,
+   "stop": 29500,
+   "atr_pct": 8.98,
+   "market_blocked": false
+  },
+  {
    "code": "006360",
    "name": "GS건설",
    "signal": "SELL",
@@ -532,18 +544,6 @@
    "stop": 223500,
    "atr_pct": 6.98,
    "market_blocked": true
-  },
-  {
-   "code": "089030",
-   "name": "테크윙",
-   "signal": "SELL",
-   "score": 28,
-   "close": 31750,
-   "entry": 31750,
-   "target": 36200,
-   "stop": 29500,
-   "atr_pct": 8.92,
-   "market_blocked": false
   }
  ]
 }
