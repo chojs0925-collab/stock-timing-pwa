@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-17",
- "generated_at": "2026-12-17T15:43:41+09:00",
+ "generated_at": "2026-12-17T20:15:38+09:00",
  "index": {
   "kospi": {
    "level": 5153.66,
@@ -27,7 +27,7 @@
    "stop": 91600,
    "target_pct": 14.01,
    "stop_pct": -7.01,
-   "atr_pct": 6.52,
+   "atr_pct": 6.54,
    "market_blocked": false,
    "advisory_only": false
   },
@@ -83,19 +83,19 @@
    "advisory_only": false
   },
   {
-   "code": "437730",
-   "name": "삼현",
+   "code": "247540",
+   "name": "에코프로비엠",
    "market": "KOSDAQ",
-   "close": 81700,
+   "close": 99000,
    "signal": "BUY",
    "signal_label": "🟢 매수",
-   "score": 77,
-   "entry": 81700,
-   "target": 93200,
-   "stop": 75900,
-   "target_pct": 14.08,
-   "stop_pct": -7.1,
-   "atr_pct": 8.35,
+   "score": 78,
+   "entry": 99000,
+   "target": 112900,
+   "stop": 92000,
+   "target_pct": 14.04,
+   "stop_pct": -7.07,
+   "atr_pct": 6.71,
    "market_blocked": false,
    "advisory_only": false
   }
@@ -110,7 +110,7 @@
    "entry": 98500,
    "target": 112300,
    "stop": 91600,
-   "atr_pct": 6.52,
+   "atr_pct": 6.54,
    "market_blocked": false
   },
   {
@@ -150,6 +150,18 @@
    "market_blocked": false
   },
   {
+   "code": "247540",
+   "name": "에코프로비엠",
+   "signal": "BUY",
+   "score": 78,
+   "close": 99000,
+   "entry": 99000,
+   "target": 112900,
+   "stop": 92000,
+   "atr_pct": 6.71,
+   "market_blocked": false
+  },
+  {
    "code": "263860",
    "name": "지니언스",
    "signal": "BUY",
@@ -183,18 +195,6 @@
    "target": 3185,
    "stop": 2590,
    "atr_pct": 8.33,
-   "market_blocked": false
-  },
-  {
-   "code": "247540",
-   "name": "에코프로비엠",
-   "signal": "BUY",
-   "score": 73,
-   "close": 99000,
-   "entry": 99000,
-   "target": 112900,
-   "stop": 92000,
-   "atr_pct": 6.71,
    "market_blocked": false
   },
   {
@@ -266,7 +266,7 @@
    "entry": 308000,
    "target": 351500,
    "stop": 286000,
-   "atr_pct": 10.01,
+   "atr_pct": 10.22,
    "market_blocked": false
   },
   {
@@ -278,7 +278,7 @@
    "entry": 77300,
    "target": 88200,
    "stop": 71800,
-   "atr_pct": 9.24,
+   "atr_pct": 9.26,
    "market_blocked": false
   },
   {
@@ -314,7 +314,7 @@
    "entry": 154100,
    "target": 175700,
    "stop": 143300,
-   "atr_pct": 8.89,
+   "atr_pct": 8.93,
    "market_blocked": false
   },
   {
@@ -339,6 +339,18 @@
    "target": 23350,
    "stop": 19010,
    "atr_pct": 6.63,
+   "market_blocked": false
+  },
+  {
+   "code": "402340",
+   "name": "SK스퀘어",
+   "signal": "WATCH",
+   "score": 47,
+   "close": 722000,
+   "entry": 722000,
+   "target": 824000,
+   "stop": 671000,
+   "atr_pct": 8.23,
    "market_blocked": false
   },
   {
@@ -374,7 +386,7 @@
    "entry": 252000,
    "target": 287500,
    "stop": 234000,
-   "atr_pct": 6.63,
+   "atr_pct": 6.76,
    "market_blocked": false
   },
   {
@@ -446,7 +458,7 @@
    "entry": 33000,
    "target": 37650,
    "stop": 30650,
-   "atr_pct": 8.41,
+   "atr_pct": 8.51,
    "market_blocked": false
   },
   {
@@ -458,19 +470,7 @@
    "entry": 110000,
    "target": 125400,
    "stop": 102300,
-   "atr_pct": 9.05,
-   "market_blocked": false
-  },
-  {
-   "code": "402340",
-   "name": "SK스퀘어",
-   "signal": "SELL",
-   "score": 42,
-   "close": 722000,
-   "entry": 722000,
-   "target": 824000,
-   "stop": 671000,
-   "atr_pct": 8.23,
+   "atr_pct": 9.08,
    "market_blocked": false
   },
   {
@@ -482,7 +482,7 @@
    "entry": 43600,
    "target": 49750,
    "stop": 40500,
-   "atr_pct": 6.71,
+   "atr_pct": 6.87,
    "market_blocked": false
   },
   {

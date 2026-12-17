@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T15:43:41+09:00",
+ "generated_at": "2026-12-17T20:15:38+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -1991,7 +1991,7 @@
      "stop": 91600,
      "target_pct": 14.01,
      "stop_pct": -7.01,
-     "atr_pct": 6.52,
+     "atr_pct": 6.54,
      "market_blocked": false,
      "advisory_only": false
     },
@@ -2047,19 +2047,19 @@
      "advisory_only": false
     },
     {
-     "code": "437730",
-     "name": "삼현",
+     "code": "247540",
+     "name": "에코프로비엠",
      "market": "KOSDAQ",
-     "close": 81700,
+     "close": 99000,
      "signal": "BUY",
      "signal_label": "🟢 매수",
-     "score": 77,
-     "entry": 81700,
-     "target": 93200,
-     "stop": 75900,
-     "target_pct": 14.08,
-     "stop_pct": -7.1,
-     "atr_pct": 8.35,
+     "score": 78,
+     "entry": 99000,
+     "target": 112900,
+     "stop": 92000,
+     "target_pct": 14.04,
+     "stop_pct": -7.07,
+     "atr_pct": 6.71,
      "market_blocked": false,
      "advisory_only": false
     }
