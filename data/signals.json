@@ -1,7 +1,7 @@
 {
  "app": "국장 매매 타이밍",
  "version": 1,
- "generated_at": "2026-12-17T15:51:34+09:00",
+ "generated_at": "2026-12-17T19:51:40+09:00",
  "market_date": "2026-12-17",
  "source": "네이버 금융 일봉 (fchart.stock.naver.com/sise.nhn)",
  "params": {
@@ -428,8 +428,8 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": 549000,
-   "after_change_pct": -1.96,
+   "after_price": 554000,
+   "after_change_pct": -1.07,
    "after_status": "OPEN",
    "advisory_only": false
   },
@@ -496,8 +496,8 @@
     "label": "기관 순매수 우위"
    },
    "market_blocked": false,
-   "after_price": 350500,
-   "after_change_pct": 0.57,
+   "after_price": 352500,
+   "after_change_pct": 1.15,
    "after_status": "OPEN",
    "advisory_only": false
   },
@@ -557,8 +557,8 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": 81500,
-   "after_change_pct": 1.12,
+   "after_price": 82100,
+   "after_change_pct": 1.86,
    "after_status": "OPEN",
    "advisory_only": false
   }
@@ -740,8 +740,8 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": 549000,
-   "after_change_pct": -1.96,
+   "after_price": 554000,
+   "after_change_pct": -1.07,
    "after_status": "OPEN"
   },
   {
@@ -807,8 +807,8 @@
     "label": "기관 순매수 우위"
    },
    "market_blocked": false,
-   "after_price": 350500,
-   "after_change_pct": 0.57,
+   "after_price": 352500,
+   "after_change_pct": 1.15,
    "after_status": "OPEN"
   },
   {
@@ -948,8 +948,8 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": 81500,
-   "after_change_pct": 1.12,
+   "after_price": 82100,
+   "after_change_pct": 1.86,
    "after_status": "OPEN"
   },
   {
@@ -1068,8 +1068,8 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": 98600,
-   "after_change_pct": 0.82,
+   "after_price": 99500,
+   "after_change_pct": 1.74,
    "after_status": "OPEN"
   },
   {
@@ -1128,8 +1128,8 @@
     "label": "기관 순매수 우위"
    },
    "market_blocked": false,
-   "after_price": 358000,
-   "after_change_pct": -0.42,
+   "after_price": 360000,
+   "after_change_pct": 0.14,
    "after_status": "OPEN"
   },
   {
@@ -1489,8 +1489,8 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": 311500,
-   "after_change_pct": 27.14,
+   "after_price": 318500,
+   "after_change_pct": 30.0,
    "after_status": "OPEN"
   },
   {
@@ -1549,8 +1549,8 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": 77200,
-   "after_change_pct": 2.66,
+   "after_price": 78400,
+   "after_change_pct": 4.26,
    "after_status": "OPEN"
   },
   {
@@ -1673,8 +1673,8 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": 975000,
-   "after_change_pct": 3.07,
+   "after_price": 994000,
+   "after_change_pct": 5.07,
    "after_status": "OPEN"
   },
   {
@@ -1797,8 +1797,8 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": 71900,
-   "after_change_pct": -0.83,
+   "after_price": 72600,
+   "after_change_pct": 0.14,
    "after_status": "OPEN"
   },
   {
@@ -2002,8 +2002,8 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": 1224000,
-   "after_change_pct": 4.08,
+   "after_price": 1242000,
+   "after_change_pct": 5.61,
    "after_status": "OPEN"
   },
   {
@@ -2064,8 +2064,8 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": 252500,
-   "after_change_pct": 4.99,
+   "after_price": 259500,
+   "after_change_pct": 7.9,
    "after_status": "OPEN"
   },
   {
@@ -2126,8 +2126,8 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": 264000,
-   "after_change_pct": -0.75,
+   "after_price": 267000,
+   "after_change_pct": 0.38,
    "after_status": "OPEN"
   },
   {
@@ -2250,8 +2250,8 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": 476000,
-   "after_change_pct": -1.96,
+   "after_price": 481500,
+   "after_change_pct": -0.82,
    "after_status": "OPEN"
   },
   {
@@ -2312,8 +2312,8 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": 191800,
-   "after_change_pct": 1.0,
+   "after_price": 192100,
+   "after_change_pct": 1.16,
    "after_status": "OPEN"
   },
   {
@@ -2374,8 +2374,8 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": 48700,
-   "after_change_pct": 0.83,
+   "after_price": 49050,
+   "after_change_pct": 1.55,
    "after_status": "OPEN"
   },
   {
@@ -2498,8 +2498,8 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": 109700,
-   "after_change_pct": 4.78,
+   "after_price": 111700,
+   "after_change_pct": 6.69,
    "after_status": "OPEN"
   },
   {
@@ -2560,8 +2560,8 @@
     "label": "외인 순매수 우위"
    },
    "market_blocked": false,
-   "after_price": 721000,
-   "after_change_pct": 2.56,
+   "after_price": 734000,
+   "after_change_pct": 4.41,
    "after_status": "OPEN"
   },
   {
@@ -2691,8 +2691,8 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": 177600,
-   "after_change_pct": 0.34,
+   "after_price": 177700,
+   "after_change_pct": 0.4,
    "after_status": "OPEN"
   },
   {
@@ -2760,8 +2760,8 @@
     "label": "기관 순매수 우위"
    },
    "market_blocked": false,
-   "after_price": 178700,
-   "after_change_pct": 2.7,
+   "after_price": 180900,
+   "after_change_pct": 3.97,
    "after_status": "OPEN"
   },
   {
@@ -2822,8 +2822,8 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": 148700,
-   "after_change_pct": 0.68,
+   "after_price": 149400,
+   "after_change_pct": 1.15,
    "after_status": "OPEN"
   },
   {
@@ -2955,8 +2955,8 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": 137000,
-   "after_change_pct": 0.96,
+   "after_price": 138000,
+   "after_change_pct": 1.69,
    "after_status": "OPEN"
   }
  ],
@@ -2964,6 +2964,6 @@
  "regular_close_preserved": 0,
  "quote_session": {
   "mode": "after",
-  "updated_at": "2026-12-17T15:51:34+09:00"
+  "updated_at": "2026-12-17T19:51:40+09:00"
  }
 }
