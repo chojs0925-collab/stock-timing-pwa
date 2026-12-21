@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T15:43:57+09:00",
+ "generated_at": "2026-12-21T20:14:26+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -2210,23 +2210,6 @@
      "advisory_only": false
     },
     {
-     "code": "356680",
-     "name": "엑스게이트",
-     "market": "KOSDAQ",
-     "close": 32950,
-     "signal": "BUY",
-     "signal_label": "🟢 매수",
-     "score": 97,
-     "entry": 32950,
-     "target": 37600,
-     "stop": 30600,
-     "target_pct": 14.11,
-     "stop_pct": -7.13,
-     "atr_pct": 9.83,
-     "market_blocked": false,
-     "advisory_only": false
-    },
-    {
      "code": "192820",
      "name": "코스맥스",
      "market": "KOSPI",
@@ -2240,6 +2223,23 @@
      "target_pct": 14.08,
      "stop_pct": -7.11,
      "atr_pct": 5.57,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "247540",
+     "name": "에코프로비엠",
+     "market": "KOSDAQ",
+     "close": 100000,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 86,
+     "entry": 100000,
+     "target": 114000,
+     "stop": 93000,
+     "target_pct": 14.0,
+     "stop_pct": -7.0,
+     "atr_pct": 6.33,
      "market_blocked": false,
      "advisory_only": false
     }

@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-21",
- "generated_at": "2026-12-21T15:43:57+09:00",
+ "generated_at": "2026-12-21T20:14:26+09:00",
  "index": {
   "kospi": {
    "level": 5290.34,
@@ -66,23 +66,6 @@
    "advisory_only": false
   },
   {
-   "code": "356680",
-   "name": "엑스게이트",
-   "market": "KOSDAQ",
-   "close": 32950,
-   "signal": "BUY",
-   "signal_label": "🟢 매수",
-   "score": 97,
-   "entry": 32950,
-   "target": 37600,
-   "stop": 30600,
-   "target_pct": 14.11,
-   "stop_pct": -7.13,
-   "atr_pct": 9.83,
-   "market_blocked": false,
-   "advisory_only": false
-  },
-  {
    "code": "192820",
    "name": "코스맥스",
    "market": "KOSPI",
@@ -96,6 +79,23 @@
    "target_pct": 14.08,
    "stop_pct": -7.11,
    "atr_pct": 5.57,
+   "market_blocked": false,
+   "advisory_only": false
+  },
+  {
+   "code": "247540",
+   "name": "에코프로비엠",
+   "market": "KOSDAQ",
+   "close": 100000,
+   "signal": "BUY",
+   "signal_label": "🟢 매수",
+   "score": 86,
+   "entry": 100000,
+   "target": 114000,
+   "stop": 93000,
+   "target_pct": 14.0,
+   "stop_pct": -7.0,
+   "atr_pct": 6.33,
    "market_blocked": false,
    "advisory_only": false
   }
@@ -138,18 +138,6 @@
    "market_blocked": false
   },
   {
-   "code": "356680",
-   "name": "엑스게이트",
-   "signal": "BUY",
-   "score": 97,
-   "close": 32950,
-   "entry": 32950,
-   "target": 37600,
-   "stop": 30600,
-   "atr_pct": 9.83,
-   "market_blocked": false
-  },
-  {
    "code": "192820",
    "name": "코스맥스",
    "signal": "BUY",
@@ -159,6 +147,18 @@
    "target": 393000,
    "stop": 320000,
    "atr_pct": 5.57,
+   "market_blocked": false
+  },
+  {
+   "code": "247540",
+   "name": "에코프로비엠",
+   "signal": "BUY",
+   "score": 86,
+   "close": 100000,
+   "entry": 100000,
+   "target": 114000,
+   "stop": 93000,
+   "atr_pct": 6.33,
    "market_blocked": false
   },
   {
@@ -186,15 +186,15 @@
    "market_blocked": false
   },
   {
-   "code": "247540",
-   "name": "에코프로비엠",
+   "code": "356680",
+   "name": "엑스게이트",
    "signal": "BUY",
-   "score": 81,
-   "close": 100000,
-   "entry": 100000,
-   "target": 114000,
-   "stop": 93000,
-   "atr_pct": 6.33,
+   "score": 82,
+   "close": 32950,
+   "entry": 32950,
+   "target": 37600,
+   "stop": 30600,
+   "atr_pct": 9.83,
    "market_blocked": false
   },
   {
@@ -206,7 +206,7 @@
    "entry": 31100,
    "target": 35500,
    "stop": 28900,
-   "atr_pct": 5.74,
+   "atr_pct": 5.77,
    "market_blocked": false
   },
   {
@@ -230,7 +230,7 @@
    "entry": 11130,
    "target": 12690,
    "stop": 10350,
-   "atr_pct": 6.31,
+   "atr_pct": 6.38,
    "market_blocked": false
   },
   {
@@ -248,13 +248,25 @@
   {
    "code": "475040",
    "name": "스트라드비젼",
-   "signal": "WATCH",
-   "score": 69,
+   "signal": "BUY",
+   "score": 73,
    "close": 2880,
    "entry": 2880,
    "target": 3285,
    "stop": 2675,
    "atr_pct": 7.88,
+   "market_blocked": false
+  },
+  {
+   "code": "005380",
+   "name": "현대차",
+   "signal": "BUY",
+   "score": 71,
+   "close": 314000,
+   "entry": 314000,
+   "target": 358000,
+   "stop": 292000,
+   "atr_pct": 4.92,
    "market_blocked": false
   },
   {
@@ -270,15 +282,15 @@
    "market_blocked": false
   },
   {
-   "code": "005380",
-   "name": "현대차",
+   "code": "010170",
+   "name": "대한광통신",
    "signal": "WATCH",
    "score": 66,
-   "close": 314000,
-   "entry": 314000,
-   "target": 358000,
-   "stop": 292000,
-   "atr_pct": 4.77,
+   "close": 14800,
+   "entry": 14800,
+   "target": 16880,
+   "stop": 13760,
+   "atr_pct": 6.92,
    "market_blocked": false
   },
   {
@@ -303,18 +315,6 @@
    "target": 9750,
    "stop": 7950,
    "atr_pct": 38.86,
-   "market_blocked": false
-  },
-  {
-   "code": "010170",
-   "name": "대한광통신",
-   "signal": "WATCH",
-   "score": 61,
-   "close": 14800,
-   "entry": 14800,
-   "target": 16880,
-   "stop": 13760,
-   "atr_pct": 6.92,
    "market_blocked": false
   },
   {
@@ -458,7 +458,7 @@
    "entry": 260000,
    "target": 296500,
    "stop": 241500,
-   "atr_pct": 6.29,
+   "atr_pct": 6.31,
    "market_blocked": false
   },
   {
@@ -486,22 +486,10 @@
    "market_blocked": false
   },
   {
-   "code": "402340",
-   "name": "SK스퀘어",
-   "signal": "SELL",
-   "score": 42,
-   "close": 734000,
-   "entry": 734000,
-   "target": 837000,
-   "stop": 682000,
-   "atr_pct": 7.66,
-   "market_blocked": false
-  },
-  {
    "code": "035420",
    "name": "NAVER",
    "signal": "SELL",
-   "score": 41,
+   "score": 42,
    "close": 156600,
    "entry": 156600,
    "target": 176200,
@@ -513,12 +501,24 @@
    "code": "089030",
    "name": "테크윙",
    "signal": "SELL",
-   "score": 37,
+   "score": 42,
    "close": 33200,
    "entry": 33200,
    "target": 37850,
    "stop": 30850,
    "atr_pct": 7.91,
+   "market_blocked": false
+  },
+  {
+   "code": "402340",
+   "name": "SK스퀘어",
+   "signal": "SELL",
+   "score": 42,
+   "close": 734000,
+   "entry": 734000,
+   "target": 837000,
+   "stop": 682000,
+   "atr_pct": 7.66,
    "market_blocked": false
   },
   {
