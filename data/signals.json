@@ -1,7 +1,7 @@
 {
  "app": "국장 매매 타이밍",
  "version": 1,
- "generated_at": "2026-12-22T15:46:46+09:00",
+ "generated_at": "2026-12-22T20:17:38+09:00",
  "market_date": "2026-12-22",
  "source": "네이버 금융 일봉 (fchart.stock.naver.com/sise.nhn)",
  "params": {
@@ -49,7 +49,7 @@
   "watch": 14,
   "sell": 13,
   "avg_change_pct": -2.28,
-  "avg_score": 58.1,
+  "avg_score": 58.4,
   "blocked_buy": 3,
   "blocked_markets": [
    "KOSDAQ"
@@ -107,13 +107,19 @@
    "stop": 31600,
    "disclosure_alerts": [
     {
+     "date": "2026-12-22",
+     "title": "(주)엑스게이트 [투자주의]투자경고종목 지정해제 및 재지정 예고",
+     "level": "strong",
+     "label": "투자경고·위험"
+    },
+    {
      "date": "2026-12-21",
      "title": "(주)엑스게이트 매매거래정지 예고",
      "level": "strong",
      "label": "투자경고·위험"
     }
    ],
-   "disclosure_recent": 2
+   "disclosure_recent": 3
   },
   {
    "code": "263860",
@@ -213,13 +219,13 @@
    "rsi14": 64.6,
    "ret5": 2.27,
    "rebound_watch": false,
-   "vol_ratio": 0.74,
+   "vol_ratio": 0.78,
    "drawdown_from_high20": -6.54,
    "high20": 313500,
    "score": 97,
    "signal": "BUY",
    "signal_label": "🟢 매수",
-   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.7배로 아직 조용해요. 최근 고점 대비 6.54% 눌린 자리라 분할 매수에 유리해요. 진입 293,000원. 14일 변동성(ATR 7.0%) 기준 목표 +14.2%(334,500원) · 손절 -7.2%(272,000원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
+   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.8배로 아직 조용해요. 최근 고점 대비 6.54% 눌린 자리라 분할 매수에 유리해요. 진입 293,000원. 14일 변동성(ATR 7.0%) 기준 목표 +14.2%(334,500원) · 손절 -7.2%(272,000원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
    "flags": [],
    "atr14": 20542.99,
    "atr_pct": 7.01,
@@ -254,9 +260,9 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null,
+   "after_price": 288500,
+   "after_change_pct": -0.52,
+   "after_status": "CLOSE",
    "advisory_only": false
   },
   {
@@ -274,13 +280,13 @@
    "rsi14": 64.3,
    "ret5": 4.68,
    "rebound_watch": false,
-   "vol_ratio": 0.44,
+   "vol_ratio": 0.49,
    "drawdown_from_high20": -4.47,
    "high20": 103000,
    "score": 94,
    "signal": "BUY",
    "signal_label": "🟢 매수",
-   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.4배로 아직 조용해요. 최근 고점 대비 4.47% 눌린 자리라 분할 매수에 유리해요. 진입 98,400원. 14일 변동성(ATR 6.4%) 기준 목표 +14.0%(112,200원) · 손절 -7.0%(91,500원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
+   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.5배로 아직 조용해요. 최근 고점 대비 4.47% 눌린 자리라 분할 매수에 유리해요. 진입 98,400원. 14일 변동성(ATR 6.4%) 기준 목표 +14.0%(112,200원) · 손절 -7.0%(91,500원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
    "flags": [],
    "atr14": 6285.88,
    "atr_pct": 6.39,
@@ -335,7 +341,7 @@
    "rsi14": 62.2,
    "ret5": -1.54,
    "rebound_watch": false,
-   "vol_ratio": 0.57,
+   "vol_ratio": 0.59,
    "drawdown_from_high20": -4.76,
    "high20": 368000,
    "score": 86,
@@ -343,8 +349,8 @@
    "signal_label": "🟢 매수",
    "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.6배로 아직 조용해요. 최근 고점 대비 4.76% 눌린 자리라 분할 매수에 유리해요. 진입 350,500원. 14일 변동성(ATR 5.4%) 기준 목표 +14.1%(400,000원) · 손절 -7.1%(325,500원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
    "flags": [],
-   "atr14": 18858.64,
-   "atr_pct": 5.38,
+   "atr14": 18894.35,
+   "atr_pct": 5.39,
    "breakeven_trigger_pct": 3.0,
    "entry": 350500,
    "target": 400000,
@@ -383,9 +389,9 @@
     "label": "기관 순매수 우위"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null,
+   "after_price": 350000,
+   "after_change_pct": 1.6,
+   "after_status": "CLOSE",
    "advisory_only": false
   },
   {
@@ -403,7 +409,7 @@
    "rsi14": 57.0,
    "ret5": 1.24,
    "rebound_watch": false,
-   "vol_ratio": 0.5,
+   "vol_ratio": 0.55,
    "drawdown_from_high20": -8.86,
    "high20": 98200,
    "score": 86,
@@ -411,8 +417,8 @@
    "signal_label": "🟢 매수",
    "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.5배로 아직 조용해요. 진입 89,500원. 14일 변동성(ATR 7.8%) 기준 목표 +14.1%(102,100원) · 손절 -7.0%(83,200원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
    "flags": [],
-   "atr14": 6974.06,
-   "atr_pct": 7.79,
+   "atr14": 7009.77,
+   "atr_pct": 7.83,
    "breakeven_trigger_pct": 3.0,
    "entry": 89500,
    "target": 102100,
@@ -444,9 +450,9 @@
     "label": "기관 순매수 우위"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null,
+   "after_price": 88700,
+   "after_change_pct": -4.0,
+   "after_status": "CLOSE",
    "advisory_only": false
   },
   {
@@ -464,16 +470,16 @@
    "rsi14": 55.8,
    "ret5": 0.74,
    "rebound_watch": false,
-   "vol_ratio": 0.15,
+   "vol_ratio": 0.17,
    "drawdown_from_high20": -12.59,
    "high20": 12390,
    "score": 84,
    "signal": "BUY",
    "signal_label": "🟢 매수",
-   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.2배로 아직 조용해요. 고점 대비 13% 빠진 상태라 반등 확인이 먼저예요. 진입 10,830원. 14일 변동성(ATR 6.4%) 기준 목표 +14.0%(12,350원) · 손절 -7.0%(10,070원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
+   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.2배로 아직 조용해요. 고점 대비 13% 빠진 상태라 반등 확인이 먼저예요. 진입 10,830원. 14일 변동성(ATR 6.5%) 기준 목표 +14.0%(12,350원) · 손절 -7.0%(10,070원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
    "flags": [],
-   "atr14": 696.99,
-   "atr_pct": 6.44,
+   "atr14": 701.28,
+   "atr_pct": 6.48,
    "breakeven_trigger_pct": 3.0,
    "entry": 10830,
    "target": 12350,
@@ -527,13 +533,13 @@
    "rsi14": 64.6,
    "ret5": 2.27,
    "rebound_watch": false,
-   "vol_ratio": 0.74,
+   "vol_ratio": 0.78,
    "drawdown_from_high20": -6.54,
    "high20": 313500,
    "score": 97,
    "signal": "BUY",
    "signal_label": "🟢 매수",
-   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.7배로 아직 조용해요. 최근 고점 대비 6.54% 눌린 자리라 분할 매수에 유리해요. 진입 293,000원. 14일 변동성(ATR 7.0%) 기준 목표 +14.2%(334,500원) · 손절 -7.2%(272,000원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
+   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.8배로 아직 조용해요. 최근 고점 대비 6.54% 눌린 자리라 분할 매수에 유리해요. 진입 293,000원. 14일 변동성(ATR 7.0%) 기준 목표 +14.2%(334,500원) · 손절 -7.2%(272,000원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
    "flags": [],
    "atr14": 20542.99,
    "atr_pct": 7.01,
@@ -568,9 +574,9 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 288500,
+   "after_change_pct": -0.52,
+   "after_status": "CLOSE"
   },
   {
    "code": "064400",
@@ -587,13 +593,13 @@
    "rsi14": 64.3,
    "ret5": 4.68,
    "rebound_watch": false,
-   "vol_ratio": 0.44,
+   "vol_ratio": 0.49,
    "drawdown_from_high20": -4.47,
    "high20": 103000,
    "score": 94,
    "signal": "BUY",
    "signal_label": "🟢 매수",
-   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.4배로 아직 조용해요. 최근 고점 대비 4.47% 눌린 자리라 분할 매수에 유리해요. 진입 98,400원. 14일 변동성(ATR 6.4%) 기준 목표 +14.0%(112,200원) · 손절 -7.0%(91,500원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
+   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.5배로 아직 조용해요. 최근 고점 대비 4.47% 눌린 자리라 분할 매수에 유리해요. 진입 98,400원. 14일 변동성(ATR 6.4%) 기준 목표 +14.0%(112,200원) · 손절 -7.0%(91,500원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
    "flags": [],
    "atr14": 6285.88,
    "atr_pct": 6.39,
@@ -647,7 +653,7 @@
    "rsi14": 62.2,
    "ret5": -1.54,
    "rebound_watch": false,
-   "vol_ratio": 0.57,
+   "vol_ratio": 0.59,
    "drawdown_from_high20": -4.76,
    "high20": 368000,
    "score": 86,
@@ -655,8 +661,8 @@
    "signal_label": "🟢 매수",
    "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.6배로 아직 조용해요. 최근 고점 대비 4.76% 눌린 자리라 분할 매수에 유리해요. 진입 350,500원. 14일 변동성(ATR 5.4%) 기준 목표 +14.1%(400,000원) · 손절 -7.1%(325,500원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
    "flags": [],
-   "atr14": 18858.64,
-   "atr_pct": 5.38,
+   "atr14": 18894.35,
+   "atr_pct": 5.39,
    "breakeven_trigger_pct": 3.0,
    "entry": 350500,
    "target": 400000,
@@ -695,9 +701,9 @@
     "label": "기관 순매수 우위"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 350000,
+   "after_change_pct": 1.6,
+   "after_status": "CLOSE"
   },
   {
    "code": "457190",
@@ -714,7 +720,7 @@
    "rsi14": 57.0,
    "ret5": 1.24,
    "rebound_watch": false,
-   "vol_ratio": 0.5,
+   "vol_ratio": 0.55,
    "drawdown_from_high20": -8.86,
    "high20": 98200,
    "score": 86,
@@ -722,8 +728,8 @@
    "signal_label": "🟢 매수",
    "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.5배로 아직 조용해요. 진입 89,500원. 14일 변동성(ATR 7.8%) 기준 목표 +14.1%(102,100원) · 손절 -7.0%(83,200원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
    "flags": [],
-   "atr14": 6974.06,
-   "atr_pct": 7.79,
+   "atr14": 7009.77,
+   "atr_pct": 7.83,
    "breakeven_trigger_pct": 3.0,
    "entry": 89500,
    "target": 102100,
@@ -755,9 +761,9 @@
     "label": "기관 순매수 우위"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 88700,
+   "after_change_pct": -4.0,
+   "after_status": "CLOSE"
   },
   {
    "code": "204270",
@@ -774,18 +780,18 @@
    "rsi14": 74.7,
    "ret5": 19.36,
    "rebound_watch": false,
-   "vol_ratio": 1.6,
-   "drawdown_from_high20": -2.21,
-   "high20": 24900,
+   "vol_ratio": 1.83,
+   "drawdown_from_high20": -2.6,
+   "high20": 25000,
    "score": 85,
    "signal": "WATCH",
    "signal_label": "🟡 관망",
-   "reason": "20일선(18,382원)은 지키고 있지만 60일선과의 배열은 아직 엇갈려요. 거래량이 20일 평균의 1.6배로 관심이 붙었어요. 최근 고점 대비 2.21% 눌린 자리라 분할 매수에 유리해요. 진입 24,350원. 14일 변동성(ATR 6.5%) 기준 목표 +14.2%(27,800원) · 손절 -7.2%(22,600원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
+   "reason": "20일선(18,382원)은 지키고 있지만 60일선과의 배열은 아직 엇갈려요. 거래량이 20일 평균의 1.8배로 관심이 붙었어요. 최근 고점 대비 2.60% 눌린 자리라 분할 매수에 유리해요. 진입 24,350원. 14일 변동성(ATR 6.6%) 기준 목표 +14.2%(27,800원) · 손절 -7.2%(22,600원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
    "flags": [
     "지수5일선하회"
    ],
-   "atr14": 1581.75,
-   "atr_pct": 6.5,
+   "atr14": 1596.04,
+   "atr_pct": 6.55,
    "breakeven_trigger_pct": 3.0,
    "entry": 24350,
    "target": 27800,
@@ -837,16 +843,16 @@
    "rsi14": 55.8,
    "ret5": 0.74,
    "rebound_watch": false,
-   "vol_ratio": 0.15,
+   "vol_ratio": 0.17,
    "drawdown_from_high20": -12.59,
    "high20": 12390,
    "score": 84,
    "signal": "BUY",
    "signal_label": "🟢 매수",
-   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.2배로 아직 조용해요. 고점 대비 13% 빠진 상태라 반등 확인이 먼저예요. 진입 10,830원. 14일 변동성(ATR 6.4%) 기준 목표 +14.0%(12,350원) · 손절 -7.0%(10,070원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
+   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.2배로 아직 조용해요. 고점 대비 13% 빠진 상태라 반등 확인이 먼저예요. 진입 10,830원. 14일 변동성(ATR 6.5%) 기준 목표 +14.0%(12,350원) · 손절 -7.0%(10,070원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
    "flags": [],
-   "atr14": 696.99,
-   "atr_pct": 6.44,
+   "atr14": 701.28,
+   "atr_pct": 6.48,
    "breakeven_trigger_pct": 3.0,
    "entry": 10830,
    "target": 12350,
@@ -897,13 +903,13 @@
    "rsi14": 67.3,
    "ret5": 17.69,
    "rebound_watch": false,
-   "vol_ratio": 2.54,
+   "vol_ratio": 2.63,
    "drawdown_from_high20": -3.51,
    "high20": 327500,
    "score": 82,
    "signal": "BUY",
    "signal_label": "🟢 매수",
-   "reason": "20일선(276,075원)은 지키고 있지만 60일선과의 배열은 아직 엇갈려요. 거래량이 20일 평균의 2.5배로 크게 터져 변동성에 주의하세요. 최근 고점 대비 3.51% 눌린 자리라 분할 매수에 유리해요. 진입 316,000원. 14일 변동성(ATR 5.0%) 기준 목표 +14.1%(360,500원) · 손절 -7.1%(293,500원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
+   "reason": "20일선(276,075원)은 지키고 있지만 60일선과의 배열은 아직 엇갈려요. 거래량이 20일 평균의 2.6배로 크게 터져 변동성에 주의하세요. 최근 고점 대비 3.51% 눌린 자리라 분할 매수에 유리해요. 진입 316,000원. 14일 변동성(ATR 5.0%) 기준 목표 +14.1%(360,500원) · 손절 -7.1%(293,500원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
    "flags": [],
    "atr14": 15653.59,
    "atr_pct": 4.95,
@@ -938,9 +944,9 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 312000,
+   "after_change_pct": -0.64,
+   "after_status": "CLOSE"
   },
   {
    "code": "004170",
@@ -957,7 +963,7 @@
    "rsi14": 55.8,
    "ret5": 13.06,
    "rebound_watch": false,
-   "vol_ratio": 1.6,
+   "vol_ratio": 1.61,
    "drawdown_from_high20": -3.99,
    "high20": 288500,
    "score": 79,
@@ -998,9 +1004,9 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 278500,
+   "after_change_pct": 7.12,
+   "after_status": "CLOSE"
   },
   {
    "code": "006360",
@@ -1017,13 +1023,13 @@
    "rsi14": 54.3,
    "ret5": 5.96,
    "rebound_watch": false,
-   "vol_ratio": 0.34,
+   "vol_ratio": 0.36,
    "drawdown_from_high20": -7.44,
    "high20": 33600,
    "score": 78,
    "signal": "BUY",
    "signal_label": "🟢 매수",
-   "reason": "20일선(29,928원)은 지키고 있지만 60일선과의 배열은 아직 엇갈려요. 거래량은 20일 평균의 0.3배로 아직 조용해요. 최근 고점 대비 7.44% 눌린 자리라 분할 매수에 유리해요. 진입 31,100원. 14일 변동성(ATR 5.5%) 기준 목표 +14.2%(35,500원) · 손절 -7.1%(28,900원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
+   "reason": "20일선(29,928원)은 지키고 있지만 60일선과의 배열은 아직 엇갈려요. 거래량은 20일 평균의 0.4배로 아직 조용해요. 최근 고점 대비 7.44% 눌린 자리라 분할 매수에 유리해요. 진입 31,100원. 14일 변동성(ATR 5.5%) 기준 목표 +14.2%(35,500원) · 손절 -7.1%(28,900원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
    "flags": [],
    "atr14": 1715.24,
    "atr_pct": 5.52,
@@ -1042,7 +1048,7 @@
     "total": 5
    },
    "disclosure_alerts": [],
-   "disclosure_recent": 7,
+   "disclosure_recent": 8,
    "disclosure_risk": null,
    "disclosure_penalty": 0,
    "disclosure_checked": true,
@@ -1118,9 +1124,9 @@
     "label": "기관 순매수 우위"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 347500,
+   "after_change_pct": -1.28,
+   "after_status": "CLOSE"
   },
   {
    "code": "020560",
@@ -1197,13 +1203,13 @@
    "rsi14": 66.5,
    "ret5": 4.55,
    "rebound_watch": false,
-   "vol_ratio": 0.63,
+   "vol_ratio": 0.66,
    "drawdown_from_high20": -13.14,
    "high20": 3310,
    "score": 77,
    "signal": "WATCH",
    "signal_label": "🟡 관망",
-   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.6배로 아직 조용해요. 고점 대비 13% 빠진 상태라 반등 확인이 먼저예요. 진입 2,875원. 14일 변동성(ATR 7.8%) 기준 목표 +14.1%(3,280원) · 손절 -7.1%(2,670원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
+   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.7배로 아직 조용해요. 고점 대비 13% 빠진 상태라 반등 확인이 먼저예요. 진입 2,875원. 14일 변동성(ATR 7.8%) 기준 목표 +14.1%(3,280원) · 손절 -7.1%(2,670원)이고, +3%에 닿으면 손절선을 본전(진입가)으로 옮기세요.",
    "flags": [
     "지수5일선하회"
    ],
@@ -1260,7 +1266,7 @@
    "rsi14": 60.8,
    "ret5": -10.69,
    "rebound_watch": false,
-   "vol_ratio": 0.37,
+   "vol_ratio": 0.4,
    "drawdown_from_high20": -15.08,
    "high20": 91500,
    "score": 76,
@@ -1287,7 +1293,7 @@
     "total": 0
    },
    "disclosure_alerts": [],
-   "disclosure_recent": 3,
+   "disclosure_recent": 4,
    "disclosure_risk": null,
    "disclosure_penalty": 0,
    "disclosure_checked": true,
@@ -1304,9 +1310,9 @@
    },
    "market_blocked": true,
    "blocked_from": "BUY",
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 77200,
+   "after_change_pct": -3.26,
+   "after_status": "CLOSE"
   },
   {
    "code": "356680",
@@ -1323,7 +1329,7 @@
    "rsi14": 69.0,
    "ret5": 14.09,
    "rebound_watch": false,
-   "vol_ratio": 0.5,
+   "vol_ratio": 0.51,
    "drawdown_from_high20": -4.36,
    "high20": 35550,
    "score": 67,
@@ -1351,13 +1357,19 @@
    },
    "disclosure_alerts": [
     {
+     "date": "2026-12-22",
+     "title": "(주)엑스게이트 [투자주의]투자경고종목 지정해제 및 재지정 예고",
+     "level": "strong",
+     "label": "투자경고·위험"
+    },
+    {
      "date": "2026-12-21",
      "title": "(주)엑스게이트 매매거래정지 예고",
      "level": "strong",
      "label": "투자경고·위험"
     }
    ],
-   "disclosure_recent": 2,
+   "disclosure_recent": 3,
    "disclosure_risk": "strong",
    "disclosure_penalty": 15,
    "disclosure_checked": true,
@@ -1392,7 +1404,7 @@
    "rsi14": 52.0,
    "ret5": -14.43,
    "rebound_watch": false,
-   "vol_ratio": 0.51,
+   "vol_ratio": 0.53,
    "drawdown_from_high20": -15.53,
    "high20": 618000,
    "score": 64,
@@ -1433,9 +1445,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 518000,
+   "after_change_pct": -5.47,
+   "after_status": "CLOSE"
   },
   {
    "code": "263860",
@@ -1527,7 +1539,7 @@
    "rsi14": 48.5,
    "ret5": -8.88,
    "rebound_watch": false,
-   "vol_ratio": 0.41,
+   "vol_ratio": 0.44,
    "drawdown_from_high20": -14.51,
    "high20": 34800,
    "score": 58,
@@ -1587,18 +1599,18 @@
    "rsi14": 48.7,
    "ret5": 3.97,
    "rebound_watch": false,
-   "vol_ratio": 0.42,
+   "vol_ratio": 0.47,
    "drawdown_from_high20": -14.58,
    "high20": 1104000,
    "score": 50,
    "signal": "WATCH",
    "signal_label": "🟡 관망",
-   "reason": "20일선(934,050원)은 지키고 있지만 60일선과의 배열은 아직 엇갈려요. 거래량은 20일 평균의 0.4배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(876,000원 · 14일 변동성(ATR 7.6%))를 지키세요.",
+   "reason": "20일선(934,050원)은 지키고 있지만 60일선과의 배열은 아직 엇갈려요. 거래량은 20일 평균의 0.5배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(876,000원 · 14일 변동성(ATR 7.7%))를 지키세요.",
    "flags": [
     "역배열"
    ],
-   "atr14": 71702.71,
-   "atr_pct": 7.6,
+   "atr14": 72345.57,
+   "atr_pct": 7.67,
    "breakeven_trigger_pct": 3.0,
    "entry": 943000,
    "target": 1076000,
@@ -1630,9 +1642,9 @@
     "label": "외인·기관 3일↑ 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 932000,
+   "after_change_pct": -6.8,
+   "after_status": "CLOSE"
   },
   {
    "code": "036930",
@@ -1649,18 +1661,18 @@
    "rsi14": 44.5,
    "ret5": -1.44,
    "rebound_watch": false,
-   "vol_ratio": 0.81,
+   "vol_ratio": 0.91,
    "drawdown_from_high20": -19.25,
    "high20": 177700,
    "score": 50,
    "signal": "WATCH",
    "signal_label": "🟡 관망",
-   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량은 20일 평균의 0.8배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(133,400원 · 14일 변동성(ATR 9.1%))를 지키세요.",
+   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량은 20일 평균의 0.9배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(133,400원 · 14일 변동성(ATR 9.1%))를 지키세요.",
    "flags": [
     "역배열"
    ],
-   "atr14": 13086.53,
-   "atr_pct": 9.12,
+   "atr14": 13129.39,
+   "atr_pct": 9.15,
    "breakeven_trigger_pct": 3.0,
    "entry": 143500,
    "target": 163600,
@@ -1711,7 +1723,7 @@
    "rsi14": 51.8,
    "ret5": 0.52,
    "rebound_watch": false,
-   "vol_ratio": 0.57,
+   "vol_ratio": 0.6,
    "drawdown_from_high20": -6.78,
    "high20": 103300,
    "score": 50,
@@ -1738,7 +1750,7 @@
     "total": 8
    },
    "disclosure_alerts": [],
-   "disclosure_recent": 2,
+   "disclosure_recent": 3,
    "disclosure_risk": null,
    "disclosure_penalty": 0,
    "disclosure_checked": true,
@@ -1754,9 +1766,9 @@
     "label": "외인·기관 3일↑ 동반 순매수"
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 95700,
+   "after_change_pct": -4.3,
+   "after_status": "CLOSE"
   },
   {
    "code": "001510",
@@ -1773,18 +1785,18 @@
    "rsi14": 47.0,
    "ret5": 0.28,
    "rebound_watch": false,
-   "vol_ratio": 0.47,
+   "vol_ratio": 0.5,
    "drawdown_from_high20": -8.52,
    "high20": 1948,
    "score": 48,
    "signal": "WATCH",
    "signal_label": "🟡 관망",
-   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량은 20일 평균의 0.5배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(1,657원 · 14일 변동성(ATR 4.6%))를 지키세요.",
+   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량은 20일 평균의 0.5배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(1,657원 · 14일 변동성(ATR 4.7%))를 지키세요.",
    "flags": [
     "역배열"
    ],
-   "atr14": 82.79,
-   "atr_pct": 4.65,
+   "atr14": 83.22,
+   "atr_pct": 4.67,
    "breakeven_trigger_pct": 3.0,
    "entry": 1782,
    "target": 2035,
@@ -1835,18 +1847,18 @@
    "rsi14": 46.9,
    "ret5": 7.37,
    "rebound_watch": false,
-   "vol_ratio": 0.42,
+   "vol_ratio": 0.46,
    "drawdown_from_high20": -17.98,
    "high20": 127900,
    "score": 48,
    "signal": "WATCH",
    "signal_label": "🟡 관망",
-   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량은 20일 평균의 0.4배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(97,500원 · 14일 변동성(ATR 9.0%))를 지키세요.",
+   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량은 20일 평균의 0.5배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(97,500원 · 14일 변동성(ATR 9.0%))를 지키세요.",
    "flags": [
     "역배열"
    ],
-   "atr14": 9416.68,
-   "atr_pct": 8.98,
+   "atr14": 9473.83,
+   "atr_pct": 9.03,
    "breakeven_trigger_pct": 3.0,
    "entry": 104900,
    "target": 119600,
@@ -1878,9 +1890,9 @@
     "label": "외인·기관 3일↑ 동반 순매수"
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 103600,
+   "after_change_pct": -7.0,
+   "after_status": "CLOSE"
   },
   {
    "code": "053800",
@@ -1897,13 +1909,13 @@
    "rsi14": 81.3,
    "ret5": 24.55,
    "rebound_watch": false,
-   "vol_ratio": 0.63,
+   "vol_ratio": 0.68,
    "drawdown_from_high20": -13.29,
    "high20": 395000,
    "score": 47,
    "signal": "WATCH",
    "signal_label": "🟡 관망",
-   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.6배로 아직 조용해요. 고점 대비 13% 빠진 상태라 반등 확인이 먼저예요. 지금은 추격보다 318,500원 손절선(-7.0%)을 염두에 둔 소액 분할이 안전해요. 손절·목표 폭은 14일 변동성(ATR 10.5%)으로 정했어요.",
+   "reason": "20일선 위에서 20일선이 60일선보다 높은 정배열이에요. 거래량은 20일 평균의 0.7배로 아직 조용해요. 고점 대비 13% 빠진 상태라 반등 확인이 먼저예요. 지금은 추격보다 318,500원 손절선(-7.0%)을 염두에 둔 소액 분할이 안전해요. 손절·목표 폭은 14일 변동성(ATR 10.5%)으로 정했어요.",
    "flags": [
     "과열",
     "공시주의"
@@ -1972,9 +1984,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 351500,
+   "after_change_pct": 6.52,
+   "after_status": "CLOSE"
   },
   {
    "code": "000660",
@@ -1991,7 +2003,7 @@
    "rsi14": 46.3,
    "ret5": 2.78,
    "rebound_watch": false,
-   "vol_ratio": 0.47,
+   "vol_ratio": 0.48,
    "drawdown_from_high20": -17.4,
    "high20": 1431000,
    "score": 46,
@@ -2034,9 +2046,9 @@
     "label": "외인·기관 2일 동반 순매수"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 1170000,
+   "after_change_pct": -6.17,
+   "after_status": "CLOSE"
   },
   {
    "code": "035720",
@@ -2053,7 +2065,7 @@
    "rsi14": 47.5,
    "ret5": -3.95,
    "rebound_watch": false,
-   "vol_ratio": 0.75,
+   "vol_ratio": 0.78,
    "drawdown_from_high20": -5.88,
    "high20": 32300,
    "score": 43,
@@ -2099,7 +2111,7 @@
      "label": "합병·분할"
     }
    ],
-   "disclosure_recent": 4,
+   "disclosure_recent": 5,
    "disclosure_risk": "caution",
    "disclosure_penalty": 5,
    "disclosure_checked": true,
@@ -2134,13 +2146,13 @@
    "rsi14": 43.8,
    "ret5": -7.26,
    "rebound_watch": false,
-   "vol_ratio": 1.21,
+   "vol_ratio": 1.26,
    "drawdown_from_high20": -11.27,
    "high20": 497000,
    "score": 42,
    "signal": "SELL",
    "signal_label": "🔴 주의",
-   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량이 20일 평균의 1.2배로 관심이 붙었어요. 신규 매수는 피하고, 보유 중이라면 손절가(410,000원 · 14일 변동성(ATR 6.8%))를 지키세요.",
+   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량이 20일 평균의 1.3배로 관심이 붙었어요. 신규 매수는 피하고, 보유 중이라면 손절가(410,000원 · 14일 변동성(ATR 6.8%))를 지키세요.",
    "flags": [
     "역배열"
    ],
@@ -2177,9 +2189,71 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 438000,
+   "after_change_pct": -6.81,
+   "after_status": "CLOSE"
+  },
+  {
+   "code": "035420",
+   "name": "NAVER",
+   "market": "KOSPI",
+   "sector": "인터넷",
+   "date": "2026-12-22",
+   "close": 155800,
+   "prev_close": 157300,
+   "change_pct": -0.95,
+   "ma20": 159840,
+   "ma60": 172473,
+   "ma20_slope5": -1.33,
+   "rsi14": 42.7,
+   "ret5": 0.06,
+   "rebound_watch": false,
+   "vol_ratio": 0.61,
+   "drawdown_from_high20": -9.99,
+   "high20": 173100,
+   "score": 42,
+   "signal": "SELL",
+   "signal_label": "🔴 주의",
+   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량은 20일 평균의 0.6배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(146,300원 · 14일 변동성(ATR 4.0%))를 지키세요.",
+   "flags": [
+    "역배열"
+   ],
+   "atr14": 6288.9,
+   "atr_pct": 4.04,
+   "breakeven_trigger_pct": 3.0,
+   "entry": 155800,
+   "target": 174700,
+   "stop": 146300,
+   "target_pct": 12.13,
+   "stop_pct": -6.1,
+   "basis": "atr",
+   "history_days": 160,
+   "base_score": 36,
+   "score_adjust": {
+    "supply": 6,
+    "disclosure": 0,
+    "total": 6
+   },
+   "disclosure_alerts": [],
+   "disclosure_recent": 3,
+   "disclosure_risk": null,
+   "disclosure_penalty": 0,
+   "disclosure_checked": true,
+   "supply_info": {
+    "days": 5,
+    "latest_date": "2026-12-21",
+    "foreign_buy_days": 2,
+    "organ_buy_days": 2,
+    "both_buy_days": 2,
+    "foreign_latest": 144468,
+    "organ_latest": 61226,
+    "bonus": 6,
+    "label": "외인·기관 2일 동반 순매수"
+   },
+   "market_blocked": false,
+   "after_price": 155000,
+   "after_change_pct": -1.02,
+   "after_status": "CLOSE"
   },
   {
    "code": "196170",
@@ -2196,7 +2270,7 @@
    "rsi14": 47.1,
    "ret5": 1.01,
    "rebound_watch": false,
-   "vol_ratio": 0.51,
+   "vol_ratio": 0.53,
    "drawdown_from_high20": -9.7,
    "high20": 199900,
    "score": 42,
@@ -2239,9 +2313,9 @@
     "label": ""
    },
    "market_blocked": true,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 180000,
+   "after_change_pct": -1.26,
+   "after_status": "CLOSE"
   },
   {
    "code": "403870",
@@ -2258,7 +2332,7 @@
    "rsi14": 50.8,
    "ret5": 2.66,
    "rebound_watch": false,
-   "vol_ratio": 0.48,
+   "vol_ratio": 0.52,
    "drawdown_from_high20": -7.73,
    "high20": 45950,
    "score": 42,
@@ -2268,8 +2342,8 @@
    "flags": [
     "역배열"
    ],
-   "atr14": 2835.08,
-   "atr_pct": 6.69,
+   "atr14": 2849.37,
+   "atr_pct": 6.72,
    "breakeven_trigger_pct": 3.0,
    "entry": 42400,
    "target": 48350,
@@ -2320,7 +2394,7 @@
    "rsi14": 43.7,
    "ret5": 2.67,
    "rebound_watch": false,
-   "vol_ratio": 0.61,
+   "vol_ratio": 0.63,
    "drawdown_from_high20": -23.39,
    "high20": 902000,
    "score": 41,
@@ -2363,9 +2437,9 @@
     "label": "기관 순매수 우위"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 686000,
+   "after_change_pct": -6.54,
+   "after_status": "CLOSE"
   },
   {
    "code": "010060",
@@ -2382,18 +2456,18 @@
    "rsi14": 48.1,
    "ret5": -3.03,
    "rebound_watch": false,
-   "vol_ratio": 0.32,
+   "vol_ratio": 0.35,
    "drawdown_from_high20": -13.96,
    "high20": 212000,
    "score": 40,
    "signal": "SELL",
    "signal_label": "🔴 주의",
-   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량은 20일 평균의 0.3배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(169,600원 · 14일 변동성(ATR 7.5%))를 지키세요.",
+   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량은 20일 평균의 0.3배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(169,600원 · 14일 변동성(ATR 7.6%))를 지키세요.",
    "flags": [
     "역배열"
    ],
-   "atr14": 13729.93,
-   "atr_pct": 7.53,
+   "atr14": 13829.93,
+   "atr_pct": 7.58,
    "breakeven_trigger_pct": 3.0,
    "entry": 182400,
    "target": 208000,
@@ -2425,9 +2499,9 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 179900,
+   "after_change_pct": -2.86,
+   "after_status": "CLOSE"
   },
   {
    "code": "032790",
@@ -2514,18 +2588,18 @@
    "rsi14": 45.8,
    "ret5": -10.41,
    "rebound_watch": false,
-   "vol_ratio": 0.5,
+   "vol_ratio": 0.57,
    "drawdown_from_high20": -19.83,
    "high20": 17500,
    "score": 38,
    "signal": "SELL",
    "signal_label": "🔴 주의",
-   "reason": "20일선(14,784원)을 밑돌고 있어요. 거래량은 20일 평균의 0.5배로 아직 조용해요. 고점 대비 20% 빠진 상태라 반등 확인이 먼저예요. 지금은 추격보다 13,040원 손절선(-7.1%)을 염두에 둔 소액 분할이 안전해요. 손절·목표 폭은 14일 변동성(ATR 7.3%)으로 정했어요.",
+   "reason": "20일선(14,784원)을 밑돌고 있어요. 거래량은 20일 평균의 0.6배로 아직 조용해요. 고점 대비 20% 빠진 상태라 반등 확인이 먼저예요. 지금은 추격보다 13,040원 손절선(-7.1%)을 염두에 둔 소액 분할이 안전해요. 손절·목표 폭은 14일 변동성(ATR 7.3%)으로 정했어요.",
    "flags": [
     "공시주의"
    ],
-   "atr14": 1017.45,
-   "atr_pct": 7.25,
+   "atr14": 1024.59,
+   "atr_pct": 7.3,
    "breakeven_trigger_pct": 3.0,
    "entry": 14030,
    "target": 16000,
@@ -2569,68 +2643,6 @@
    "after_status": null
   },
   {
-   "code": "035420",
-   "name": "NAVER",
-   "market": "KOSPI",
-   "sector": "인터넷",
-   "date": "2026-12-22",
-   "close": 155800,
-   "prev_close": 157300,
-   "change_pct": -0.95,
-   "ma20": 159840,
-   "ma60": 172473,
-   "ma20_slope5": -1.33,
-   "rsi14": 42.7,
-   "ret5": 0.06,
-   "rebound_watch": false,
-   "vol_ratio": 0.58,
-   "drawdown_from_high20": -9.99,
-   "high20": 173100,
-   "score": 37,
-   "signal": "SELL",
-   "signal_label": "🔴 주의",
-   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량은 20일 평균의 0.6배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(146,300원 · 14일 변동성(ATR 4.0%))를 지키세요.",
-   "flags": [
-    "역배열"
-   ],
-   "atr14": 6274.61,
-   "atr_pct": 4.03,
-   "breakeven_trigger_pct": 3.0,
-   "entry": 155800,
-   "target": 174700,
-   "stop": 146300,
-   "target_pct": 12.13,
-   "stop_pct": -6.1,
-   "basis": "atr",
-   "history_days": 160,
-   "base_score": 31,
-   "score_adjust": {
-    "supply": 6,
-    "disclosure": 0,
-    "total": 6
-   },
-   "disclosure_alerts": [],
-   "disclosure_recent": 3,
-   "disclosure_risk": null,
-   "disclosure_penalty": 0,
-   "disclosure_checked": true,
-   "supply_info": {
-    "days": 5,
-    "latest_date": "2026-12-21",
-    "foreign_buy_days": 2,
-    "organ_buy_days": 2,
-    "both_buy_days": 2,
-    "foreign_latest": 144468,
-    "organ_latest": 61226,
-    "bonus": 6,
-    "label": "외인·기관 2일 동반 순매수"
-   },
-   "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
-  },
-  {
    "code": "005930",
    "name": "삼성전자",
    "market": "KOSPI",
@@ -2645,7 +2657,7 @@
    "rsi14": 44.3,
    "ret5": 4.01,
    "rebound_watch": false,
-   "vol_ratio": 0.76,
+   "vol_ratio": 0.79,
    "drawdown_from_high20": -15.01,
    "high20": 210500,
    "score": 31,
@@ -2655,8 +2667,8 @@
    "flags": [
     "역배열"
    ],
-   "atr14": 9939.58,
-   "atr_pct": 5.56,
+   "atr14": 9975.29,
+   "atr_pct": 5.58,
    "breakeven_trigger_pct": 3.0,
    "entry": 178900,
    "target": 204000,
@@ -2695,9 +2707,9 @@
     "label": "기관 순매수 우위"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 177600,
+   "after_change_pct": -4.31,
+   "after_status": "CLOSE"
   },
   {
    "code": "007810",
@@ -2714,18 +2726,18 @@
    "rsi14": 42.6,
    "ret5": -6.67,
    "rebound_watch": false,
-   "vol_ratio": 0.46,
+   "vol_ratio": 0.53,
    "drawdown_from_high20": -19.45,
    "high20": 86900,
    "score": 31,
    "signal": "SELL",
    "signal_label": "🔴 주의",
-   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량은 20일 평균의 0.5배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(65,100원 · 14일 변동성(ATR 9.4%))를 지키세요.",
+   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량은 20일 평균의 0.5배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(65,100원 · 14일 변동성(ATR 9.5%))를 지키세요.",
    "flags": [
     "역배열"
    ],
-   "atr14": 6603.06,
-   "atr_pct": 9.43,
+   "atr14": 6631.63,
+   "atr_pct": 9.47,
    "breakeven_trigger_pct": 3.0,
    "entry": 70000,
    "target": 79800,
@@ -2757,9 +2769,9 @@
     "label": "외인 순매수 우위"
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 69600,
+   "after_change_pct": -7.69,
+   "after_status": "CLOSE"
   },
   {
    "code": "105560",
@@ -2776,7 +2788,7 @@
    "rsi14": 39.4,
    "ret5": 4.32,
    "rebound_watch": false,
-   "vol_ratio": 0.58,
+   "vol_ratio": 0.59,
    "drawdown_from_high20": -11.05,
    "high20": 157500,
    "score": 31,
@@ -2819,9 +2831,9 @@
     "label": ""
    },
    "market_blocked": false,
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 140400,
+   "after_change_pct": 0.14,
+   "after_status": "CLOSE"
   },
   {
    "code": "089030",
@@ -2838,18 +2850,18 @@
    "rsi14": 41.9,
    "ret5": 0.32,
    "rebound_watch": false,
-   "vol_ratio": 0.55,
+   "vol_ratio": 0.6,
    "drawdown_from_high20": -22.48,
    "high20": 40700,
-   "score": 23,
+   "score": 28,
    "signal": "SELL",
    "signal_label": "🔴 주의",
-   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량은 20일 평균의 0.5배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(29,300원 · 14일 변동성(ATR 8.2%))를 지키세요.",
+   "reason": "20일선 아래로 내려왔고 20일선이 60일선보다 낮은 역배열이에요. 거래량은 20일 평균의 0.6배로 아직 조용해요. 신규 매수는 피하고, 보유 중이라면 손절가(29,300원 · 14일 변동성(ATR 8.2%))를 지키세요.",
    "flags": [
     "역배열"
    ],
-   "atr14": 2580.17,
-   "atr_pct": 8.18,
+   "atr14": 2594.45,
+   "atr_pct": 8.22,
    "breakeven_trigger_pct": 3.0,
    "entry": 31550,
    "target": 36000,
@@ -2858,7 +2870,7 @@
    "stop_pct": -7.13,
    "basis": "atr",
    "history_days": 160,
-   "base_score": 23,
+   "base_score": 28,
    "score_adjust": {
     "supply": 0,
     "disclosure": 0,
@@ -2887,5 +2899,5 @@
   }
  ],
  "errors": [],
- "regular_close_preserved": 0
+ "regular_close_preserved": 37
 }

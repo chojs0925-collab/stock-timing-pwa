@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-22",
- "generated_at": "2026-12-22T15:46:46+09:00",
+ "generated_at": "2026-12-22T20:17:38+09:00",
  "index": {
   "kospi": {
    "level": 5173.41,
@@ -61,7 +61,7 @@
    "stop": 325500,
    "target_pct": 14.12,
    "stop_pct": -7.13,
-   "atr_pct": 5.38,
+   "atr_pct": 5.39,
    "market_blocked": false,
    "advisory_only": false
   },
@@ -78,7 +78,7 @@
    "stop": 83200,
    "target_pct": 14.08,
    "stop_pct": -7.04,
-   "atr_pct": 7.79,
+   "atr_pct": 7.83,
    "market_blocked": false,
    "advisory_only": false
   },
@@ -95,7 +95,7 @@
    "stop": 10070,
    "target_pct": 14.04,
    "stop_pct": -7.02,
-   "atr_pct": 6.44,
+   "atr_pct": 6.48,
    "market_blocked": false,
    "advisory_only": false
   }
@@ -134,7 +134,7 @@
    "entry": 350500,
    "target": 400000,
    "stop": 325500,
-   "atr_pct": 5.38,
+   "atr_pct": 5.39,
    "market_blocked": false
   },
   {
@@ -146,7 +146,7 @@
    "entry": 89500,
    "target": 102100,
    "stop": 83200,
-   "atr_pct": 7.79,
+   "atr_pct": 7.83,
    "market_blocked": false
   },
   {
@@ -158,7 +158,7 @@
    "entry": 24350,
    "target": 27800,
    "stop": 22600,
-   "atr_pct": 6.5,
+   "atr_pct": 6.55,
    "market_blocked": true
   },
   {
@@ -170,7 +170,7 @@
    "entry": 10830,
    "target": 12350,
    "stop": 10070,
-   "atr_pct": 6.44,
+   "atr_pct": 6.48,
    "market_blocked": false
   },
   {
@@ -314,7 +314,7 @@
    "entry": 943000,
    "target": 1076000,
    "stop": 876000,
-   "atr_pct": 7.6,
+   "atr_pct": 7.67,
    "market_blocked": false
   },
   {
@@ -326,7 +326,7 @@
    "entry": 143500,
    "target": 163600,
    "stop": 133400,
-   "atr_pct": 9.12,
+   "atr_pct": 9.15,
    "market_blocked": true
   },
   {
@@ -350,7 +350,7 @@
    "entry": 1782,
    "target": 2035,
    "stop": 1657,
-   "atr_pct": 4.65,
+   "atr_pct": 4.67,
    "market_blocked": false
   },
   {
@@ -362,7 +362,7 @@
    "entry": 104900,
    "target": 119600,
    "stop": 97500,
-   "atr_pct": 8.98,
+   "atr_pct": 9.03,
    "market_blocked": true
   },
   {
@@ -414,6 +414,18 @@
    "market_blocked": false
   },
   {
+   "code": "035420",
+   "name": "NAVER",
+   "signal": "SELL",
+   "score": 42,
+   "close": 155800,
+   "entry": 155800,
+   "target": 174700,
+   "stop": 146300,
+   "atr_pct": 4.04,
+   "market_blocked": false
+  },
+  {
    "code": "196170",
    "name": "알테오젠",
    "signal": "SELL",
@@ -434,7 +446,7 @@
    "entry": 42400,
    "target": 48350,
    "stop": 39400,
-   "atr_pct": 6.69,
+   "atr_pct": 6.72,
    "market_blocked": true
   },
   {
@@ -458,7 +470,7 @@
    "entry": 182400,
    "target": 208000,
    "stop": 169600,
-   "atr_pct": 7.53,
+   "atr_pct": 7.58,
    "market_blocked": false
   },
   {
@@ -482,20 +494,8 @@
    "entry": 14030,
    "target": 16000,
    "stop": 13040,
-   "atr_pct": 7.25,
+   "atr_pct": 7.3,
    "market_blocked": true
-  },
-  {
-   "code": "035420",
-   "name": "NAVER",
-   "signal": "SELL",
-   "score": 37,
-   "close": 155800,
-   "entry": 155800,
-   "target": 174700,
-   "stop": 146300,
-   "atr_pct": 4.03,
-   "market_blocked": false
   },
   {
    "code": "005930",
@@ -506,7 +506,7 @@
    "entry": 178900,
    "target": 204000,
    "stop": 166300,
-   "atr_pct": 5.56,
+   "atr_pct": 5.58,
    "market_blocked": false
   },
   {
@@ -518,7 +518,7 @@
    "entry": 70000,
    "target": 79800,
    "stop": 65100,
-   "atr_pct": 9.43,
+   "atr_pct": 9.47,
    "market_blocked": false
   },
   {
@@ -537,12 +537,12 @@
    "code": "089030",
    "name": "테크윙",
    "signal": "SELL",
-   "score": 23,
+   "score": 28,
    "close": 31550,
    "entry": 31550,
    "target": 36000,
    "stop": 29300,
-   "atr_pct": 8.18,
+   "atr_pct": 8.22,
    "market_blocked": true
   }
  ]
