@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-23",
- "generated_at": "2026-12-23T17:20:38+09:00",
+ "generated_at": "2026-12-23T20:13:10+09:00",
  "index": {
   "kospi": {
    "level": 5223.44,
@@ -44,7 +44,7 @@
    "stop": 29800,
    "target_pct": 14.04,
    "stop_pct": -7.02,
-   "atr_pct": 5.28,
+   "atr_pct": 5.29,
    "market_blocked": false,
    "advisory_only": false
   },
@@ -122,7 +122,7 @@
    "entry": 32050,
    "target": 36550,
    "stop": 29800,
-   "atr_pct": 5.28,
+   "atr_pct": 5.29,
    "market_blocked": false
   },
   {
@@ -170,7 +170,7 @@
    "entry": 24200,
    "target": 27600,
    "stop": 22500,
-   "atr_pct": 6.67,
+   "atr_pct": 6.74,
    "market_blocked": true
   },
   {
@@ -290,7 +290,7 @@
    "entry": 1175,
    "target": 1340,
    "stop": 1092,
-   "atr_pct": 10.77,
+   "atr_pct": 11.3,
    "market_blocked": true
   },
   {
@@ -450,6 +450,18 @@
    "market_blocked": false
   },
   {
+   "code": "036930",
+   "name": "주성엔지니어링",
+   "signal": "SELL",
+   "score": 42,
+   "close": 140300,
+   "entry": 140300,
+   "target": 160000,
+   "stop": 130400,
+   "atr_pct": 9.07,
+   "market_blocked": true
+  },
+  {
    "code": "403870",
    "name": "HPSP",
    "signal": "SELL",
@@ -495,18 +507,6 @@
    "target": 15960,
    "stop": 13020,
    "atr_pct": 7.06,
-   "market_blocked": true
-  },
-  {
-   "code": "036930",
-   "name": "주성엔지니어링",
-   "signal": "SELL",
-   "score": 37,
-   "close": 140300,
-   "entry": 140300,
-   "target": 160000,
-   "stop": 130400,
-   "atr_pct": 9.07,
    "market_blocked": true
   },
   {
