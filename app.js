@@ -106,6 +106,48 @@ function flowTags(s) {
   return tags ? `<div class="pick-tags">${tags}</div>` : '';
 }
 
+/* ---------------------------------------------- 관찰 배지 (strategy_flags)
+ * engine/strategy_flags.py — 백테스트(scratch/bt-compare/REPORT.md)에서 검증한
+ * VCP·RS / 테마 초입 조건을 매일 같은 식으로 계산한 관찰용 표시.
+ * 점수·신호등·추천픽에는 반영하지 않는다(실시간 검증용).
+ *   vcp_rs     : VCP(변동성 수축) + RS(20·60일 지수 대비 강세)
+ *   theme_early: 당일 +3~10% 양봉 · 거래량 2배 이상 · 5일 +40% 미만
+ */
+const hasObs = (s) => Boolean(s?.strategy_flags && (s.strategy_flags.vcp_rs || s.strategy_flags.theme_early));
+function obsBadges(s, compact = false) {
+  const f = s?.strategy_flags;
+  if (!f) return '';
+  const cls = compact ? 'mini-flag obs' : 'obs-badge';
+  const out = [];
+  if (f.vcp_rs) out.push(`<span class="${cls} vcp">VCP·RS</span>`);
+  if (f.theme_early) out.push(`<span class="${cls} theme">테마초입</span>`);
+  return out.join('');
+}
+
+/* 시트: 관찰 배지가 붙은 종목만 조건 근거 숫자와 함께 보여준다 */
+function obsSection(stock) {
+  const f = stock?.strategy_flags;
+  if (!hasObs(stock)) return '';
+  const d = f.detail || {};
+  const pct = (v) => (v === null || v === undefined ? '—' : `${Number(v) > 0 ? '+' : ''}${Number(v).toFixed(1)}%`);
+  const num = (v) => (v === null || v === undefined ? '—' : Number(v).toFixed(2));
+  const rows = [];
+  if (f.vcp_rs) {
+    const basis = [];
+    if (d.vcp_atr) basis.push(`TR 수축비 ${num(d.tr_ratio)}(≤0.80)`);
+    if (d.bb_break) basis.push(`BB 폭 ${num(d.bbw_ratio)}×(60일 중앙값, ≤0.80) + 종가 ≥ BB 상단`);
+    rows.push(`<li><span class="obs-badge vcp">VCP·RS</span><span>VCP ${basis.join(' + ') || '성립'} · RS 20일 ${pct(d.ret20)}(지수 ${pct(d.idx_ret20)}) · 60일 ${pct(d.ret60)}(지수 ${pct(d.idx_ret60)}) 모두 상회</span></li>`);
+  }
+  if (f.theme_early) {
+    rows.push(`<li><span class="obs-badge theme">테마초입</span><span>당일 ${pct(d.chg)} 양봉 · 거래량 ${num(d.vol_ratio)}배(≥2.0) · 5일 ${pct(d.ret5)}(< +40%)</span></li>`);
+  }
+  return `
+    <div class="sheet-section obs-section">
+      <h3>관찰 배지 <em class="obs-tag">실시간 검증용 · 본점수 미반영</em></h3>
+      <ul class="obs-list">${rows.join('')}</ul>
+    </div>`;
+}
+
 /* ----------------------------------------------------------------- state */
 const state = {
   data: null,
@@ -428,6 +470,7 @@ function pickCard(s) {
       <span class="pill ${cls}">${s.signal_label}</span>
     </div>
     ${flowTags(s)}
+    ${hasObs(s) ? `<div class="pick-tags obs-tags">${obsBadges(s)}</div>` : ''}
     ${blockedFlag}
     <div class="pick-price">
       <div class="pp-main">
@@ -503,6 +546,7 @@ function reboundCard(s) {
       <span class="rb-chip ret">5일 <b>${fmtPct(s.ret5, 1)}</b></span>
       <span class="rb-chip rsi">RSI <b>${s.rsi14}</b></span>
       ${deep}
+      ${obsBadges(s)}
     </div>
   </article>`;
 }
@@ -523,7 +567,7 @@ function riskCard(s) {
     <div class="risk-top">
       <div>
         <div class="risk-name">${escapeHtml(s.name)}</div>
-        <div class="risk-meta">${s.code} · ${escapeHtml(s.market)} · ${s.signal_label} · 기술 ${s.base_score ?? s.score}점 → 반영 <b>${s.score}점</b></div>
+        <div class="risk-meta">${s.code} · ${escapeHtml(s.market)} · ${s.signal_label} · 기술 ${s.base_score ?? s.score}점 → 반영 <b>${s.score}점</b>${obsBadges(s, true)}</div>
       </div>
       <span class="risk-pill">⚠️ 픽 제외</span>
     </div>
@@ -581,7 +625,7 @@ function renderAllList() {
     return `<div class="row" data-code="${s.code}" role="button" tabindex="0">
       <span class="dot ${cls}"></span>
       <div>
-        <div class="row-name">${escapeHtml(s.name)}<small>${s.code}</small>${held ? '<span class="mini-flag">5일선↓ 보류</span>' : ''}${newsBadge(s, true)}</div>
+        <div class="row-name">${escapeHtml(s.name)}<small>${s.code}</small>${held ? '<span class="mini-flag">5일선↓ 보류</span>' : ''}${obsBadges(s, true)}${newsBadge(s, true)}</div>
         <div class="row-sub">RSI ${s.rsi14} · 거래량 ${s.vol_ratio}배 · 고점대비 ${fmtPct(s.drawdown_from_high20, 1)}${flow}</div>
       </div>
       <div class="row-score">${s.score}점</div>
@@ -683,6 +727,7 @@ function holdingView(h) {
         <div class="hold-meta">${h.qty}주 · 평균 ${fmt(h.avg_price)}원 · ${afterPx !== null ? '정규' : '현재'} ${fmt(close)}원</div>
       </div>
       <div class="hold-tags">
+        ${hasObs(stock) ? obsBadges(stock) : ''}
         ${be.badge}
         ${exit.badge}
         <span class="pill ${cls}">${stock?.signal_label || '분석 전'}</span>
@@ -815,6 +860,7 @@ function renderDataNotes() {
     `최근 14일 공시에서 유상증자·전환사채(CB)·BW·주식담보·불성실공시·투자경고 같은 악재가 잡히면 -15점을 깎고 오늘의 픽에서 빼요. 합병·분할·투자주의 등은 -5점 경고만 붙입니다. 공시는 네이버 금융 공시 목록(KOSCOM 경유 DART/KIND)을 쓰고, 조회에 실패하면 감점 없이 넘어갑니다.`,
     `최근 5거래일 외국인·기관 순매수 일수를 보고, 3일 이상 동반 순매수면 +8점, 2일이면 +6점, 한쪽만 4일 이상이면 +5점을 더합니다(100점 상한). 출처는 네이버 금융 투자자별 매매동향이에요.`,
     `내 종목의 🛡️ +3% 본전손절 배지는 정규장 종가를 평단가와 비교해 표시합니다. 장중 실시간 +3% 도달 알림은 장중 감시가 따로 보냅니다.`,
+    '관찰 배지(VCP·RS · 테마초입)는 백테스트에서 검증한 별도 조건을 매일 같은 식으로 계산해 붙이는 표시로, 실시간 검증용이며 점수·신호등·추천픽에는 반영하지 않습니다. VCP·RS = 변동성 수축(VCP: 최근 10일 변동폭이 직전 50일 평균의 0.8배 이하 또는 볼린저밴드 폭 60일 중앙값의 0.8배 이하+상단 돌파)와 20·60일 지수 대비 강세(RS), 테마초입 = 당일 +3~10% 양봉 + 거래량 2배 이상 + 5일 +40% 미만.',
     `수수료는 삼성증권 평생혜택 비대면 ${(p.fee_presets?.benefit?.rate * 100 || 0.00364).toFixed(5)}%, 일반 온라인 ${(p.fee_presets?.standard?.rate * 100 || 0.015).toFixed(3)}% 중 선택해 계산합니다.`,
     '매도 세금은 코스피·코스닥 모두 0.20%(증권거래세 0.05% + 농특세 0.15%, 2026년 기준)로 계산했어요.',
     `주문가는 KRX 호가단위로 맞췄습니다. ${p.tick_table || ''}`,
@@ -1018,6 +1064,7 @@ function openSheet(code) {
     </div>
 
     ${flowSection(stock)}
+    ${obsSection(stock)}
     ${heldNote}
 
     <div class="sheet-section">

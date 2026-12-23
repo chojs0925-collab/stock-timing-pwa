@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import naver  # noqa: E402
 import disclosure  # noqa: E402
 import supply  # noqa: E402
+import strategy_flags  # noqa: E402
 from indicators import (  # noqa: E402
     DEEP_REBOUND_RET5_MAX, DEFAULT_FEE_RATE, FEE_PRESETS, REBOUND_RET5_MAX, REBOUND_RSI_MAX,
     TAX_RATE, evaluate, signal_for_score,
@@ -327,6 +328,17 @@ def main() -> int:
         if not allowed:
             print(f"[info] {key} 지수가 {INDEX_MA}일선 아래 — {key} 종목 신규 매수 보류", file=sys.stderr)
 
+    # 관찰 배지(RS 비교용) — index_summary 가 방금 갱신했거나(온라인) 캐시된 지수 일봉.
+    index_rows: dict[str, list[dict]] = {}
+    for sym in ("KOSPI", "KOSDAQ"):
+        path = os.path.join(RAW, f"index_{sym}.json")
+        if os.path.exists(path):
+            try:
+                with open(path, encoding="utf-8") as f:
+                    index_rows[sym] = json.load(f).get("rows") or []
+            except (OSError, ValueError):
+                index_rows[sym] = []
+
     for i, item in enumerate(universe, 1):
         code = item["code"]
         rows = None
@@ -372,6 +384,10 @@ def main() -> int:
             continue
 
         market = item.get("market", "KOSPI")
+
+        # ---- 관찰 배지 — 백테스트 검증 조건(VCP·RS / 테마 초입)을 그대로 계산해 붙인다.
+        # 점수·신호등·픽·주문가에는 반영하지 않는다(비침습, 실시간 검증용).
+        result["strategy_flags"] = strategy_flags.compute(rows, index_rows.get(str(market).upper()))
 
         # ---- 공시 악재 감점 · 외국인·기관 수급 가산 (0~100점)
         flow = collect_flow(code, args.offline)
@@ -470,7 +486,7 @@ def main() -> int:
         {k: s.get(k) for k in (
             "code", "name", "market", "sector", "close", "change_pct", "signal", "signal_label",
             "score", "base_score", "entry", "target", "stop", "disclosure_alerts", "disclosure_recent",
-        )}
+        )} | {"strategy_flags": s.get("strategy_flags")}
         for s in disclosure_watch
     ]
     # picks 를 그대로 담으면 stocks 객체와 섞이므로 얇은 사본에 표시용 필드를 붙인다
@@ -502,6 +518,7 @@ def main() -> int:
             "ret5": s["ret5"],
             "rsi14": s["rsi14"],
             "deep_rebound": bool(s["ret5"] is not None and s["ret5"] <= DEEP_REBOUND_RET5_MAX),
+            "strategy_flags": s.get("strategy_flags"),
         }
         for s in stocks if s.get("rebound_watch")
     ]
@@ -548,6 +565,7 @@ def main() -> int:
             "rebound_ret5_max": REBOUND_RET5_MAX,
             "rebound_rsi_max": REBOUND_RSI_MAX,
             "deep_rebound_ret5_max": DEEP_REBOUND_RET5_MAX,
+            "strategy_flags_rule": strategy_flags.PARAMS,
             "budget_default": 1_000_000,
             "fee_rate": DEFAULT_FEE_RATE,
             "fee_presets": FEE_PRESETS,
@@ -569,6 +587,9 @@ def main() -> int:
             "disclosure_watch": len(disclosure_watch),
             "supply_bonus": sum(1 for s in stocks if (s.get("score_adjust") or {}).get("supply")),
             "disclosure_checked": sum(1 for s in stocks if s.get("disclosure_checked")),
+            "obs_vcp_rs": sum(1 for s in stocks if (s.get("strategy_flags") or {}).get("vcp_rs")),
+            "obs_theme_early": sum(1 for s in stocks if (s.get("strategy_flags") or {}).get("theme_early")),
+            "obs_d_or": sum(1 for s in stocks if (s.get("strategy_flags") or {}).get("d_or")),
         },
         "index": indexes,
         "rebound_watch": rebound,
