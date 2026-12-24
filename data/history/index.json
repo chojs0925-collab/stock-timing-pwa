@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T07:25:14+09:00",
+ "generated_at": "2026-12-24T15:45:04+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -2420,6 +2420,96 @@
      "target_pct": 14.05,
      "stop_pct": -7.07,
      "atr_pct": 6.24,
+     "market_blocked": false,
+     "advisory_only": false
+    }
+   ]
+  },
+  {
+   "market_date": "2026-12-24",
+   "picks": [
+    {
+     "code": "006360",
+     "name": "GS건설",
+     "market": "KOSPI",
+     "close": 32800,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 100,
+     "entry": 32800,
+     "target": 37400,
+     "stop": 30500,
+     "target_pct": 14.02,
+     "stop_pct": -7.01,
+     "atr_pct": 5.24,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "018260",
+     "name": "삼성에스디에스",
+     "market": "KOSPI",
+     "close": 306000,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 100,
+     "entry": 306000,
+     "target": 349000,
+     "stop": 284500,
+     "target_pct": 14.05,
+     "stop_pct": -7.03,
+     "atr_pct": 6.54,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "064400",
+     "name": "LG씨엔에스",
+     "market": "KOSPI",
+     "close": 104800,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 99,
+     "entry": 104800,
+     "target": 119500,
+     "stop": 97400,
+     "target_pct": 14.03,
+     "stop_pct": -7.06,
+     "atr_pct": 5.95,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "005380",
+     "name": "현대차",
+     "market": "KOSPI",
+     "close": 326500,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 89,
+     "entry": 326500,
+     "target": 372500,
+     "stop": 303500,
+     "target_pct": 14.09,
+     "stop_pct": -7.04,
+     "atr_pct": 5.03,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "006340",
+     "name": "대원전선",
+     "market": "KOSPI",
+     "close": 11030,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 89,
+     "entry": 11030,
+     "target": 12580,
+     "stop": 10250,
+     "target_pct": 14.05,
+     "stop_pct": -7.07,
+     "atr_pct": 6.05,
      "market_blocked": false,
      "advisory_only": false
     }
