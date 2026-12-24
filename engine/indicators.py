@@ -305,17 +305,21 @@ def evaluate(rows: list[dict], target_pct: float | None = None,
     # 20일선 기울기(5거래일, %)
     ma20_slope = ((ma20 / ma20_prev) - 1) * 100 if ma20_prev else 0
 
-    score = 0
-    score += 12 if close > ma20 else 0
-    score += 13 if ma20 > ma60 else 0
+    # 점수 구성(0~100) = 추세 40 + RSI 25 + 거래량 20 + 눌림 15.
+    # score_parts 는 4축 스코어카드(engine/beginner.py)용 분해값이며 총점 산식은 그대로다.
+    trend_pts = 0
+    trend_pts += 12 if close > ma20 else 0
+    trend_pts += 13 if ma20 > ma60 else 0
     if ma20_slope > 0.3:
-        score += 8
+        trend_pts += 8
     elif ma20_slope > 0:
-        score += 4
-    score += 7 if close > ma60 else 0
-    score += _rsi_score(rsi14)
-    score += _volume_score(vol_ratio)
-    score += _pullback_score(drawdown)
+        trend_pts += 4
+    trend_pts += 7 if close > ma60 else 0
+    rsi_pts = _rsi_score(rsi14)
+    volume_pts = _volume_score(vol_ratio)
+    pullback_pts = _pullback_score(drawdown)
+    score = trend_pts + rsi_pts + volume_pts + pullback_pts
+    score_parts = {"trend": trend_pts, "rsi": rsi_pts, "volume": volume_pts, "pullback": pullback_pts}
 
     notes = []
     # 하드 리스크 캡
@@ -346,6 +350,33 @@ def evaluate(rows: list[dict], target_pct: float | None = None,
     reason = _reason(signal, close, ma20, ma60, ma20_slope, rsi14, vol_ratio, drawdown,
                      prices, atr_pct)
 
+    # 손익비 = (목표 - 현재가) / (현재가 - 손절가). 1원 잃을 자리에서 몇 원 벌 수 있는지.
+    risk_reward = round((prices["target"] - close) / max(1.0, close - prices["stop"]), 1)
+
+    # 1% 리스크 룰 권장 비중 — 하루 평균 흔들림(ATR%)만큼을 전체 돈의 1% 손실로 잡았을 때의 비중.
+    # 한 종목 최대 15% 상한. 아주 흔들리는 종목은 10% 이하로 작게 담게 된다.
+    if atr_pct and atr_pct > 0:
+        raw_weight = 1.0 / (atr_pct / 100.0)
+        recommended_weight_pct = int(max(1, min(15, round(raw_weight))))
+        if raw_weight >= 15:
+            weight_note = "한 종목에 몰지 말고 전체 돈의 15% 이하로 나눠 담는 걸 권장해요"
+        elif recommended_weight_pct <= 10:
+            weight_note = f"크게 흔들리는 종목이라 전체 돈의 {recommended_weight_pct}% 이하로만 작게 나누는 걸 권장해요"
+        else:
+            weight_note = f"하루 변동 폭을 감안해 전체 돈의 {recommended_weight_pct}%까지만 나눠 담는 걸 권장해요"
+    else:
+        recommended_weight_pct = 15
+        weight_note = "한 종목에 몰지 말고 전체 돈의 15% 이하로 나눠 담는 걸 권장해요"
+
+    # 마지막 봉 윗꼬리 — 가짜 돌파(장중 고가에서 밀림) 함정 체크용.
+    last = rows[-1]
+    day_high = float(last.get("high", close) or close)
+    day_low = float(last.get("low", close) or close)
+    day_open = float(last.get("open", close) or close)
+    day_range = day_high - day_low
+    upper_wick_pct = round((day_high - close) / close * 100, 2) if close else 0.0
+    upper_wick_ratio = round((day_high - max(day_open, close)) / day_range, 2) if day_range > 0 else 0.0
+
     return {
         "close": int(round(close)),
         "prev_close": int(round(prev)),
@@ -367,6 +398,12 @@ def evaluate(rows: list[dict], target_pct: float | None = None,
         "atr14": round(atr14, 2) if atr14 else None,
         "atr_pct": round(atr_pct, 2) if atr_pct else None,
         "breakeven_trigger_pct": round(BREAKEVEN_TRIGGER_PCT * 100, 1),
+        "risk_reward": risk_reward,
+        "recommended_weight_pct": recommended_weight_pct,
+        "weight_note": weight_note,
+        "upper_wick_pct": upper_wick_pct,
+        "upper_wick_ratio": upper_wick_ratio,
+        "score_parts": score_parts,
         **prices,
         "history_days": len(rows),
     }

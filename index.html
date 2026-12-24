@@ -38,6 +38,7 @@
     <!-- 탭 1 : 오늘의 추천 픽 -->
     <section class="view active" id="view-picks" aria-label="오늘의 추천 픽">
       <div id="marketCard" class="market-card skeleton-block">시장 정보 불러오는 중…</div>
+      <div id="macroCard" class="macro-card hidden" aria-label="쉬운 시장 환경 · 거시 방어"></div>
       <div class="chips" id="summaryChips"></div>
       <p class="obs-legend" id="obsLegend"><b>관찰 배지</b> <span class="obs-badge vcp">VCP·RS</span> <span class="obs-badge theme">테마초입</span> — 실시간 검증용, 본점수 미반영</p>
 
@@ -67,11 +68,27 @@
         <span class="hint" id="allCount"></span>
       </div>
       <div class="card list-card" id="allList"></div>
+
+      <!-- 초보자 10초 용어 안내 (접이식) -->
+      <details class="glossary" id="glossary">
+        <summary>📖 초보자 10초 용어 안내</summary>
+        <ul>
+          <li><b>5일선</b> 최근 5일 종가의 평균 가격이에요. 지수가 이 선 위에 있으면 최근 흐름이 강하다는 뜻이에요.</li>
+          <li><b>손익비</b> 1원을 잃을 자리에서 몇 원을 벌 수 있는지 비교한 비율이에요. 1:2면 1원 걸고 2원을 노리는 자리예요.</li>
+          <li><b>물타기</b> 떨어진 종목을 더 사서 평균 매입가를 낮추는 거예요. 하락이 이어지면 손실만 커질 수 있어요.</li>
+          <li><b>VIX</b> 미국 시장의 불안 정도를 나타내는 '공포 지수'예요. 20 위면 불안, 30 위면 크게 출렁이는 상태예요.</li>
+          <li><b>RSI</b> 최근 14일 오른 힘과 내린 힘을 비교한 지표예요. 70 이상이면 과열, 30 아래면 과매도예요.</li>
+          <li><b>ATR</b> 하루에 평균 얼마나 흔들렸는지 보여주는 변동폭이에요. 손절·목표 폭을 정할 때 써요.</li>
+          <li><b>달러인덱스</b> 달러가 주요 통화보다 얼마나 센지 보여줘요. 높을수록 외국인 자금이 빠지기 쉬워요.</li>
+          <li><b>미 10년물</b> 미국의 10년 만기 국채 금리예요. 높을수록 기술주·성장주에 부담이 돼요.</li>
+        </ul>
+      </details>
     </section>
 
     <!-- 탭 2 : 내 종목 신호등 -->
     <section class="view" id="view-holdings" aria-label="내 종목 신호등">
       <div class="card total-card" id="holdSummary"></div>
+      <p class="legend-line" id="stopLegend"><b>손절</b> = 앱이 자동 계산한 방어선(변동성 기준) · <b>정리</b> = 내가 직접 정한 매도 기준</p>
 
       <div class="section-head">
         <h2>내 종목</h2>
@@ -118,6 +135,15 @@
 
     <!-- 탭 3 : 매매 원칙 & 연동 -->
     <section class="view" id="view-rules" aria-label="매매 원칙과 연동">
+      <div class="section-head"><h2>3초 판단 읽는 법</h2><span class="hint">초보자용</span></div>
+      <div class="rule-list">
+        <article class="card rule">
+          <span class="rule-no">00</span>
+          <h3>절대 진입 금지 · 기다리기 (관망) · 분할 매수 검토</h3>
+          <p>종목 카드 맨 위 <b>3초 판단</b>에서 지금 상태를 한 줄로 알려줘요. <b>절대 진입 금지</b>는 거래정지·중대재해 같은 악재 공시, 코스닥 5일선 하회, 손익비 극악, 🔴 주의 종목이에요. <b>기다리기 (관망)</b>는 점수가 매수 문턱(70점)에 못 미치거나 고점 과열·추세 미완성인 경우, <b>분할 매수 검토</b>는 🟢 매수 신호 + 허용 시장 + 손익비 양호인 경우예요. 아래 4가지 눈(추세·타이밍·수급·거래량·리스크·공시)과 함정 체크 3줄로 이유를 확인하세요.</p>
+        </article>
+      </div>
+
       <div class="section-head"><h2>스윙 3단 콤보</h2><span class="hint" id="comboHint">변동성 기준</span></div>
       <div class="rule-list">
         <article class="card rule">
@@ -148,7 +174,7 @@
       <div class="card rule">
         <span class="rule-no">05</span>
         <h3>악재 공시는 감점, 외인·기관 수급은 가산</h3>
-        <p>최근 14일 공시에서 유상증자·전환사채(CB)·BW·주식담보·불성실공시·투자경고 같은 악재가 잡히면 <b>-15점</b>을 깎고 <b>오늘의 픽에서 제외</b>해요(합병·분할·투자주의 등은 -5점 경고). 반대로 최근 5거래일 외국인·기관이 함께 순매수한 종목은 최대 <b>+8점</b>을 더합니다(100점 상한). 공시 조회에 실패한 날은 감점 없이 넘어가고, 그 사실을 종목 상세에 표시합니다.</p>
+        <p>최근 14일 공시에서 유상증자·전환사채(CB)·BW·주식담보·불성실공시·투자경고·중대재해·사망·공사중지·영업정지 같은 악재가 잡히면 <b>-15점</b>을 깎고 <b>오늘의 픽에서 제외</b>해요(합병·분할·투자주의 등은 -5점 경고). 반대로 최근 5거래일 외국인·기관이 함께 순매수한 종목은 최대 <b>+8점</b>을 더합니다(100점 상한). 공시 조회에 실패한 날은 감점 없이 넘어가고, 그 사실을 종목 상세에 표시합니다.</p>
       </div>
 
       <div class="section-head"><h2>추천 기록</h2><span class="hint">성과 트래킹</span></div>

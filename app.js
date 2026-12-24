@@ -69,6 +69,102 @@ function marketAllows(market) {
 }
 const marketName = (key) => (key === 'kospi' ? '코스피' : key === 'kosdaq' ? '코스닥' : key);
 
+/* ------------------------------------------- 초보자용 3초 판단 (engine/beginner.py)
+ * verdict_key: 'no_entry'(절대 진입 금지) | 'wait'(기다리기 (관망)) | 'buy_split'(분할 매수 검토)
+ * plain_reason · risk_reward · recommended_weight_pct · scorecard(4축) · trap_checks(3줄)
+ */
+const VERDICT_CLASS = { no_entry: 'red', wait: 'amber', buy_split: 'green' };
+function verdictClass(s) {
+  if (s?.verdict_key && VERDICT_CLASS[s.verdict_key]) return VERDICT_CLASS[s.verdict_key];
+  if (s?.verdict_tone === 'red' || s?.verdict_tone === 'green') return s.verdict_tone;
+  return 'amber';
+}
+function verdictText(s) {
+  if (s?.verdict_badge) return s.verdict_badge;
+  return s?.signal === 'BUY' ? '분할 매수 검토' : s?.signal === 'SELL' ? '절대 진입 금지' : '기다리기 (관망)';
+}
+
+/* 카드·시트 맨 위의 「3초 판단」 — 핵심 4칸(현재가·손절가·목표가·권장 비중) + 손익비 */
+function judgeBox(s) {
+  const tone = verdictClass(s);
+  const rr = Number(s?.risk_reward);
+  const rrTxt = Number.isFinite(rr) ? rr.toFixed(1) : '-';
+  const w = Number.isFinite(Number(s?.recommended_weight_pct)) ? Number(s.recommended_weight_pct) : 15;
+  const chg = (s?.change_pct ?? 0) > 0 ? 'up' : (s?.change_pct ?? 0) < 0 ? 'down' : 'flat';
+  const reason = s?.plain_reason || s?.reason || '';
+  const weightNote = s?.weight_note || '한 종목에 몰지 말고 전체 돈의 15% 이하로 나눠 담는 걸 권장해요';
+  return `
+  <div class="judge-box ${tone}">
+    <div class="judge-head">
+      <span class="judge-title">3초 판단</span>
+      <span class="verdict-badge ${tone}">${escapeHtml(verdictText(s))}</span>
+    </div>
+    <p class="judge-reason">${escapeHtml(reason)}</p>
+    <div class="judge-grid">
+      <div><span>현재가</span><b>${fmt(s?.close)}원</b><small class="chg ${chg}">${fmtPct(s?.change_pct || 0)}</small></div>
+      <div class="stop"><span>손절가 <em>이 가격 아래면 정리</em></span><b>${fmt(s?.stop)}원</b></div>
+      <div class="target"><span>목표가 <em>1차 기대 가격</em></span><b>${fmt(s?.target)}원</b></div>
+      <div class="weight"><span>권장 비중 <em>한 종목 최대</em></span><b>${w}%</b></div>
+    </div>
+    <p class="judge-foot">손익비 <b>1 : ${rrTxt}</b> — 1원 잃을 자리에서 ${rrTxt}원을 벌 수 있는 자리예요.<br>${escapeHtml(weightNote)}</p>
+  </div>`;
+}
+
+/* 물타기 금지 — 평단가 아래(손실 중) + 경고/약세 상태인 보유 종목 */
+function averagingWarnHTML(avgPrice, stock) {
+  const avg = Number(avgPrice) || 0;
+  if (!stock || !stock.analyzed || !avg) return '';
+  const close = Number(stock.close) || 0;
+  if (!(close > 0 && close < avg)) return '';
+  const weak = stock.verdict_key
+    ? stock.verdict_key !== 'buy_split'
+    : (stock.signal !== 'BUY' || stock.market_blocked === true
+      || stock.disclosure_risk === 'strong' || stock.trading_halted === true);
+  const hardWeak = stock.disclosure_risk === 'strong' || stock.trading_halted === true
+    || (stock.stop && close <= stock.stop);
+  if (!(weak || hardWeak)) return '';
+  return `<div class="averaging-warn">
+      <b>⚠️ 물타기 금지</b>
+      <p>지금은 떨어지는 흐름이라 '싸졌으니 더 사야지(물타기)'는 위험해요. 다시 오르기 시작하는 걸 확인하기 전까진 현금을 아끼세요.</p>
+    </div>`;
+}
+
+function scorecardSection(s) {
+  const axes = Array.isArray(s?.scorecard) ? s.scorecard : [];
+  if (!axes.length) return '';
+  return `
+    <div class="sheet-section scorecard-section">
+      <h3>4가지 눈으로 보기 <em class="obs-tag">총점을 네 갈래로 나눠 봤어요</em></h3>
+      <div class="sc-list">
+        ${axes.map((a) => `
+          <div class="sc-row ${escapeHtml(a.level || 'mid')}">
+            <div class="sc-top">
+              <span class="sc-label">${escapeHtml(a.label)}</span>
+              <span class="sc-q">${escapeHtml(a.question || '')}</span>
+              <b class="sc-score">${Math.round(Number(a.score) || 0)}</b>
+            </div>
+            <div class="sc-bar"><i style="width:${Math.max(0, Math.min(100, Number(a.score) || 0))}%"></i></div>
+            <p class="sc-note">${escapeHtml(a.note || '')}</p>
+          </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+function trapSection(s) {
+  const list = Array.isArray(s?.trap_checks) ? s.trap_checks : [];
+  if (!list.length) return '';
+  return `
+    <div class="sheet-section trap-section">
+      <h3>함정 체크 3줄 <em class="obs-tag">초보자가 자주 속는 자리인지 확인</em></h3>
+      <ul class="trap-list">
+        ${list.map((t) => `<li class="${t.ok ? 'ok' : 'warn'}">
+          <span class="trap-icon" aria-hidden="true">${t.icon || (t.ok ? '✓' : '⚠')}</span>
+          <div><b>${escapeHtml(t.label)}</b><small>${escapeHtml(t.note || '')}</small></div>
+        </li>`).join('')}
+      </ul>
+    </div>`;
+}
+
 /* ---------------------------------------- 공시·수급 (engine/analyze.py)
  * disclosure_risk: 'strong'(악재, 픽 제외) | 'caution'(주의) | null
  * disclosure_alerts: [{date, title, level, label}] 최근 14일
@@ -371,6 +467,7 @@ function seedRecord() {
 function renderAll() {
   renderHeader();
   renderMarketCard();
+  renderMacroCard();
   renderChips();
   renderPicks();
   renderDisclosureWatch();
@@ -442,6 +539,66 @@ function renderMarketCard() {
     <p class="mk-note">${note}</p>`;
 }
 
+/* ------------------------------------------ 쉬운 시장 환경 · 거시 방어 카드
+ * engine/macro.py — VIX(시장 불안 지수) · 달러인덱스(달러 강도) · 미 10년물(미국 금리)
+ * 경고(탈출) 0~4단계 / 회복 0~3단계와 한 줄 해석, 상단 결론 배너.
+ */
+function renderMacroCard() {
+  const box = $('#macroCard');
+  if (!box) return;
+  const m = state.data?.macro;
+  if (!m) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+
+  const items = Array.isArray(m.items) ? m.items : [];
+  const warn = m.warning || { level: 0, max: 4, label: '평온', tone: 'green', reasons: [] };
+  const rec = m.recovery || { level: 0, max: 3, label: '회복 전', tone: 'red', items: [] };
+  const con = m.conclusion || { title: '', detail: '', tone: 'amber' };
+  const warnLevel = Math.max(0, Math.min(Number(warn.max) || 4, Number(warn.level) || 0));
+  const recLevel = Math.max(0, Math.min(Number(rec.max) || 3, Number(rec.level) || 0));
+  const segs = (n, max) => Array.from({ length: max + 1 }, (_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('');
+  const fmtItem = (it) => {
+    if (it.value === null || it.value === undefined) return '—';
+    return `${Number(it.value).toFixed(it.digits ?? 2)}${it.unit || ''}`;
+  };
+  const dateTag = m.as_of ? `${String(m.as_of).slice(5).replace('-', '/')} 미국장 기준` : '';
+
+  box.innerHTML = `
+    <div class="macro-head">
+      <h2>쉬운 시장 환경 · 거시 방어</h2>
+      <span class="macro-date">${escapeHtml(dateTag)}</span>
+    </div>
+    <div class="macro-conclusion ${escapeHtml(con.tone || 'amber')}">
+      <b>${escapeHtml(con.title || '')}</b>
+      <p>${escapeHtml(con.detail || '')}</p>
+    </div>
+    <div class="macro-levels">
+      <div class="lvl ${escapeHtml(warn.tone || 'amber')}">
+        <div class="lvl-top"><span>탈출·경고 단계</span><b>${warnLevel}/${warn.max ?? 4} · ${escapeHtml(warn.label || '')}</b></div>
+        <div class="lvl-segs">${segs(warnLevel, Number(warn.max) || 4)}</div>
+      </div>
+      <div class="lvl ${escapeHtml(rec.tone || 'amber')}">
+        <div class="lvl-top"><span>회복 단계</span><b>${recLevel}/${rec.max ?? 3} · ${escapeHtml(rec.label || '')}</b></div>
+        <div class="lvl-segs">${segs(recLevel, Number(rec.max) || 3)}</div>
+      </div>
+    </div>
+    ${(warn.reasons || []).length ? `<p class="macro-reasons"><b>지금 켜진 경고</b> ${warn.reasons.map((r) => `<span>${escapeHtml(r)}</span>`).join('')}</p>` : ''}
+    <div class="macro-items">
+      ${items.map((it) => `
+        <div class="macro-item ${escapeHtml(it.tone || 'na')}">
+          <div class="mi-top">
+            <span class="mi-label">${escapeHtml(it.label || it.short || '')}</span>
+            <b class="mi-value">${escapeHtml(fmtItem(it))}</b>
+          </div>
+          <div class="mi-bar"><i style="width:${Math.max(0, Math.min(100, Number(it.gauge_pct) || 0))}%"></i></div>
+          <p class="mi-line">${escapeHtml(it.line || '')}</p>
+        </div>`).join('')}
+    </div>
+    <p class="macro-foot">${m.checked === false
+      ? '거시 지표를 불러오지 못해 지수 5일선 흐름만 반영했어요.'
+      : `출처: ${escapeHtml(m.source || 'Yahoo Finance')}${m.from_cache ? ' · 이전에 받아 둔 값' : ''}`}</p>`;
+}
+
 function renderChips() {
   const s = state.data.summary;
   $('#summaryChips').innerHTML = `
@@ -469,6 +626,7 @@ function pickCard(s) {
       </div>
       <span class="pill ${cls}">${s.signal_label}</span>
     </div>
+    ${judgeBox(s)}
     ${flowTags(s)}
     ${hasObs(s) ? `<div class="pick-tags obs-tags">${obsBadges(s)}</div>` : ''}
     ${blockedFlag}
@@ -568,6 +726,7 @@ function riskCard(s) {
       <div>
         <div class="risk-name">${escapeHtml(s.name)}</div>
         <div class="risk-meta">${s.code} · ${escapeHtml(s.market)} · ${s.signal_label} · 기술 ${s.base_score ?? s.score}점 → 반영 <b>${s.score}점</b>${obsBadges(s, true)}</div>
+        <div class="risk-verdict"><span class="verdict-badge ${verdictClass(s)}">${escapeHtml(verdictText(s))}</span>${s.plain_reason ? `<span class="risk-plain">${escapeHtml(s.plain_reason)}</span>` : ''}</div>
       </div>
       <span class="risk-pill">⚠️ 픽 제외</span>
     </div>
@@ -626,7 +785,7 @@ function renderAllList() {
       <span class="dot ${cls}"></span>
       <div>
         <div class="row-name">${escapeHtml(s.name)}<small>${s.code}</small>${held ? '<span class="mini-flag">5일선↓ 보류</span>' : ''}${obsBadges(s, true)}${newsBadge(s, true)}</div>
-        <div class="row-sub">RSI ${s.rsi14} · 거래량 ${s.vol_ratio}배 · 고점대비 ${fmtPct(s.drawdown_from_high20, 1)}${flow}</div>
+        <div class="row-sub">RSI ${s.rsi14} · 거래량 ${s.vol_ratio}배 · 고점대비 ${fmtPct(s.drawdown_from_high20, 1)}${flow} · <b class="row-verdict ${verdictClass(s)}">${escapeHtml(verdictText(s))}</b></div>
       </div>
       <div class="row-score">${s.score}점</div>
       <div class="row-right">
@@ -743,6 +902,7 @@ function holdingView(h) {
       ${afterChip(stock)}
       <em>애프터 기준 평가 ${fmt(afterPx * h.qty)}원 (${(afterPx - h.avg_price) * h.qty >= 0 ? '+' : ''}${fmt((afterPx - h.avg_price) * h.qty)}원)</em>
     </div>` : ''}
+    ${averagingWarnHTML(h.avg_price, stock)}
     ${exit.line}
     ${be.line}
     ${range}
@@ -857,7 +1017,10 @@ function renderDataNotes() {
     '정규장 금액(정규)과 애프터마켓 금액(애프터)을 따로 표시합니다. 장 마감 뒤 일봉 종가가 시간외·애프터마켓 체결가로 덮이지 않도록 정규장 종가는 15:40 기준으로 고정하고, 애프터마켓(넥스트레이드, 15:40~20:00) 금액만 따로 갱신해요.',
     `손절·목표는 종목별 14일 변동성(ATR)으로 정합니다. 손절 = 1.5×ATR14(3.5~7.0%), 목표 = 손절의 2배(7~14%), 수익 +3%에 닿으면 손절선을 본전(진입가)으로 옮깁니다.`,
     `코스피·코스닥 지수가 각각 5일선 아래면 그 시장 종목은 매수 조건을 채워도 🟡 관망으로 내려 “신규 매수 보류”로 표시합니다.`,
-    `최근 14일 공시에서 유상증자·전환사채(CB)·BW·주식담보·불성실공시·투자경고 같은 악재가 잡히면 -15점을 깎고 오늘의 픽에서 빼요. 합병·분할·투자주의 등은 -5점 경고만 붙입니다. 공시는 네이버 금융 공시 목록(KOSCOM 경유 DART/KIND)을 쓰고, 조회에 실패하면 감점 없이 넘어갑니다.`,
+    '거시 방어(쉬운 시장 환경) — VIX(시장 불안 지수)·달러인덱스(달러 강도)·미 10년물(미국 금리)을 Yahoo Finance 공개 시세로 읽어 경고(탈출) 0~4단계와 회복 0~3단계, 한 줄 해석과 결론 배너를 보여줍니다. 코스피·코스닥 5일선 하회, VIX 22↑(30↑ 추가), 달러인덱스 106↑, 미 10년물 5.0%↑를 경고로, 코스피·코스닥 5일선 위와 VIX 18 미만을 회복 조건으로 셉니다.',
+    '3초 판단 — 종목 카드·상세 맨 위에 verdict_badge(절대 진입 금지 / 기다리기 (관망) / 분할 매수 검토)와 쉬운 2문장 해석, 현재가·손절가·목표가·권장 비중 4칸, 손익비(1원 잃을 자리에서 몇 원 벌 수 있는지)를 보여줍니다. 권장 비중은 하루 변동 폭(ATR)만큼을 전체 돈의 1% 손실로 잡는 1% 리스크 룰이며 한 종목 최대 15%로 제한합니다.',
+    '4가지 눈(추세·타이밍·수급·거래량·리스크·공시) 스코어카드와 함정 체크 3줄(가짜 돌파·윗꼬리, 하락 재이탈, 과열·손익비)은 기존 총점 산식은 그대로 두고 같은 재료를 초보자용으로 나눠 보여주는 참고 지표입니다. 내 종목에서 평단가 아래(손실 중)이면서 경고·약세 상태인 종목에는 물타기 금지 안내를 띄웁니다.',
+    `최근 14일 공시에서 유상증자·전환사채(CB)·BW·주식담보·불성실공시·투자경고·중대재해·사망·공사중지·영업정지 같은 악재가 잡히면 -15점을 깎고 오늘의 픽에서 빼요. 합병·분할·투자주의 등은 -5점 경고만 붙입니다. 공시는 네이버 금융 공시 목록(KOSCOM 경유 DART/KIND)을 쓰고, 조회에 실패하면 감점 없이 넘어갑니다.`,
     `최근 5거래일 외국인·기관 순매수 일수를 보고, 3일 이상 동반 순매수면 +8점, 2일이면 +6점, 한쪽만 4일 이상이면 +5점을 더합니다(100점 상한). 출처는 네이버 금융 투자자별 매매동향이에요.`,
     `내 종목의 🛡️ +3% 본전손절 배지는 정규장 종가를 평단가와 비교해 표시합니다. 장중 실시간 +3% 도달 알림은 장중 감시가 따로 보냅니다.`,
     '관찰 배지(VCP·RS · 테마초입)는 백테스트에서 검증한 별도 조건을 매일 같은 식으로 계산해 붙이는 표시로, 실시간 검증용이며 점수·신호등·추천픽에는 반영하지 않습니다. VCP·RS = 변동성 수축(VCP: 최근 10일 변동폭이 직전 50일 평균의 0.8배 이하 또는 볼린저밴드 폭 60일 중앙값의 0.8배 이하+상단 돌파)와 20·60일 지수 대비 강세(RS), 테마초입 = 당일 +3~10% 양봉 + 거래량 2배 이상 + 5일 +40% 미만.',
@@ -1038,6 +1201,9 @@ function openSheet(code) {
       <button class="sheet-close" type="button" aria-label="닫기">✕</button>
     </div>
 
+    ${judgeBox(stock)}
+    ${held ? averagingWarnHTML(held.avg_price, stock) : ''}
+
     <div class="sheet-price">
       <div class="sp-line">
         ${hasAfter(stock) ? '<span class="px-tag reg">정규</span>' : ''}
@@ -1063,6 +1229,9 @@ function openSheet(code) {
       ${stock.atr_pct ? `<span class="metric">ATR14 <b>${stock.atr_pct}%</b></span>` : ''}
     </div>
 
+    ${scorecardSection(stock)}
+    ${trapSection(stock)}
+
     ${flowSection(stock)}
     ${obsSection(stock)}
     ${heldNote}
@@ -1071,7 +1240,7 @@ function openSheet(code) {
       <h3>3단 콤보 주문 기준</h3>
       <div class="combo-grid">
         <div><span>목표</span><b class="up">${fmtPct(stock.target_pct, 1)}</b><small>${fmt(stock.target)}원</small></div>
-        <div><span>손절</span><b class="down">${fmtPct(stock.stop_pct, 1)}</b><small>${fmt(stock.stop)}원</small></div>
+        <div><span>손절</span><b class="down">${fmtPct(stock.stop_pct, 1)}</b><small>${fmt(stock.stop)}원 · 자동 방어선</small></div>
         <div><span>본전 손절</span><b>+${stock.breakeven_trigger_pct ?? 3}%</b><small>도달 시 진입가로</small></div>
       </div>
       <p class="warn-line">

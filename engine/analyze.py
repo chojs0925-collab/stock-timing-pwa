@@ -30,6 +30,8 @@ import naver  # noqa: E402
 import disclosure  # noqa: E402
 import supply  # noqa: E402
 import strategy_flags  # noqa: E402
+import macro  # noqa: E402
+import beginner  # noqa: E402
 from indicators import (  # noqa: E402
     DEEP_REBOUND_RET5_MAX, DEFAULT_FEE_RATE, FEE_PRESETS, REBOUND_RET5_MAX, REBOUND_RSI_MAX,
     TAX_RATE, evaluate, signal_for_score,
@@ -282,6 +284,14 @@ def load_holdings(stocks: list[dict]) -> dict:
                 "disclosure_risk": s.get("disclosure_risk"),
                 "disclosure_alerts": s.get("disclosure_alerts") or [],
                 "supply_info": s.get("supply_info"),
+                "verdict_key": s.get("verdict_key"),
+                "verdict_badge": s.get("verdict_badge"),
+                "verdict_tone": s.get("verdict_tone"),
+                "plain_reason": s.get("plain_reason"),
+                "risk_reward": s.get("risk_reward"),
+                "recommended_weight_pct": s.get("recommended_weight_pct"),
+                "weight_note": s.get("weight_note"),
+                "trading_halted": s.get("trading_halted"),
             })
         out.append(item)
     spec["holdings"] = out
@@ -382,6 +392,8 @@ def main() -> int:
         if result is None:
             errors.append({"code": code, "name": item["name"], "error": "데이터 부족"})
             continue
+        # 마지막 봉 거래량이 0이면 거래정지(사고팔 수 없음)로 본다 — 초보자 절대 진입 금지 판정용.
+        result["trading_halted"] = bool(rows and float(rows[-1].get("volume") or 0) == 0)
 
         market = item.get("market", "KOSPI")
 
@@ -424,6 +436,11 @@ def main() -> int:
             result["flags"] = list(result.get("flags", [])) + ["지수5일선하회"]
             result["blocked_from"] = "BUY"
 
+        # ---- 초보자용 3초 판단: verdict_badge · plain_reason · 4축 scorecard · 함정 체크 3줄
+        # 기존 총점·신호등 산식은 바꾸지 않고, 그 결과를 쉬운 말로 풀어 붙인다.
+        result["market"] = market
+        beginner.enrich(result, sup, disc, blocked, result["trading_halted"])
+
         if last_date > market_date:
             market_date = last_date
         # 애프터마켓 금액은 정규장 close/change_pct와 절대 섞지 않는다.
@@ -450,7 +467,7 @@ def main() -> int:
         })
         print(
             f"[{i:2d}/{len(universe)}] {item['name']:<12} {result['close']:>9,}원 "
-            f"{result['signal_label']} {result['score']:>3}점"
+            f"{result['signal_label']} {result['score']:>3}점 {result.get('verdict_badge', '')} "
             f"{' (기술 ' + str(base_score) + ')' if result['score'] != base_score else ''} "
             f"(MA20 {result['ma20']:,} / RSI {result['rsi14']} / 거래량 {result['vol_ratio']}배)"
         )
@@ -463,7 +480,9 @@ def main() -> int:
     stocks.sort(key=lambda s: (-s["score"], s["code"]))
     # 악재 공시(강) 종목은 오늘의 픽 후보에서 뺀다 — 점수를 깎고도 상위에 남을 수 있다.
     risk_codes = {s["code"] for s in stocks if s.get("disclosure_risk") == "strong"}
-    eligible = [s for s in stocks if s["code"] not in risk_codes]
+    # 거래정지(거래량 0) 종목은 점수가 높아도 매수 추천에서 뺀다(사고팔 수 없는 상태).
+    halted_codes = {s["code"] for s in stocks if s.get("trading_halted")}
+    eligible = [s for s in stocks if s["code"] not in risk_codes and s["code"] not in halted_codes]
     # 오늘의 픽: 매수 적합도(점수) 상위 5종목. 신규 매수 차단 시장이 있으면
     # 그 시장 종목은 "신규 매수 보류" 참고용으로 최대 5개까지 보여준다.
     blocked_markets = [k for k, v in allow_new_buy.items() if not v]
@@ -486,6 +505,8 @@ def main() -> int:
         {k: s.get(k) for k in (
             "code", "name", "market", "sector", "close", "change_pct", "signal", "signal_label",
             "score", "base_score", "entry", "target", "stop", "disclosure_alerts", "disclosure_recent",
+            "verdict_key", "verdict_badge", "verdict_tone", "plain_reason", "risk_reward",
+            "recommended_weight_pct", "weight_note",
         )} | {"strategy_flags": s.get("strategy_flags")}
         for s in disclosure_watch
     ]
@@ -526,6 +547,13 @@ def main() -> int:
 
     counts = {k: sum(1 for s in stocks if s["signal"] == k) for k in ("BUY", "WATCH", "SELL")}
     holdings = load_holdings(stocks) if args.include_holdings else {"holdings": []}
+    # 거시 방어 프레임(VIX·달러인덱스·미 10년물 + 경고 0~4 / 회복 0~3) — 실패해도 analyze 는 계속된다.
+    try:
+        macro_block = macro.build_report(indexes, offline=args.offline)
+    except Exception as exc:  # 방어적: 어떤 이유로도 본 분석을 막지 않는다
+        print(f"[warn] 거시 지표 계산 실패: {exc}", file=sys.stderr)
+        macro_block = macro.build_report({}, offline=True)
+        macro_block["checked"] = False
     payload = {
         "app": "국장 매매 타이밍",
         "version": 1,
@@ -554,9 +582,19 @@ def main() -> int:
             ),
             "flow_rule": (
                 f"공시·수급 — 최근 {disclosure.WINDOW_DAYS}일 악재 공시(유상증자·CB·BW·주식담보·"
-                f"불성실공시·투자경고 등)는 -{disclosure.STRONG_PENALTY}점·오늘의 픽 제외, "
-                f"합병·분할·투자주의 등은 -{disclosure.CAUTION_PENALTY}점. "
+                f"불성실공시·투자경고·중대재해·사망·공사중지·영업정지 등)는 -{disclosure.STRONG_PENALTY}점·"
+                f"오늘의 픽 제외, 합병·분할·투자주의 등은 -{disclosure.CAUTION_PENALTY}점. "
                 f"최근 {supply.DAYS}거래일 외국인·기관 동반 순매수는 최대 +{supply.BONUS_MAX}점(100점 상한)"
+            ),
+            "macro_rule": (
+                "거시 방어 프레임 — VIX(시장 불안 지수)·달러인덱스(달러 강도)·미 10년물(미국 금리)을 "
+                "Yahoo Finance 공개 시세로 읽어 경고 0~4단계(지수 5일선 하회, VIX 22↑·30↑, 달러인덱스 106↑, "
+                "미 10년물 5.0%↑)와 회복 0~3단계(코스피·코스닥 5일선 위, VIX 18 미만)를 계산"
+            ),
+            "beginner_rule": (
+                "3초 판단 — verdict_badge(절대 진입 금지 / 기다리기 (관망) / 분할 매수 검토)·plain_reason, "
+                "손익비 (목표-현재가)/(현재가-손절가), 1% 리스크 룰 권장 비중(ATR 기준, 최대 15%), "
+                "4축 scorecard(추세·타이밍·수급·거래량·리스크·공시), 함정 체크 3줄(가짜 돌파·하락 재이탈·과열·손익비)"
             ),
             "rebound_rule": (
                 f"과매도 반등 관찰(참고 전용, 매수 신호 아님) — 5일 수익률 {REBOUND_RET5_MAX}% 이하 "
@@ -590,8 +628,15 @@ def main() -> int:
             "obs_vcp_rs": sum(1 for s in stocks if (s.get("strategy_flags") or {}).get("vcp_rs")),
             "obs_theme_early": sum(1 for s in stocks if (s.get("strategy_flags") or {}).get("theme_early")),
             "obs_d_or": sum(1 for s in stocks if (s.get("strategy_flags") or {}).get("d_or")),
+            "trading_halted": len(halted_codes),
+            "verdict_no_entry": sum(1 for s in stocks if s.get("verdict_key") == "no_entry"),
+            "verdict_wait": sum(1 for s in stocks if s.get("verdict_key") == "wait"),
+            "verdict_buy_split": sum(1 for s in stocks if s.get("verdict_key") == "buy_split"),
+            "macro_warning_level": macro_block["warning"]["level"],
+            "macro_recovery_level": macro_block["recovery"]["level"],
         },
         "index": indexes,
+        "macro": macro_block,
         "rebound_watch": rebound,
         "disclosure_watch": disclosure_watch,
         "holdings_seed": holdings,
@@ -639,6 +684,10 @@ def main() -> int:
     print()
     print(f"기준일 {market_date} · 분석 {len(stocks)}종목 · 매수 {counts['BUY']} / 관망 {counts['WATCH']} / 주의 {counts['SELL']}")
     print(f"공시 주의 {len(risk_codes)}종목(픽 제외 {len(disclosure_watch)}) · 수급 가산 {payload['summary']['supply_bonus']}종목 · 공시 조회 {payload['summary']['disclosure_checked']}/{len(stocks)}")
+    print(f"3초 판단 — 절대 진입 금지 {payload['summary']['verdict_no_entry']} / 기다리기 {payload['summary']['verdict_wait']} / 분할 매수 검토 {payload['summary']['verdict_buy_split']} · 거래정지 {len(halted_codes)}종목")
+    print(f"거시 방어 — 경고 {macro_block['warning']['level']}/{macro_block['warning']['max']} {macro_block['warning']['label']} · "
+          f"회복 {macro_block['recovery']['level']}/{macro_block['recovery']['max']} {macro_block['recovery']['label']} · "
+          f"{macro_block['conclusion']['title']}")
     print("오늘의 픽:", ", ".join(f"{s['name']}({s['score']})" for s in picks))
     if errors:
         print(f"실패 {len(errors)}건:", errors, file=sys.stderr)

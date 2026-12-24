@@ -125,8 +125,13 @@ def main() -> int:
         expected_flags = sum(1 for p in data["picks"] if str(p.get("market", "")).lower() in blocked_markets)
         flag_n = page.locator(".pick-flag").count()
         if blocked_markets:
-            check(flag_n == expected_flags and flag_n > 0, "픽 카드 신규 매수 보류 배지",
-                  f"{flag_n}장 (차단 시장 {', '.join(blocked_markets)})")
+            if expected_flags:
+                check(flag_n == expected_flags and flag_n > 0, "픽 카드 신규 매수 보류 배지",
+                      f"{flag_n}장 (차단 시장 {', '.join(blocked_markets)})")
+            else:
+                # 차단 시장이 있어도 오늘 픽이 모두 허용 시장 종목이면 보류 배지는 0장이 정상
+                check(flag_n == 0, "차단 시장 종목 없음 — 픽 카드 보류 배지 없음",
+                      f"차단 시장 {', '.join(blocked_markets)} · 픽 {len(data['picks'])}종목 모두 허용 시장")
         else:
             check(flag_n == 0, "지수 5일선 위 — 보류 배지 없음", f"{flag_n}장")
 
@@ -173,6 +178,60 @@ def main() -> int:
 
         page.screenshot(path=os.path.join(ROOT, "preview.png"), full_page=False)
         page.screenshot(path=os.path.join(ROOT, "preview-full.png"), full_page=True)
+
+        # ---------- 거시 방어 카드 (engine/macro.py) ----------
+        macro = data.get("macro") or {}
+        macro_box = page.locator("#macroCard")
+        check(macro_box.is_visible(), "쉬운 시장 환경 · 거시 방어 카드", "macroCard 노출")
+        macro_txt = macro_box.inner_text() if macro_box.is_visible() else ""
+        for label in ("VIX(시장 불안 지수)", "달러인덱스(달러 강도)", "미 10년물(미국 금리)"):
+            check(label in macro_txt, f"거시 항목 쉬운 이름 — {label}", label)
+        wl = macro.get("warning") or {}
+        rl = macro.get("recovery") or {}
+        check("탈출·경고 단계" in macro_txt and "회복 단계" in macro_txt,
+              "경고(탈출)·회복 단계 게이지",
+              f"경고 {wl.get('level')}/{wl.get('max')} · 회복 {rl.get('level')}/{rl.get('max')}")
+        con = macro.get("conclusion") or {}
+        check(con.get("title", "") in macro_txt and con.get("detail", "")[:12] in macro_txt,
+              "거시 결론 배너(행동 문장)", con.get("title", ""))
+        macro_items_n = page.locator("#macroCard .macro-item").count()
+        check(macro_items_n == 3 and page.locator("#macroCard .mi-bar i").count() == 3,
+              "거시 지표 3개 게이지 바", f"항목 {macro_items_n}개")
+        item_lines = page.locator("#macroCard .mi-line").all_inner_texts()
+        check(len(item_lines) == 3 and all(len(t) > 8 for t in item_lines), "거시 한 줄 해석 문구",
+              " / ".join(item_lines))
+        check("출처" in macro_txt or "불러오지 못해" in macro_txt, "거시 출처·기준일 표기",
+              [l for l in macro_txt.splitlines() if "출처" in l or "불러오지" in l][:1])
+
+        # ---------- 초보자 10초 용어 안내 (접이식) ----------
+        gl = page.locator("#glossary")
+        check(gl.count() == 1 and not gl.evaluate("el => el.open"), "용어 사전 <details> 접힌 상태", "접힘")
+        gl.locator("summary").click()
+        page.wait_for_timeout(120)
+        gl_txt = gl.inner_text()
+        missing_terms = [t for t in ("5일선", "손익비", "물타기", "VIX", "RSI", "ATR") if t not in gl_txt]
+        check(not missing_terms, "용어 사전 6개 항목(5일선·손익비·물타기·VIX·RSI·ATR)", ", ".join(missing_terms) or "6개 모두")
+        gl.locator("summary").click()
+        page.wait_for_timeout(100)
+
+        # ---------- 3초 판단 (픽 카드) ----------
+        picks_data = data["picks"]
+        judge_cards = page.locator(".pick-card .judge-box").count()
+        check(judge_cards == len(picks_data), "픽 카드 3초 판단 영역", f"{judge_cards}장 / 픽 {len(picks_data)}종목")
+        jtxt = page.locator(".pick-card .judge-box").first.inner_text()
+        missing_kw = [kw for kw in ("3초 판단", "손익비", "권장 비중", "손절가", "목표가", "현재가",
+                                    "이 가격 아래면 정리", "1차 기대 가격", "한 종목 최대") if kw not in jtxt]
+        check(not missing_kw, "3초 판단 4칸·쉬운 설명", ", ".join(missing_kw) or jtxt.replace("\n", " ")[:90])
+        badges_shown = page.locator(".pick-card .verdict-badge").all_inner_texts()
+        check(badges_shown == [p.get("verdict_badge") for p in picks_data], "픽 카드 verdict_badge = 데이터",
+              " / ".join(badges_shown))
+        good_verdicts = {"절대 진입 금지", "기다리기 (관망)", "분할 매수 검토"}
+        check(all(b in good_verdicts for b in badges_shown), "verdict_badge 3단계 라벨",
+              "·".join(sorted(set(badges_shown))))
+        first_plain = page.locator(".pick-card .judge-reason").first.inner_text()
+        check(first_plain == picks_data[0].get("plain_reason"), "plain_reason 데이터 = 화면", first_plain[:60])
+        check(all(len((p.get("plain_reason") or "")) > 10 for p in data["stocks"]), "전 종목 plain_reason 생성",
+              f"{len(data['stocks'])}종목")
 
         # ---------- 과매도 반등 관찰 (참고 전용 섹션) ----------
         rb = data.get("rebound_watch") or []
@@ -333,6 +392,26 @@ def main() -> int:
         # 숫자 검증: 순수익 = 매도 - 매수 - 수수료 - 세금
         numbers = page.locator("#calcGrid").inner_text()
         check("왕복 비용" in numbers and "최대 손실" in numbers, "계산 항목 표시", "순수익/최대손실/왕복비용")
+
+        # ---------- 상세 시트: 맨 위 3초 판단 · 4축 스코어카드 · 함정 체크 3줄 ----------
+        sheet_full = page.locator("#sheet").inner_text()
+        check("3초 판단" in sheet_full and sheet_full.index("3초 판단") < sheet_full.index("3단 콤보"),
+              "상세 시트 맨 위 3초 판단",
+              f"3초 판단 위치 {sheet_full.index('3초 판단')} < 3단 콤보 {sheet_full.index('3단 콤보')}")
+        check(page.locator("#sheet .judge-box").count() == 1, "상세 시트 3초 판단 영역", "1개")
+        sc_rows = page.locator("#sheet .scorecard-section .sc-row").count()
+        check(sc_rows == 4, "상세 시트 4축 스코어카드", f"{sc_rows}개")
+        sc_labels = page.locator("#sheet .scorecard-section .sc-label").all_inner_texts()
+        check(sc_labels == ["추세", "타이밍", "수급·거래량", "리스크·공시"], "4축 이름", " · ".join(sc_labels))
+        sc_qs = page.locator("#sheet .scorecard-section .sc-q").all_inner_texts()
+        check(all(q.endswith("?") for q in sc_qs), "4축 쉬운 질문", " / ".join(sc_qs))
+        trap_items = page.locator("#sheet .trap-list li").count()
+        check(trap_items == 3, "상세 시트 함정 체크 3줄", f"{trap_items}줄")
+        trap_icons = page.locator("#sheet .trap-list .trap-icon").all_inner_texts()
+        check(all(i in ("✓", "⚠") for i in trap_icons), "함정 체크 ✓/⚠ 아이콘", " ".join(trap_icons))
+        trap_labels = page.locator("#sheet .trap-list li b").all_inner_texts()
+        check(trap_labels == ["가짜 돌파·윗꼬리 주의", "하락 재이탈 주의", "과열·손익비 주의"],
+              "함정 체크 3줄 라벨", " / ".join(trap_labels))
 
         # 기본 수수료 모드(평생혜택 비대면)로 되돌려 기본 화면을 캡처
         page.locator('#feeToggle [data-fee="benefit"]').click()
@@ -522,6 +601,113 @@ def main() -> int:
         page.wait_for_timeout(200)
         overflow2 = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         check(overflow2 <= 1, "360px 폭에서도 가로 스크롤 없음", f"overflow {overflow2}px")
+        page.set_viewport_size({"width": 412, "height": 915})
+
+        # ---------- 390px 뷰포트: 거시 방어 · 3초 판단 · GS건설 상세 · 물타기 금지 (v2 캡처) ----------
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.locator('.tabbar .tab[data-tab="picks"]').click()
+        page.wait_for_timeout(250)
+        overflow390 = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+        check(overflow390 <= 1, "390px 폭 가로 스크롤 없음(거시 카드·3초 판단)", f"overflow {overflow390}px")
+        page.evaluate("window.scrollTo(0, 0)")
+        page.wait_for_timeout(150)
+        page.screenshot(path=os.path.join(ROOT, "preview-v2-top.png"), full_page=False)
+        page.locator("#pickList .pick-card").first.scroll_into_view_if_needed()
+        page.wait_for_timeout(150)
+        page.screenshot(path=os.path.join(ROOT, "preview-v2-picks.png"), full_page=False)
+
+        # GS건설(중대재해 공시) — 강한 공시 감점 · disclosure_watch · 절대 진입 금지
+        gs = next((s for s in data["stocks"] if s["name"] == "GS건설"), None)
+        if gs:
+            adj = gs.get("score_adjust") or {}
+            check(gs.get("disclosure_risk") == "strong" and gs.get("disclosure_penalty") == 15,
+                  "GS건설 중대재해 공시 = strong -15점",
+                  f"risk {gs.get('disclosure_risk')} / penalty {gs.get('disclosure_penalty')}")
+            check(gs["score"] == max(0, min(100, gs["base_score"] + adj.get("supply", 0) - 15)),
+                  "GS건설 총점 = 기술 + 수급 - 공시15",
+                  f"{gs['base_score']} + {adj.get('supply', 0)} - 15 = {gs['score']}")
+            check(gs.get("verdict_badge") == "절대 진입 금지" and "중대재해" in gs.get("plain_reason", ""),
+                  "GS건설 절대 진입 금지·쉬운 사유", gs.get("plain_reason", ""))
+            check(any(p["code"] == gs["code"] for p in data.get("disclosure_watch") or []),
+                  "GS건설 공시 주의(픽 제외) 목록 포함", f"disclosure_watch {len(data.get('disclosure_watch') or [])}종목")
+            check(all(p["code"] != gs["code"] for p in data["picks"]), "GS건설 오늘의 픽에서 제외", "픽 미포함")
+            risktxt = page.locator("#newsRiskList").inner_text()
+            check("중대재해" in risktxt and "절대 진입 금지" in risktxt, "공시 주의 카드에 중대재해·절대 진입 금지",
+                  [l for l in risktxt.splitlines() if "중대재해" in l][:1])
+            page.locator(f'#allList .row[data-code="{gs["code"]}"]').click()
+            page.wait_for_selector("#sheet:not(.hidden)")
+            page.evaluate("document.querySelector('#sheet').scrollTop = 0")
+            page.wait_for_timeout(150)
+            gs_sheet = page.locator("#sheet").inner_text()
+            check("3초 판단" in gs_sheet and "절대 진입 금지" in gs_sheet and "중대재해" in gs_sheet,
+                  "GS건설 상세 시트 3초 판단", [l for l in gs_sheet.splitlines() if "중대재해" in l][:1])
+            page.screenshot(path=os.path.join(ROOT, "preview-v2-detail.png"), full_page=False)
+            page.locator("#sheet .sheet-close").click()
+            page.wait_for_timeout(250)
+
+        # 분할 매수 검토 대표 상세 시트 캡처
+        sds = next((p for p in data["picks"] if p.get("verdict_key") == "buy_split"), None)
+        if sds:
+            page.locator(f'#allList .row[data-code="{sds["code"]}"]').click()
+            page.wait_for_selector("#sheet:not(.hidden)")
+            page.evaluate("document.querySelector('#sheet').scrollTop = 0")
+            page.wait_for_timeout(150)
+            sds_txt = page.locator("#sheet").inner_text()
+            check("분할 매수 검토" in sds_txt and "손익비" in sds_txt, "분할 매수 검토 시트", sds["name"])
+            page.screenshot(path=os.path.join(ROOT, "preview-v2-detail-buy.png"), full_page=False)
+            page.locator("#sheet .sheet-close").click()
+            page.wait_for_timeout(250)
+
+        # 내 종목: 물타기 금지 안내 + 손절/정리 구분
+        page.locator('.tabbar .tab[data-tab="holdings"]').click()
+        page.wait_for_timeout(200)
+        expected_warn = 0
+        for h in seed:
+            st = next((x for x in data["stocks"] if x["code"] == h["code"]), None)
+            if not st:
+                continue
+            avg = h.get("avg_price") or h.get("avgPrice") or 0
+            close = st["close"]
+            weak = st.get("verdict_key") != "buy_split"
+            hard = st.get("disclosure_risk") == "strong" or st.get("trading_halted") or (st.get("stop") and close <= st.get("stop"))
+            if close < avg and (weak or hard):
+                expected_warn += 1
+        warn_n = page.locator(".hold-card .averaging-warn").count()
+        check(warn_n == expected_warn, "내 종목 물타기 금지 안내 박스",
+              f"{warn_n}개 / 기준 {expected_warn}개(평단 아래+약세)")
+        if warn_n:
+            wtxt = page.locator(".hold-card .averaging-warn").first.inner_text()
+            check("물타기 금지" in wtxt and "다시 오르기 시작하는 걸 확인하기 전까진 현금을 아끼세요" in wtxt,
+                  "물타기 금지 문구", wtxt.replace("\n", " ")[:70])
+            page.locator(".hold-card .averaging-warn").first.scroll_into_view_if_needed()
+            page.wait_for_timeout(150)
+            page.screenshot(path=os.path.join(ROOT, "preview-v2-holdings.png"), full_page=False)
+        legend = page.locator("#stopLegend").inner_text()
+        check("손절" in legend and "정리" in legend and "자동 계산한 방어선" in legend and "직접 정한" in legend,
+              "손절 vs 정리 배지 구분 안내", legend.replace("\n", " "))
+
+        # 보유 손실 종목 상세 시트에도 물타기 금지 안내
+        warn_hold = None
+        for h in seed:
+            st = next((x for x in data["stocks"] if x["code"] == h["code"]), None)
+            if st and st["close"] < (h.get("avg_price") or h.get("avgPrice") or 0) and st.get("verdict_key") != "buy_split":
+                warn_hold = h
+                break
+        if warn_hold:
+            page.locator('.tabbar .tab[data-tab="picks"]').click()
+            page.wait_for_timeout(150)
+            page.locator(f'#allList .row[data-code="{warn_hold["code"]}"]').click()
+            page.wait_for_selector("#sheet:not(.hidden)")
+            page.evaluate("document.querySelector('#sheet').scrollTop = 0")
+            page.wait_for_timeout(120)
+            hw = page.locator("#sheet .averaging-warn")
+            check(hw.count() == 1 and "물타기 금지" in hw.inner_text(),
+                  "보유 손실 종목 상세 시트 물타기 금지", f"{warn_hold['name']}")
+            page.locator("#sheet .sheet-close").click()
+            page.wait_for_timeout(200)
+            page.locator('.tabbar .tab[data-tab="holdings"]').click()
+            page.wait_for_timeout(150)
+        page.evaluate("window.scrollTo(0, 0)")
         page.set_viewport_size({"width": 412, "height": 915})
 
         # ---------- 분석 대상이 아닌 종목 ----------

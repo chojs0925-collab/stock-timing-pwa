@@ -34,6 +34,17 @@ eq(disclosure.classify("(주)다온 투자경고종목 지정")[0], "strong", "�
 eq(disclosure.classify("(주)가람 관리종목 지정 우려")[0], "strong", "관리종목 = 악재")
 eq(disclosure.classify("(주)나래 횡령·배임 혐의 발생")[0], "strong", "횡령·배임 = 악재")
 eq(disclosure.classify("(주)별빛 감사의견 거절")[0], "strong", "감사의견 거절 = 악재")
+# 중대재해·사망·공사중지·영업정지 — 2026-12-24 GS건설 '중대재해 발생' 공시가 빠져 100점 매수로 남았던 사례 보강
+eq(disclosure.classify("지에스건설(주) 중대재해 발생"), ("strong", "중대재해"), "중대재해 = 강한 악재")
+eq(disclosure.classify("(주)A 근로자 사망사고 발생"), ("strong", "사망"), "사망사고 = 강한 악재")
+eq(disclosure.classify("(주)A 공사중지 명령"), ("strong", "공사중지"), "공사중지 = 강한 악재")
+eq(disclosure.classify("(주)A 영업정지 처분"), ("strong", "영업정지"), "영업정지 = 강한 악재")
+
+_gs = disclosure.summarize(
+    [{"title": "지에스건설(주) 중대재해 발생", "datetime": "2026-12-24T17:58:05"}],
+    today=date(2026, 12, 25))
+eq((_gs["level"], _gs["penalty"], _gs["alerts"][0]["label"]), ("strong", 15, "중대재해"),
+   "GS건설 중대재해 → strong·-15점·알림")
 
 eq(disclosure.classify("(주)하늘 투자주의종목 지정")[0], "caution", "투자주의 = 주의")
 eq(disclosure.classify("SK증권(주) 단기과열종목 지정 연장(SK증권우)")[0], None,
