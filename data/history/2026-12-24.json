@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-24",
- "generated_at": "2026-12-24T15:45:04+09:00",
+ "generated_at": "2026-12-24T20:15:29+09:00",
  "index": {
   "kospi": {
    "level": 5246.43,
@@ -95,7 +95,7 @@
    "stop": 10250,
    "target_pct": 14.05,
    "stop_pct": -7.07,
-   "atr_pct": 6.05,
+   "atr_pct": 6.18,
    "market_blocked": false,
    "advisory_only": false
   }
@@ -182,7 +182,7 @@
    "entry": 11030,
    "target": 12580,
    "stop": 10250,
-   "atr_pct": 6.05,
+   "atr_pct": 6.18,
    "market_blocked": false
   },
   {
@@ -258,6 +258,18 @@
    "market_blocked": false
   },
   {
+   "code": "457190",
+   "name": "이수스페셜티케미컬",
+   "signal": "WATCH",
+   "score": 69,
+   "close": 84800,
+   "entry": 84800,
+   "target": 96700,
+   "stop": 78800,
+   "atr_pct": 8.07,
+   "market_blocked": false
+  },
+  {
    "code": "277810",
    "name": "레인보우로보틱스",
    "signal": "WATCH",
@@ -268,18 +280,6 @@
    "stop": 498000,
    "atr_pct": 7.35,
    "market_blocked": true
-  },
-  {
-   "code": "457190",
-   "name": "이수스페셜티케미컬",
-   "signal": "WATCH",
-   "score": 64,
-   "close": 84800,
-   "entry": 84800,
-   "target": 96700,
-   "stop": 78800,
-   "atr_pct": 8.07,
-   "market_blocked": false
   },
   {
    "code": "035420",
@@ -530,7 +530,7 @@
    "entry": 69600,
    "target": 79400,
    "stop": 64700,
-   "atr_pct": 8.71,
+   "atr_pct": 8.73,
    "market_blocked": false
   },
   {
