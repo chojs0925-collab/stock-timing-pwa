@@ -5,6 +5,8 @@
 진입가·목표가·손절가를 보여주고, 증권사 앱에서 바로 주문할 수 있도록 수량·수수료·세금까지 계산한다.
 주식 초보자를 위해 종목마다 **3초 판단**(절대 진입 금지 / 기다리기 (관망) / 분할 매수 검토)과 쉬운 말 해석,
 손익비·권장 비중·4축 스코어카드·함정 체크 3줄, 상단에 **쉬운 시장 환경 · 거시 방어** 카드(VIX·달러인덱스·미 10년물)를 붙인다.
+상세 화면에는 스토어 앱 「주식 판정단」에서 가져온 도우미 4종 — **찬성 vs 반대 한 줄 토론**, **성향별 진입 3줄(공격·중립·보수)**,
+**허용 손실 기준 매수 주수 계산기**, **외인 보유율 20일 추이 · 일/주/월봉 큰 추세 보기** — 를 더했다.
 설치형 PWA(홈 화면 추가)로 오프라인에서도 마지막 신호를 볼 수 있다.
 
 - 배포 주소: <https://chojs0925-collab.github.io/stock-timing-pwa/>
@@ -15,13 +17,14 @@
 ```
 .
 ├─ index.html            화면 골격 (3개 탭 + 주문 계산 시트)
-├─ styles.css            다크 핀테크 모바일 UI
+├─ styles.css            Mercury 라이트 모바일 UI
 ├─ app.js                렌더링·계산·localStorage·#import=·서비스워커 등록
 ├─ sw.js                 오프라인 캐시 (앱 셸 캐시 우선, data/ 네트워크 우선)
 ├─ manifest.webmanifest  PWA 설치 정보
 ├─ icons/                192·512·maskable·apple-touch 아이콘
 ├─ data/
 │  ├─ signals.json       분석 결과 (앱이 읽는 유일한 실시간 파일)
+│  ├─ bars.json          일·주·월봉 OHLCV 시리즈 (상세 시트 차트용, 일봉을 합쳐 집계·지연 로드)
 │  ├─ catalog.json       코스피·코스닥 시총 상위 200종목 (종목코드 입력·검색용)
 │  ├─ holdings.json      공개용 보유 종목 자리 (빈 배열)
 │  ├─ backtest.json      신호 과거 검증 결과
@@ -32,16 +35,18 @@
    ├─ naver.py           네이버 금융 일봉/종목목록 + 공시·투자자별 매매동향 수집
    ├─ indicators.py      지표·KRX 호가단위·점수·수수료 계산
    ├─ disclosure.py      최근 14일 공시 악재 키워드 필터(감점, 중대재해·사망·공사중지·영업정지 포함)
-   ├─ supply.py          외국인·기관 5거래일 수급 가산
+   ├─ supply.py          외국인·기관 5거래일 수급 가산 + 외인 보유율 20일 추이 요약
    ├─ macro.py           거시 방어 프레임 — VIX·달러인덱스·미 10년물, 경고 0~4 / 회복 0~3단계
-   ├─ beginner.py        초보자용 3초 판단 — verdict_badge·plain_reason·4축 scorecard·함정 체크 3줄
-   ├─ analyze.py         분석 실행 → data/signals.json
+   ├─ beginner.py        초보자용 3초 판단 — verdict_badge·plain_reason·4축 scorecard·함정 체크 3줄·토론(debate)·성향별 3줄(style_plans)
+   ├─ bars.py            일봉 → 주봉(월요일 시작 ISO 주)·월봉 OHLCV 집계
+   ├─ analyze.py         분석 실행 → data/signals.json + data/bars.json
    ├─ rotate_universe.py 주 1회 분석 대상 교체 → engine/universe.json
    ├─ backtest.py        신호 과거 검증 → data/backtest.json
    ├─ test_indicators.py 지표·호가단위·비용 단위 테스트
    ├─ test_extras.py     공시·수급 단위 테스트
    ├─ test_macro.py      거시 방어 단위 테스트
-   ├─ test_beginner.py   3초 판단·스코어카드·함정 체크 단위 테스트
+   ├─ test_beginner.py   3초 판단·스코어카드·함정 체크·토론·성향별 3줄 단위 테스트
+   ├─ test_bars.py       주봉·월봉 집계 단위 테스트
    ├─ universe.json      분석 대상 37종목(pinned=자동 교체 제외)
    ├─ make_icons.py      아이콘 생성
    └─ verify_ui.py       Playwright UI 자동 검증
@@ -55,7 +60,8 @@ python3 engine/analyze.py --offline # 네트워크 없이 data/raw·extras 캐�
 python3 engine/test_indicators.py  # 지표·호가단위·비용 단위 테스트
 python3 engine/test_extras.py      # 공시·수급 단위 테스트
 python3 engine/test_macro.py       # 거시 방어(경고·회복 단계) 단위 테스트
-python3 engine/test_beginner.py    # 3초 판단·4축 스코어카드·함정 체크 단위 테스트
+python3 engine/test_beginner.py    # 3초 판단·4축 스코어카드·함정 체크·토론·성향별 3줄 단위 테스트
+python3 engine/test_bars.py        # 주봉·월봉 집계 단위 테스트
 python3 engine/rotate_universe.py --dry-run   # 이번 주에 교체하면 어떻게 되는지 확인(파일 안 씀)
 python3 engine/rotate_universe.py              # 실제 교체 → engine/universe.json 갱신
 python3 engine/backtest.py         # 신호 과거 검증 갱신
@@ -124,6 +130,19 @@ python3 -m http.server 8765        # 로컬 확인: http://127.0.0.1:8765/index.
   기다리기 (관망) / 분할 매수 검토(🟢 매수 + 허용 시장 + 손익비 1.5↑). `plain_reason`은 2문장 이내 해석.
   `risk_reward` = (목표−현재가)/(현재가−손절가), `recommended_weight_pct` = 1% 리스크 룰(ATR% 기준, 한 종목 최대 15%),
   `scorecard` 4축(추세·타이밍·수급·거래량·리스크·공시), `trap_checks` 3줄(가짜 돌파·윗꼬리 / 하락 재이탈 / 과열·손익비).
+- **찬성 vs 반대 한 줄 토론(`debate`)**: 기존 실측 지표(이동평균·RSI·눌림·거래량·수급·공시·손익비·지수 필터·관찰 배지)만으로
+  `bull`(오를 이유 1~2줄) · `bear`(조심할 이유 1~2줄) · `summary`(한 줄 결론, `verdict` 와 같은 규칙)을 만든다.
+  `verdict == 절대 진입 금지`면 결론은 항상 "결론: 절대 진입 금지 — …"로 매수 권유 표현을 쓰지 않는다.
+- **성향별 진입 3줄(`style_plans`)**: `공격형`(돌파·추세 확인 시 대응) · `중립형`(눌림목·분할 진입) · `보수형`(지지·고가 안착 확인 후 소액).
+  절대 진입 금지·거래정지·강한 악재 공시 종목은 세 성향 모두 "신규 진입 보류" 안내로 통일한다.
+- **허용 손실 기준 매수 주수 계산기(앱 계산)**: 시드 × 1회 허용 손실% = 허용 손실액, 1주당 손실폭 = 진입가 − 손절가(최소 1원),
+  권장 수량 = ⌊허용 손실액 ÷ 1주당 손실폭⌋. 한 종목 15% 권장 비중 상한 수량을 나란히 보여주고 초과 시 경고한다.
+  0주가 되거나 절대 진입 금지 종목이면 수량 대신 사유를 안내한다. 입력값(시드·손실%)은 이 폰 `localStorage`(`gj.risk.v1`)에만 저장한다.
+- **외인 보유율 20일 추이(`foreign_ratio`)**: 네이버 종목 trend API(`m.stock.naver.com/api/stock/{code}/trend?pageSize=20`, `foreignerHoldRatio`)의
+  최신·20거래일 전 보유율과 증감(%p)을 담는다. 부가 조회라 타임아웃 8초·재시도 1회로 실패하면 캐시→직전 `signals.json` 값으로 폴백하고,
+  값이 없으면 화면에서 생략한다(추정치를 만들지 않음). 점수·신호등에는 반영하지 않는다.
+- **주봉·월봉(`data/bars.json`)**: 이미 받아 둔 일봉 160개를 추가 네트워크 호출 없이 주(월요일 시작 ISO 주)·월(달력 월) OHLCV로 합쳐 저장한다
+  (시가=첫 거래일, 고가=최고, 저가=최저, 종가=마지막 거래일, 거래량=합계, 날짜=그 기간 마지막 거래일). 상세 시트에서 일/주/월을 전환해 본다.
 - **수급 가산(최근 5거래일)**: 외국인·기관 동반 순매수 3일↑ **+8점**, 2일 **+6점**,
   한쪽만 4일 이상 **+5점**(100점 상한). 네이버 투자자별 매매동향 기준.
 - **비용**: 수수료 0.00364% 기본(일반 온라인 0.015% 토글),
@@ -146,8 +165,10 @@ python3 engine/verify_ui.py       # 로컬 서버가 떠 있어야 함
 내 종목 추가·수정·삭제·새로고침 유지, 카탈로그 종목(분석 전) 추가, 오프라인 캐시, 360px 폭,
 공시 주의 섹션·수급/공시 배지·상세 시트 수급 분해·+3% 본전손절 배지,
 거시 방어 카드·3초 판단·4축 스코어카드·함정 체크 3줄·물타기 금지 안내·용어 사전,
-390px 폭 스크린샷(`preview-v2-top.png`·`preview-v2-picks.png`·`preview-v2-detail.png`·`preview-v2-holdings.png`),
-콘솔/런타임 에러 0건을 확인한다. (마지막 실행 122/122 통과)
+판정단 도우미 4종(찬성 vs 반대 토론·성향별 진입 3줄·허용 손실 계산기·외인 보유율 20일 추이·일/주/월봉 집계 검증),
+390px 폭 스크린샷(`preview-v2-top.png`·`preview-v2-picks.png`·`preview-v2-detail.png`·`preview-v2-holdings.png`·
+`preview-v3-detail.png`·`preview-v3-debate.png`·`preview-v3-calc.png`·`preview-v3-trend.png`·`preview-v3-blocked.png`),
+콘솔/런타임 에러 0건을 확인한다. (마지막 실행 184/184 통과)
 
 검증 스크립트는 Playwright + 로컬 headless Chrome을 쓴다. Chrome 실행 파일 경로는 `CHROME_BIN` 환경변수로 지정한다.
 

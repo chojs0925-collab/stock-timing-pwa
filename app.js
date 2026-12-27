@@ -11,6 +11,7 @@ const LS = {
   holdings: 'gj.holdings.v1',
   prefs: 'gj.prefs.v1',
   snaps: 'gj.snapshots.v1',
+  risk: 'gj.risk.v1',        // 허용 손실 계산기 입력(시드·허용 손실%) — 이 폰에만 저장
 };
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -165,6 +166,314 @@ function trapSection(s) {
     </div>`;
 }
 
+/* ------------------------------------------- 판정단에서 가져온 도우미 4종 (2026-12-27)
+ * ① 찬성 vs 반대 한 줄 토론 (debate) — engine/beginner.py, 실측 지표만 사용
+ * ② 허용 손실 기준 매수 주수 계산기 — 시드·허용 손실%는 localStorage(gj.risk.v1)에만 저장
+ * ③ 성향별 진입 3줄 (style_plans) — 공격형·중립형·보수형
+ * ④ 외인 보유율 20일 추이 (foreign_ratio) · 주/월봉 보기 (data/bars.json, 일봉을 합쳐 집계)
+ */
+function debateSection(s) {
+  const d = s?.debate;
+  if (!d || (!d.bull && !d.bear && !d.summary)) return '';
+  return `
+    <div class="sheet-section debate-section">
+      <h3>찬성 vs 반대 한 줄 토론 <em class="obs-tag">실측 지표만 · 점수 미반영</em></h3>
+      <div class="debate-grid">
+        <div class="debate-side bull">
+          <span class="debate-tag">찬성 · 오를 이유</span>
+          <p class="debate-bull">${escapeHtml(d.bull || '')}</p>
+        </div>
+        <div class="debate-side bear">
+          <span class="debate-tag">반대 · 조심할 이유</span>
+          <p class="debate-bear">${escapeHtml(d.bear || '')}</p>
+        </div>
+      </div>
+      <p class="debate-summary ${verdictClass(s)}">${escapeHtml(d.summary || '')}</p>
+    </div>`;
+}
+
+function stylePlansSection(s) {
+  const list = Array.isArray(s?.style_plans) ? s.style_plans : [];
+  if (!list.length) return '';
+  const hold = s?.verdict_key === 'no_entry';
+  return `
+    <div class="sheet-section style-section">
+      <h3>성향별 진입 3줄 <em class="obs-tag">${hold ? '절대 진입 금지 · 세 성향 모두 보류' : '공격 · 중립 · 보수'}</em></h3>
+      <ul class="style-list">
+        ${list.map((p, i) => `
+          <li class="style-${escapeHtml(p.key || ['aggressive', 'neutral', 'conservative'][i] || 'neutral')}${hold ? ' hold' : ''}">
+            <div class="style-head"><b>${escapeHtml(p.label || '')}</b><small>${hold ? '지금은 보류' : escapeHtml(p.desc || '')}</small></div>
+            <p>${escapeHtml(p.line || '')}</p>
+          </li>`).join('')}
+      </ul>
+    </div>`;
+}
+
+/* ② 허용 손실 기준 매수 주수 계산기 — 계산은 순수 함수로 분리한다 */
+function lossRiskPlan(stock, seed, lossPct) {
+  const entry = Math.round(Number(stock?.entry) || Number(stock?.close) || 0);
+  const stop = Math.round(Number(stock?.stop) || 0);
+  const perShare = Math.max(1, entry - stop);           // 1주당 손실폭 = 진입가 − 손절가
+  const seedVal = Math.max(0, Math.round(Number(seed) || 0));
+  const pct = Math.min(RISK_LOSS_MAX, Math.max(0, Number(lossPct) || 0));
+  const allowLoss = Math.round(seedVal * pct / 100);     // 1회 허용 손실액 = 시드 × 허용 손실%
+  const qtyByLoss = Math.floor(allowLoss / perShare);    // 손실 기준 권장 수량
+  const capAmount = Math.floor(seedVal * RISK_WEIGHT_CAP_PCT / 100);
+  const qtyByCap = entry > 0 ? Math.floor(capAmount / entry) : 0;   // 15% 상한 기준 수량
+  const capped = qtyByLoss > qtyByCap;
+  const qty = Math.min(qtyByLoss, qtyByCap);
+  const maxLoss = qty * perShare;
+  return {
+    entry, stop, perShare, seed: seedVal, lossPct: pct, allowLoss,
+    qtyByLoss, capAmount, qtyByCap, capped, qty, maxLoss,
+    weightPct: seedVal ? (qty * entry / seedVal) * 100 : 0,
+  };
+}
+
+function riskResultHTML(stock) {
+  if (stock?.verdict_key === 'no_entry') {
+    return `<div class="risk-blocked">
+        <b>계산하지 않아요 — 지금은 절대 진입 금지 종목이에요</b>
+        <p>${escapeHtml(stock.plain_reason || '지금은 매수할 자리가 아니에요.')}</p>
+        <small>매수 주수를 계산해도 들어갈 자리가 아니에요. '절대 진입 금지' 종목은 수량을 안내하지 않아요.</small>
+      </div>`;
+  }
+  const p = lossRiskPlan(stock, state.risk.seed, state.risk.lossPct);
+  if (p.qty < 1) {
+    let why;
+    if (p.qtyByLoss < 1 && p.qtyByCap < 1) {
+      why = `허용 손실액 ${fmt(p.allowLoss)}원으로는 1주당 손실폭 ${fmt(p.perShare)}원을 감당하지 못하고, 시드의 15%(${fmt(p.capAmount)}원)로도 1주(${fmt(p.entry)}원)를 못 사요. 시드를 늘리거나 손절이 더 가까운 자리를 기다리세요.`;
+    } else if (p.qtyByLoss < 1) {
+      why = `허용 손실액 ${fmt(p.allowLoss)}원이 1주당 손실폭 ${fmt(p.perShare)}원보다 적어 0주예요. 허용 손실(%)을 조금 늘리거나 시드를 늘려보세요.`;
+    } else {
+      why = `시드의 15% 상한(${fmt(p.capAmount)}원)으로는 1주(${fmt(p.entry)}원)를 못 사요. 시드를 조금 늘려보세요.`;
+    }
+    return `<div class="risk-zero"><b>권장 수량 0주</b><p>${escapeHtml(why)}</p></div>`;
+  }
+  const waitNote = stock?.verdict_key === 'wait'
+    ? `<p class="risk-note wait">지금은 '기다리기 (관망)' 상태라 참고용 계산이에요. 사기 전에 3초 판단을 확인하세요.</p>` : '';
+  const capMsg = p.capped
+    ? `<p class="risk-note cap">⚠️ 손실 기준으로는 ${fmt(p.qtyByLoss)}주지만, 한 종목 권장 비중 15% 상한(${fmt(p.capAmount)}원)에 걸려 <b>최대 ${fmt(p.qtyByCap)}주</b>까지만 권장해요. 한 종목에 몰지 마세요.</p>`
+    : `<p class="risk-note ok">손실 기준 수량이 15% 상한 이내예요. 이만큼이면 손절돼도 시드의 ${p.lossPct}%(${fmt(p.allowLoss)}원) 안에서 끝나요.</p>`;
+  return `
+    <div class="risk-grid">
+      <div><span>1회 허용 손실액</span><b>${fmt(p.allowLoss)}원</b><small>시드의 ${p.lossPct}%</small></div>
+      <div><span>1주당 손실폭</span><b>${fmt(p.perShare)}원</b><small>진입 ${fmt(p.entry)} − 손절 ${fmt(p.stop)}</small></div>
+      <div class="main"><span>권장 수량 (손실 기준)</span><b>${fmt(p.qtyByLoss)}주</b><small>${fmt(p.allowLoss)} ÷ ${fmt(p.perShare)}</small></div>
+      <div><span>15% 상한 수량</span><b>${fmt(p.qtyByCap)}주</b><small>시드 15% = ${fmt(p.capAmount)}원</small></div>
+    </div>
+    <p class="risk-final">최종 권장 <b>${fmt(p.qty)}주</b> · 매수금 ${fmt(p.qty * p.entry)}원(시드의 ${p.weightPct.toFixed(1)}%) · 손절되면 최대 <b class="down">-${fmt(p.maxLoss)}원</b> 손실</p>
+    ${capMsg}${waitNote}`;
+}
+
+function lossCalcSection(stock) {
+  const presets = [0.5, 1, 1.5, 2, 3, 5];
+  return `
+    <div class="sheet-section risk-section">
+      <h3>허용 손실 기준 매수 주수 계산기 <em class="obs-tag">이 폰에만 저장</em></h3>
+      <p class="risk-intro">이번 매매가 손절되더라도 내 돈의 몇 %까지만 잃겠다고 정하면, 그 금액과 이 종목의 손절 폭으로 '몇 주를 사면 되는지' 계산해 줘요.</p>
+      <div class="risk-inputs">
+        <label class="risk-field">
+          <span>내 투자 시드</span>
+          <div class="risk-input-row"><input id="riskSeed" class="budget-input" type="text" inputmode="numeric" value="${fmt(state.risk.seed)}" aria-label="내 투자 시드"><em class="budget-unit">원</em></div>
+        </label>
+        <label class="risk-field">
+          <span>1회 허용 손실</span>
+          <div class="risk-input-row"><input id="riskLoss" class="budget-input" type="number" inputmode="decimal" min="${RISK_LOSS_MIN}" max="${RISK_LOSS_MAX}" step="0.1" value="${state.risk.lossPct}" aria-label="1회 허용 손실 비율"><em class="budget-unit">%</em></div>
+        </label>
+      </div>
+      <div class="quick-chips" id="riskChips">
+        ${presets.map((v) => `<button type="button" data-loss="${v}" class="${Math.abs(v - state.risk.lossPct) < 0.001 ? 'active' : ''}">${v}%</button>`).join('')}
+      </div>
+      <div id="riskResult" class="risk-result">${riskResultHTML(stock)}</div>
+      <p class="warn-line">수수료·세금은 빼고 계산한 어림값이에요. 입력한 시드·비율은 이 폰(localStorage)에만 저장되고 서버·깃으로 보내지 않아요.</p>
+    </div>`;
+}
+
+function bindRiskCalc(stock) {
+  const seedInput = $('#riskSeed');
+  const lossInput = $('#riskLoss');
+  const box = $('#riskResult');
+  if (!seedInput || !lossInput || !box) return;
+  const refresh = () => { box.innerHTML = riskResultHTML(stock); };
+  const markChips = () => $$('#riskChips [data-loss]').forEach((b) => {
+    b.classList.toggle('active', Math.abs(Number(b.dataset.loss) - state.risk.lossPct) < 0.001);
+  });
+  const setLoss = (v) => {
+    const n = Number(v);
+    const val = Number.isFinite(n) ? Math.min(RISK_LOSS_MAX, Math.max(RISK_LOSS_MIN, Math.round(n * 10) / 10)) : RISK_LOSS_DEFAULT;
+    state.risk.lossPct = val;
+    lossInput.value = val;
+    markChips();
+    saveRisk();
+    refresh();
+  };
+  seedInput.addEventListener('input', () => {
+    const digits = String(seedInput.value).replace(/[^\d]/g, '').slice(0, 12);
+    seedInput.value = digits ? fmt(digits) : '';
+  });
+  seedInput.addEventListener('change', () => {
+    const v = parseInt(String(seedInput.value).replace(/[^\d]/g, ''), 10) || 0;
+    state.risk.seed = v > 0 ? v : RISK_SEED_DEFAULT;
+    seedInput.value = fmt(state.risk.seed);
+    saveRisk();
+    refresh();
+  });
+  seedInput.addEventListener('blur', () => {
+    if (!seedInput.value) {
+      state.risk.seed = RISK_SEED_DEFAULT;
+      seedInput.value = fmt(state.risk.seed);
+      saveRisk();
+      refresh();
+    }
+  });
+  lossInput.addEventListener('change', () => setLoss(lossInput.value));
+  $$('#riskChips [data-loss]').forEach((btn) => btn.addEventListener('click', () => setLoss(btn.dataset.loss)));
+}
+
+/* ④ 큰 추세 보기 — data/bars.json(일봉을 주·월로 합친 시리즈)을 상세 시트에서 지연 로드 */
+const TREND_PERIODS = {
+  d: { label: '일봉', limit: 60, maWin: 20, maName: '20일선', unit: '거래일', phrase: '단기 흐름' },
+  w: { label: '주봉', limit: 40, maWin: 20, maName: '20주선', unit: '주', phrase: '큰 흐름' },
+  m: { label: '월봉', limit: 12, maWin: 5, maName: '5개월선', unit: '개월', phrase: '아주 큰 흐름' },
+};
+
+function loadBars() {
+  if (state.bars) return Promise.resolve(state.bars);
+  if (!state.barsLoading) {
+    state.barsLoading = fetchJSON('data/bars.json')
+      .then((d) => { state.bars = d; return d; })
+      .catch((err) => { state.barsLoading = null; throw err; });
+  }
+  return state.barsLoading;
+}
+
+function smaSeries(values, win) {
+  return values.map((_, i) => {
+    if (i < win - 1) return null;
+    let sum = 0;
+    for (let j = i - win + 1; j <= i; j += 1) sum += values[j];
+    return sum / win;
+  });
+}
+
+function trendStats(rows, period) {
+  const cfg = TREND_PERIODS[period] || TREND_PERIODS.d;
+  const closes = rows.map((r) => Number(r[4]));
+  const first = closes[0];
+  const last = closes[closes.length - 1];
+  const changePct = first ? (last / first - 1) * 100 : 0;
+  const highs = rows.map((r) => Number(r[2]));
+  const lows = rows.map((r) => Number(r[3]));
+  const ma = smaSeries(closes, cfg.maWin);
+  const maLast = ma[ma.length - 1];
+  const hasMa = maLast !== null && maLast !== undefined;
+  return {
+    cfg, first, last, changePct,
+    high: Math.max(...highs), low: Math.min(...lows),
+    ma, maLast, hasMa, above: hasMa ? last >= maLast : null,
+    startDate: rows[0][0], endDate: rows[rows.length - 1][0], bars: rows.length,
+  };
+}
+
+function trendSvg(rows, ma) {
+  const W = 320;
+  const H = 112;
+  const P = 10;
+  const closes = rows.map((r) => Number(r[4]));
+  const vals = closes.concat(ma.filter((v) => v !== null && v !== undefined));
+  const min = Math.min(...vals);
+  const max = Math.max(...vals);
+  const span = max - min || 1;
+  const n = closes.length;
+  const x = (i) => P + (n <= 1 ? 0 : (i / (n - 1)) * (W - P * 2));
+  const y = (v) => H - P - ((v - min) / span) * (H - P * 2);
+  const pts = closes.map((c, i) => `${x(i).toFixed(1)},${y(c).toFixed(1)}`).join(' ');
+  const baseY = (H - P).toFixed(1);
+  const area = `${x(0).toFixed(1)},${baseY} ${pts} ${x(n - 1).toFixed(1)},${baseY}`;
+  const maPts = ma.map((v, i) => (v === null || v === undefined ? null
+    : `${x(i).toFixed(1)},${y(v).toFixed(1)}`)).filter(Boolean).join(' ');
+  return `<svg class="trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(rows[0][0])}부터 ${escapeHtml(rows[n - 1][0])}까지 종가 흐름">
+      <polygon class="area" points="${area}"></polygon>
+      ${maPts ? `<polyline class="ma" points="${maPts}"></polyline>` : ''}
+      <polyline class="line" points="${pts}"></polyline>
+      <circle class="dot" cx="${x(n - 1).toFixed(1)}" cy="${y(closes[n - 1]).toFixed(1)}" r="3"></circle>
+    </svg>`;
+}
+
+function trendChartHTML(series, period, error) {
+  const cfg = TREND_PERIODS[period] || TREND_PERIODS.d;
+  if (error) return `<p class="trend-empty">차트 데이터를 불러오지 못했어요. 새로고침 후 다시 시도해 주세요.</p>`;
+  const all = Array.isArray(series?.[period]) ? series[period] : [];
+  if (all.length < 2) return `<p class="trend-empty">${cfg.label} 데이터가 아직 부족해요.</p>`;
+  const rows = all.slice(-cfg.limit);
+  const t = trendStats(rows, period);
+  const up = t.changePct >= 0;
+  const cls = up ? 'up' : 'down';
+  const chg = `${t.changePct > 0 ? '+' : ''}${t.changePct.toFixed(1)}%`;
+  const line = t.hasMa
+    ? `최근 ${t.bars}${t.cfg.unit} 동안 ${chg} ${up ? '올랐어요' : '내렸어요'}. ${t.cfg.maName}(${fmt(t.maLast)}원) ${t.above ? `위에 있어 ${t.cfg.phrase}은 위쪽이에요.` : `아래에 있어 ${t.cfg.phrase}은 아직 약해요.`}`
+    : `최근 ${t.bars}${t.cfg.unit} 동안 ${chg} ${up ? '올랐어요' : '내렸어요'}.`;
+  return `
+    <div class="trend-chart-body ${cls}">
+      ${trendSvg(rows, t.ma)}
+      <div class="trend-axis"><span>${escapeHtml(t.startDate)}</span><span>${escapeHtml(t.endDate)}</span></div>
+      <div class="trend-stats">
+        <div><span>기간 수익률</span><b class="chg ${cls}">${chg}</b></div>
+        <div><span>기간 최고</span><b>${fmt(t.high)}원</b></div>
+        <div><span>기간 최저</span><b>${fmt(t.low)}원</b></div>
+        <div><span>${t.cfg.maName}</span><b>${t.hasMa ? (t.above ? '위' : '아래') : '-'}</b></div>
+      </div>
+      <p class="trend-line">${escapeHtml(line)}</p>
+      <p class="trend-note">${t.cfg.label} ${t.bars}${t.cfg.unit}(${escapeHtml(t.startDate)} ~ ${escapeHtml(t.endDate)}) · 실선=종가, 점선=이동평균 · 점수 미반영</p>
+    </div>`;
+}
+
+function trendSection(stock) {
+  const series = state.bars?.series?.[stock.code];
+  const inner = series ? trendChartHTML(series, state.sheetPeriod, false) : '<p class="trend-loading">차트 불러오는 중…</p>';
+  return `
+    <div class="sheet-section trend-section">
+      <h3>큰 추세 보기 <em class="obs-tag">주봉·월봉은 일봉을 합쳐 계산</em></h3>
+      <div class="segmented period-toggle" id="periodToggle" role="tablist" aria-label="차트 기간">
+        ${['d', 'w', 'm'].map((p) => `<button type="button" data-period="${p}" class="${state.sheetPeriod === p ? 'active' : ''}" role="tab" aria-selected="${state.sheetPeriod === p}">${TREND_PERIODS[p].label}</button>`).join('')}
+      </div>
+      <div id="trendChart" class="trend-chart">${inner}</div>
+    </div>`;
+}
+
+function renderTrend(stock) {
+  const box = $('#trendChart');
+  if (!box) return;
+  const draw = (err = false) => {
+    if (state.sheetCode !== stock.code) return;
+    const el = $('#trendChart');
+    if (!el) return;
+    const series = state.bars?.series?.[stock.code];
+    if (err) el.innerHTML = trendChartHTML(null, state.sheetPeriod, true);
+    else if (!series) el.innerHTML = trendChartHTML(null, state.sheetPeriod, false);
+    else el.innerHTML = trendChartHTML(series, state.sheetPeriod, false);
+  };
+  if (state.bars) { draw(); return; }
+  box.innerHTML = '<p class="trend-loading">차트 불러오는 중…</p>';
+  loadBars().then(() => draw()).catch(() => draw(true));
+}
+
+function bindTrend(stock) {
+  $$('#periodToggle [data-period]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.sheetPeriod = btn.dataset.period;
+      $$('#periodToggle [data-period]').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      renderTrend(stock);
+    });
+  });
+  renderTrend(stock);
+}
+
 /* ---------------------------------------- 공시·수급 (engine/analyze.py)
  * disclosure_risk: 'strong'(악재, 픽 제외) | 'caution'(주의) | null
  * disclosure_alerts: [{date, title, level, label}] 최근 14일
@@ -252,11 +561,37 @@ const state = {
   holdings: [],
   records: [],
   backtest: null,
+  bars: null,            // data/bars.json — {series: {code: {d, w, m}}} (상세 시트 열 때 지연 로드)
+  barsLoading: null,
+  sheetPeriod: 'd',      // 상세 시트 차트 기간: 'd' 일 | 'w' 주 | 'm' 월
+  risk: { seed: 1000000, lossPct: 1.5 },
   prefs: { budget: 1000000, feeMode: 'benefit', budgetByCode: {} },
   tab: 'picks',
   editingCode: null,
   sheetCode: null,
 };
+
+/* 허용 손실 계산기 입력 — 기본 예시값(시드 100만원 · 1회 1.5% 손실)으로 시작해 기기에만 저장한다 */
+const RISK_SEED_DEFAULT = 1000000;
+const RISK_LOSS_DEFAULT = 1.5;
+const RISK_LOSS_MIN = 0.5;
+const RISK_LOSS_MAX = 5;
+const RISK_WEIGHT_CAP_PCT = 15;
+function loadRisk() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS.risk) || 'null');
+    if (raw && typeof raw === 'object') {
+      const seed = Math.round(Number(raw.seed));
+      let lossPct = Number(raw.lossPct);
+      if (!Number.isFinite(lossPct)) lossPct = RISK_LOSS_DEFAULT;
+      lossPct = Math.min(RISK_LOSS_MAX, Math.max(RISK_LOSS_MIN, Math.round(lossPct * 10) / 10));
+      state.risk = { seed: seed > 0 ? seed : RISK_SEED_DEFAULT, lossPct };
+    }
+  } catch (e) { /* 저장값이 깨져도 기본값으로 시작 */ }
+}
+function saveRisk() {
+  try { localStorage.setItem(LS.risk, JSON.stringify(state.risk)); } catch (e) { /* 저장 실패 무시 */ }
+}
 
 function loadPrefs() {
   try {
@@ -360,6 +695,7 @@ async function fetchJSON(path) {
 /* ------------------------------------------------------------------ 부팅 */
 async function boot() {
   loadPrefs();
+  loadRisk();
   state.records = loadRecords();
   bindStaticEvents();
   renderAdapterCode();
@@ -1019,7 +1355,12 @@ function renderDataNotes() {
     `코스피·코스닥 지수가 각각 5일선 아래면 그 시장 종목은 매수 조건을 채워도 🟡 관망으로 내려 “신규 매수 보류”로 표시합니다.`,
     '거시 방어(쉬운 시장 환경) — VIX(시장 불안 지수)·달러인덱스(달러 강도)·미 10년물(미국 금리)을 Yahoo Finance 공개 시세로 읽어 경고(탈출) 0~4단계와 회복 0~3단계, 한 줄 해석과 결론 배너를 보여줍니다. 코스피·코스닥 5일선 하회, VIX 22↑(30↑ 추가), 달러인덱스 106↑, 미 10년물 5.0%↑를 경고로, 코스피·코스닥 5일선 위와 VIX 18 미만을 회복 조건으로 셉니다.',
     '3초 판단 — 종목 카드·상세 맨 위에 verdict_badge(절대 진입 금지 / 기다리기 (관망) / 분할 매수 검토)와 쉬운 2문장 해석, 현재가·손절가·목표가·권장 비중 4칸, 손익비(1원 잃을 자리에서 몇 원 벌 수 있는지)를 보여줍니다. 권장 비중은 하루 변동 폭(ATR)만큼을 전체 돈의 1% 손실로 잡는 1% 리스크 룰이며 한 종목 최대 15%로 제한합니다.',
-    '4가지 눈(추세·타이밍·수급·거래량·리스크·공시) 스코어카드와 함정 체크 3줄(가짜 돌파·윗꼬리, 하락 재이탈, 과열·손익비)은 기존 총점 산식은 그대로 두고 같은 재료를 초보자용으로 나눠 보여주는 참고 지표입니다. 내 종목에서 평단가 아래(손실 중)이면서 경고·약세 상태인 종목에는 물타기 금지 안내를 띄웁니다.',
+    '4가지 눈(추세·타이밍·수급·거래량·리스크·공시) 스코어카드와 함정 체크 3줄(가짜 돌파·윗꼬리, 하락 재이탈, 과열·손익비)은 기존 총점 산식은 그대로 두고 같은 재료를 초보자용으로 나눠 보여주는 참고 지표입니다. 내 종목에서 평균단가 아래(손실 중)이면서 경고·약세 상태인 종목에는 물타기 금지 안내를 띄웁니다.',
+    '찬성 vs 반대 한 줄 토론은 기존 실측 지표(이동평균·RSI·눌림·거래량·외인·기관 수급·공시·손익비·지수 5일선·관찰 배지)만으로 오를 이유와 조심할 이유를 1~2줄씩 정리한 참고 카드예요. 결론은 3초 판단과 같은 규칙으로 만들어 모순되지 않게 하고, 절대 진입 금지 종목은 결론·성향별 안내 모두 신규 진입 보류로 표시해요.',
+    '성향별 진입 3줄 — 공격형(돌파·추세 확인 시 대응) · 중립형(눌림목·분할 진입) · 보수형(지지·고가 안착 확인 후 소액). 절대 진입 금지·거래정지·강한 악재 공시 종목은 세 성향 모두 신규 진입 보류 안내로 통일해요.',
+    '허용 손실 기준 매수 주수 계산기 — 1회 허용 손실액 = 시드 × 허용 손실%, 권장 수량 = 허용 손실액 ÷ 1주당 손실폭(진입가 − 손절가)이고, 한 종목 권장 비중 15% 상한 수량을 나란히 보여줘요. 15%를 넘으면 경고를 띄우고, 절대 진입 금지·0주 종목은 수량 대신 사유를 안내해요. 입력한 시드·손실%는 이 폰(localStorage)에만 저장되고 서버·깃으로 보내지 않아요.',
+    '큰 추세 보기(일·주·월봉) — 이미 받아 둔 일봉 히스토리를 추가 조회 없이 주(월요일 시작)·월(달력 월) 단위로 합쳐 보여줘요(시가=첫 거래일, 고가=최고, 저가=최저, 종가=마지막 거래일, 거래량=합계). 점수·신호등에는 반영하지 않아요.',
+    '외국인 보유율 20일 추이 — 네이버 금융 투자자별 매매동향의 외국인 보유율(지분율)을 20거래일 전과 비교해 보여줘요. 조회에 실패하거나 값이 없으면 화면에서 생략하고 추정치를 만들지 않아요. 점수·신호등에는 반영하지 않아요.',
     `최근 14일 공시에서 유상증자·전환사채(CB)·BW·주식담보·불성실공시·투자경고·중대재해·사망·공사중지·영업정지 같은 악재가 잡히면 -15점을 깎고 오늘의 픽에서 빼요. 합병·분할·투자주의 등은 -5점 경고만 붙입니다. 공시는 네이버 금융 공시 목록(KOSCOM 경유 DART/KIND)을 쓰고, 조회에 실패하면 감점 없이 넘어갑니다.`,
     `최근 5거래일 외국인·기관 순매수 일수를 보고, 3일 이상 동반 순매수면 +8점, 2일이면 +6점, 한쪽만 4일 이상이면 +5점을 더합니다(100점 상한). 출처는 네이버 금융 투자자별 매매동향이에요.`,
     `내 종목의 🛡️ +3% 본전손절 배지는 정규장 종가를 평단가와 비교해 표시합니다. 장중 실시간 +3% 도달 알림은 장중 감시가 따로 보냅니다.`,
@@ -1122,6 +1463,52 @@ function planCellsHTML(stock, plan) {
 }
 
 /* ---------------------------------------- 수급 · 공시 상세 (시트) */
+/* 외인 보유율 20일 추이 — foreign_ratio {points:[[date, pct]], latest_pct, oldest_pct, change_pp}
+ * 값이 없으면(조회 실패·데이터 없음) 아무것도 그리지 않고 생략한다. */
+function foreignRatioHTML(stock) {
+  const fr = stock?.foreign_ratio;
+  const pts = Array.isArray(fr?.points)
+    ? fr.points.filter((p) => Array.isArray(p) && p.length === 2 && Number.isFinite(Number(p[1])))
+    : [];
+  if (!fr || pts.length < 2) return '';
+  const latest = Number(fr.latest_pct ?? pts[pts.length - 1][1]);
+  const oldest = Number(fr.oldest_pct ?? pts[0][1]);
+  const change = Number.isFinite(Number(fr.change_pp)) ? Number(fr.change_pp) : Math.round((latest - oldest) * 100) / 100;
+  const cls = change > 0 ? 'up' : change < 0 ? 'down' : 'flat';
+  const sign = change > 0 ? '+' : '';
+  const vals = pts.map((p) => Number(p[1]));
+  const min = Math.min(...vals);
+  const max = Math.max(...vals);
+  const span = max - min || 1;
+  const W = 320;
+  const H = 40;
+  const P = 4;
+  const n = vals.length;
+  const x = (i) => P + (i / (n - 1)) * (W - P * 2);
+  const y = (v) => H - P - ((v - min) / span) * (H - P * 2);
+  const line = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const area = `${x(0).toFixed(1)},${(H - P).toFixed(1)} ${line} ${x(n - 1).toFixed(1)},${(H - P).toFixed(1)}`;
+  const trendWord = change > 0
+    ? '늘었어요 — 외국인이 조금씩 더 담고 있어요.'
+    : change < 0
+      ? '줄었어요 — 외국인 보유 비중이 조금씩 빠지고 있어요.'
+      : '그대로예요 — 최근 기간 동안 변화가 없어요.';
+  return `
+    <div class="fr-block ${cls}">
+      <div class="fr-top">
+        <span>외국인 보유율 ${n}일 추이</span>
+        <b>${latest.toFixed(2)}%</b>
+      </div>
+      <svg class="fr-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="외국인 보유율 ${n}거래일 추이">
+        <polygon class="area" points="${area}"></polygon>
+        <polyline class="line" points="${line}"></polyline>
+      </svg>
+      <div class="fr-scale"><span>${escapeHtml(String(pts[0][0]).slice(5))} ${oldest.toFixed(2)}%</span><span>${escapeHtml(String(pts[n - 1][0]).slice(5))} ${latest.toFixed(2)}%</span></div>
+      <p class="fr-line">${n}거래일 전 ${oldest.toFixed(2)}% → 지금 ${latest.toFixed(2)}% <b class="chg ${cls}">${sign}${change.toFixed(2)}%p</b></p>
+      <p class="fr-note">외국인이 가진 주식 비율이 ${Math.abs(change).toFixed(2)}%p ${escapeHtml(trendWord)}</p>
+    </div>`;
+}
+
 function flowSection(stock) {
   const sup = stock.supply_info;
   const alerts = Array.isArray(stock.disclosure_alerts) ? stock.disclosure_alerts : [];
@@ -1148,6 +1535,7 @@ function flowSection(stock) {
     <div class="sheet-section">
       <h3>수급 · 공시</h3>
       ${flowCells}
+      ${foreignRatioHTML(stock)}
       ${news}
       <p class="warn-line">종합 ${stock.score}점 = 기술 ${base}점${adj.supply ? ` + 수급 ${adj.supply}` : ''}${adj.disclosure ? ` − 공시 ${Math.abs(adj.disclosure)}` : ''}${total === 0 ? ' (가산·감점 없음)' : ''}</p>
     </div>`;
@@ -1229,11 +1617,15 @@ function openSheet(code) {
       ${stock.atr_pct ? `<span class="metric">ATR14 <b>${stock.atr_pct}%</b></span>` : ''}
     </div>
 
+    ${debateSection(stock)}
+
     ${scorecardSection(stock)}
     ${trapSection(stock)}
+    ${stylePlansSection(stock)}
 
     ${flowSection(stock)}
     ${obsSection(stock)}
+    ${trendSection(stock)}
     ${heldNote}
 
     <div class="sheet-section">
@@ -1248,6 +1640,8 @@ function openSheet(code) {
         ${marketAllows(stock.market) ? '' : `<b>지금은 ${escapeHtml(stock.market)} 지수가 5일선 아래라 신규 매수 보류 상태예요.</b>`}
       </p>
     </div>
+
+    ${lossCalcSection(stock)}
 
     <div class="sheet-section">
       <h3>주문 계산 (투자 예산 기준)</h3>
@@ -1285,6 +1679,8 @@ function openSheet(code) {
     </div>`;
 
   bindSheetBase(stock);
+  bindTrend(stock);
+  bindRiskCalc(stock);
 
   const budgetInput = $('#budgetInput');
   const refreshCalc = () => {

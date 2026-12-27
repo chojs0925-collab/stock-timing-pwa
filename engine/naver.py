@@ -23,12 +23,14 @@ LIST_URL = "https://m.stock.naver.com/api/stocks/marketValue/{market}?page={page
 # 공시 목록(KOSCOM 경유 DART/KIND) · 투자자별 매매동향(외국인·기관 순매수)
 DISCLOSURE_URL = "https://m.stock.naver.com/api/stock/{code}/disclosure"
 INTEGRATION_URL = "https://m.stock.naver.com/api/stock/{code}/integration"
+# 일별 투자자별 매매동향(외국인 보유율 foreignerHoldRatio 포함) — pageSize 로 최근 N거래일을 받는다.
+TREND_URL = "https://m.stock.naver.com/api/stock/{code}/trend?pageSize={size}"
 
 _ITEM_RE = re.compile(r'<item data="([^"]+)"')
 _NAME_RE = re.compile(r'name="([^"]*)"')
 
 
-def _get(url: str, timeout: int = 20) -> bytes:
+def _get(url: str, timeout: int = 20, retries: int = 3) -> bytes:
     req = urllib.request.Request(
         url,
         headers={
@@ -38,7 +40,7 @@ def _get(url: str, timeout: int = 20) -> bytes:
         },
     )
     last_err = None
-    for attempt in range(3):
+    for attempt in range(max(1, retries)):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
@@ -154,6 +156,18 @@ def fetch_deal_trend(code: str) -> list[dict]:
     data = fetch_json(INTEGRATION_URL.format(code=code))
     rows = data.get("dealTrendInfos") if isinstance(data, dict) else None
     return rows if isinstance(rows, list) else []
+
+
+def fetch_trend(code: str, page_size: int = 20, timeout: int = 8) -> list[dict]:
+    """일별 투자자별 매매동향 최근 page_size거래일(최신순).
+
+    dealTrendInfos 와 같은 필드에 외국인 보유율(foreignerHoldRatio, 예 '45.55%')이 함께 온다.
+    외인 보유율 20일 추이 표시에만 쓰는 부가 조회라 짧은 타임아웃·재시도 1회로 빠르게 실패한다
+    (실패하면 호출부가 캐시·직전 값으로 안전 폴백).
+    """
+    url = TREND_URL.format(code=code, size=max(1, int(page_size)))
+    data = json.loads(_get(url, timeout=timeout, retries=1).decode("utf-8"))
+    return data if isinstance(data, list) else []
 
 
 def now_kst() -> datetime:

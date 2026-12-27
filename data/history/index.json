@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T07:53:57+09:00",
+ "generated_at": "2026-12-27T20:36:16+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -2463,6 +2463,23 @@
      "advisory_only": false
     },
     {
+     "code": "192820",
+     "name": "코스맥스",
+     "market": "KOSPI",
+     "close": 343500,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 91,
+     "entry": 343500,
+     "target": 392000,
+     "stop": 319000,
+     "target_pct": 14.12,
+     "stop_pct": -7.13,
+     "atr_pct": 5.17,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
      "code": "005380",
      "name": "현대차",
      "market": "KOSPI",
@@ -2493,23 +2510,6 @@
      "target_pct": 14.06,
      "stop_pct": -7.07,
      "atr_pct": 6.11,
-     "market_blocked": false,
-     "advisory_only": false
-    },
-    {
-     "code": "192820",
-     "name": "코스맥스",
-     "market": "KOSPI",
-     "close": 343500,
-     "signal": "BUY",
-     "signal_label": "🟢 매수",
-     "score": 86,
-     "entry": 343500,
-     "target": 392000,
-     "stop": 319000,
-     "target_pct": 14.12,
-     "stop_pct": -7.13,
-     "atr_pct": 5.17,
      "market_blocked": false,
      "advisory_only": false
     }

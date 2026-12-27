@@ -3,7 +3,9 @@
 
 - 412x915 모바일 뷰포트 렌더링, 콘솔 에러 수집
 - 탭 전환, 픽 카드 → 주문 계산 시트, 예산/수수료 토글 계산, 내 종목 추가·수정·삭제·저장 유지
-- 스크린샷: preview.png, preview-holdings.png, preview-sheet.png, preview-rules.png
+- 판정단 도우미 4종: 찬성 vs 반대 토론 · 성향별 진입 3줄 · 허용 손실 계산기 · 외인 보유율 20일 · 일/주/월봉 차트
+- 스크린샷: preview.png, preview-holdings.png, preview-sheet.png, preview-rules.png,
+  preview-v3-detail.png, preview-v3-debate.png, preview-v3-calc.png, preview-v3-trend.png, preview-v3-blocked.png (390px)
 
 실행(로컬 8765 서버가 떠 있는 상태):
     python3 engine/verify_ui.py
@@ -211,6 +213,8 @@ def main() -> int:
         gl_txt = gl.inner_text()
         missing_terms = [t for t in ("5일선", "손익비", "물타기", "VIX", "RSI", "ATR") if t not in gl_txt]
         check(not missing_terms, "용어 사전 6개 항목(5일선·손익비·물타기·VIX·RSI·ATR)", ", ".join(missing_terms) or "6개 모두")
+        missing_new = [t for t in ("주봉·월봉", "외국인 보유율", "허용 손실") if t not in gl_txt]
+        check(not missing_new, "용어 사전 추가 3항목(주봉·월봉·외국인 보유율·허용 손실)", ", ".join(missing_new) or "3개 모두")
         gl.locator("summary").click()
         page.wait_for_timeout(100)
 
@@ -419,9 +423,222 @@ def main() -> int:
         benefit_active = page.locator('#feeToggle [data-fee="benefit"]').get_attribute("class")
         check("active" in (benefit_active or ""), "수수료 기본값 = 평생혜택 비대면", benefit_active)
 
+        # ---------- 판정단 도우미 ① 찬성 vs 반대 토론 · ③ 성향별 진입 3줄 ----------
+        deb = stock.get("debate") or {}
+        check(page.locator("#sheet .debate-section").count() == 1, "상세 시트 찬성 vs 반대 토론 카드", "1개")
+        check(page.locator("#sheet .debate-section .debate-bull").inner_text() == deb.get("bull", "")
+              and page.locator("#sheet .debate-section .debate-bear").inner_text() == deb.get("bear", ""),
+              "토론 찬성·반대 문구 = 데이터", f"찬성: {deb.get('bull', '')[:28]}…")
+        deb_sum = page.locator("#sheet .debate-section .debate-summary").inner_text()
+        check(deb_sum == deb.get("summary", "") and deb_sum.startswith(f"결론: {stock['verdict_badge']}"),
+              "토론 결론 = verdict 와 일치", deb_sum)
+        deb_tags = page.locator("#sheet .debate-section .debate-tag").all_inner_texts()
+        check(len(deb_tags) == 2 and "찬성" in deb_tags[0] and "반대" in deb_tags[1],
+              "토론 찬성·반대 라벨", " / ".join(deb_tags))
+
+        sp = stock.get("style_plans") or []
+        sp_items = page.locator("#sheet .style-section .style-list li")
+        check(sp_items.count() == 3, "성향별 진입 3줄 개수", f"{sp_items.count()}줄")
+        sp_labels = page.locator("#sheet .style-section .style-head b").all_inner_texts()
+        check(sp_labels == ["공격형", "중립형", "보수형"], "성향별 라벨(공격·중립·보수)", " / ".join(sp_labels))
+        sp_lines = page.locator("#sheet .style-section .style-list li p").all_inner_texts()
+        check(sp_lines == [x.get("line") for x in sp], "성향별 한 줄 = 데이터")
+        if stock["verdict_key"] == "buy_split":
+            check("고점" in sp[0]["line"] and "절반" in sp[1]["line"] and "소액" in sp[2]["line"],
+                  "성향별 내용 — 공격(돌파)·중립(분할)·보수(소액)", " / ".join(sp_labels))
+        else:
+            check(all("신규 진입 보류" in x.get("line", "") for x in sp), "성향별 3줄 — 절대 진입 금지면 모두 보류")
+
+        # ---------- ④ 외인 보유율 20일 추이 ----------
+        fr = stock.get("foreign_ratio") or {}
+        fr_box = page.locator("#sheet .fr-block")
+        check(fr_box.count() == 1, "외인 보유율 20일 추이 블록", f"points {len(fr.get('points') or [])}개")
+        if fr:
+            fr_txt = fr_box.inner_text()
+            check(f"{fr['latest_pct']:.2f}%" in fr_txt and f"{fr['change_pp']:+.2f}%p" in fr_txt,
+                  "외인 보유율 최신·증감(%p) 표시",
+                  f"{fr['oldest_pct']:.2f}% → {fr['latest_pct']:.2f}% ({fr['change_pp']:+.2f}%p)")
+            check("20일 추이" in fr_txt and "20거래일 전" in fr_txt, "외인 보유율 20일 추이 문구",
+                  [l for l in fr_txt.splitlines() if "거래일 전" in l][:1])
+            check(len(fr.get("points") or []) == 20 and fr_box.locator("svg.fr-svg polyline").count() == 1,
+                  "외인 보유율 20개 점 그래프", f"{len(fr.get('points') or [])}개")
+        # 값이 없으면 억지로 표시하지 않는다
+        no_fr = page.evaluate(
+            "(code) => { const s = Object.assign({}, state.stockMap.get(code), {foreign_ratio: null});"
+            " return flowSection(s).includes('fr-block'); }", stock["code"]
+        )
+        check(no_fr is False, "외인 보유율 데이터 없으면 블록 생략", "foreign_ratio=null → fr-block 없음")
+        fr_n = sum(1 for s in data["stocks"] if s.get("foreign_ratio"))
+        check(fr_n == len(data["stocks"]) and data["summary"].get("foreign_ratio_ok") == fr_n,
+              "전 종목 외인 보유율 확보", f"{fr_n}/{len(data['stocks'])}종목")
+
+        # ---------- ④ 큰 추세 보기: 일·주·월봉 + data/bars.json 집계 검증 ----------
+        bars_path = os.path.join(ROOT, "data", "bars.json")
+        bars_data = json.load(open(bars_path, encoding="utf-8")) if os.path.exists(bars_path) else {}
+        check(bool(bars_data.get("series")), "data/bars.json 존재·종목 시리즈", f"{bars_data.get('count', 0)}종목")
+        bidx = (bars_data.get("series") or {}).get(stock["code"]) or {}
+        check(all(len(bidx.get(k) or []) >= 2 for k in ("d", "w", "m")), "bars.json 일·주·월 봉 포함",
+              f"일 {len(bidx.get('d', []))} · 주 {len(bidx.get('w', []))} · 월 {len(bidx.get('m', []))}")
+
+        def _iso_week(s):
+            from datetime import date as _d
+            y, m, dd = (int(x) for x in s.split("-"))
+            iso = _d(y, m, dd).isocalendar()
+            return f"{iso[0]}-W{iso[1]:02d}"
+
+        def _bucket_agg(rows_in, key_fn):
+            out = {}
+            for row in rows_in or []:
+                k = key_fn(row[0])
+                if k not in out:
+                    out[k] = [row[0], row[1], row[2], row[3], row[4], row[5]]
+                else:
+                    g = out[k]
+                    g[0] = row[0]
+                    g[2] = max(g[2], row[2])
+                    g[3] = min(g[3], row[3])
+                    g[4] = row[4]
+                    g[5] += row[5]
+            return [list(v) for v in out.values()]
+
+        check(_bucket_agg(bidx.get("d"), _iso_week) == (bidx.get("w") or []), "주봉 집계 = 일봉 ISO 주 재계산",
+              f"주봉 {len(bidx.get('w') or [])}개 일치")
+        check(_bucket_agg(bidx.get("d"), lambda d: d[:7]) == (bidx.get("m") or []), "월봉 집계 = 일봉 달력 월 재계산",
+              f"월봉 {len(bidx.get('m') or [])}개 일치")
+
+        page.wait_for_selector("#trendChart .trend-svg", timeout=10000)
+        period_btns = page.locator("#periodToggle [data-period]")
+        check(period_btns.count() == 3 and period_btns.all_inner_texts() == ["일봉", "주봉", "월봉"],
+              "일·주·월봉 전환 버튼", " / ".join(period_btns.all_inner_texts()))
+        check("active" in (page.locator("#periodToggle [data-period='d']").get_attribute("class") or ""),
+              "차트 기본값 = 일봉", "data-period=d active")
+        d_rows = (bidx.get("d") or [])[-60:]
+        d_chg = (d_rows[-1][4] / d_rows[0][4] - 1) * 100
+        d_txt = page.locator("#trendChart").inner_text()
+        check(f"{d_chg:+.1f}%" in d_txt and f"최근 {len(d_rows)}거래일" in d_txt, "일봉 차트 기간 수익률",
+              f"{len(d_rows)}거래일 {d_chg:+.1f}%")
+        check("20일선" in d_txt and page.locator("#trendChart .trend-svg .line").count() == 1
+              and page.locator("#trendChart .trend-svg .ma").count() == 1, "일봉 차트 종가선·20일선", "line + ma")
+        check(page.locator("#trendChart .trend-stats > div").count() == 4, "차트 요약 4칸(수익률·최고·최저·이동평균)")
+
+        page.locator("#periodToggle [data-period='w']").click()
+        page.wait_for_timeout(150)
+        w_rows = (bidx.get("w") or [])[-40:]
+        w_chg = (w_rows[-1][4] / w_rows[0][4] - 1) * 100
+        w_txt = page.locator("#trendChart").inner_text()
+        check(f"{w_chg:+.1f}%" in w_txt and f"최근 {len(w_rows)}주" in w_txt and "주봉" in w_txt,
+              "주봉 전환 — 주봉 수익률·기간", f"{len(w_rows)}주 {w_chg:+.1f}%")
+        check("20주선" in page.locator("#trendChart .trend-stats").inner_text(), "주봉 20주선 요약",
+              page.locator("#trendChart .trend-stats").inner_text().replace("\n", " "))
+        page.locator("#periodToggle [data-period='m']").click()
+        page.wait_for_timeout(150)
+        m_rows = (bidx.get("m") or [])[-12:]
+        m_chg = (m_rows[-1][4] / m_rows[0][4] - 1) * 100
+        m_txt = page.locator("#trendChart").inner_text()
+        check(f"{m_chg:+.1f}%" in m_txt and f"최근 {len(m_rows)}개월" in m_txt and "월봉" in m_txt,
+              "월봉 전환 — 월봉 수익률·기간", f"{len(m_rows)}개월 {m_chg:+.1f}%")
+        check("5개월선" in page.locator("#trendChart .trend-stats").inner_text(), "월봉 5개월선 요약",
+              page.locator("#trendChart .trend-stats").inner_text().replace("\n", " "))
+        page.locator("#periodToggle [data-period='d']").click()
+        page.wait_for_timeout(120)
+
+        # ---------- ② 허용 손실 기준 매수 주수 계산기 ----------
+        def _risk_plan(entry, stop, seed_v, loss_pct):
+            per_s = max(1, int(entry) - int(stop))
+            allow_v = round(seed_v * loss_pct / 100)
+            qty_loss_v = allow_v // per_s
+            cap_amt_v = int(seed_v * 15 / 100)
+            qty_cap_v = cap_amt_v // int(entry) if entry else 0
+            qty_v = min(qty_loss_v, qty_cap_v)
+            return per_s, allow_v, qty_loss_v, cap_amt_v, qty_cap_v, qty_v, qty_v * per_s
+
+        def _check_risk_ui(tag, st, seed_v, loss_pct):
+            per_s, allow_v, ql, cap_a, qc, q, ml = _risk_plan(st["entry"], st["stop"], seed_v, loss_pct)
+            txt = page.locator("#riskResult").inner_text()
+            if q < 1:
+                check(page.locator("#riskResult .risk-zero").count() == 1 and "권장 수량 0주" in txt,
+                      f"{tag} — 0주 사유 안내", f"허용 {allow_v:,}원 · 1주당 {per_s:,}원 · 15% 상한 수량 {qc}주")
+                return "zero"
+            capped = ql > qc
+            check(f"{allow_v:,}원" in txt and f"{per_s:,}원" in txt and f"{ql}주" in txt and f"{qc}주" in txt
+                  and f"최종 권장 {q}주" in txt and f"-{ml:,}원" in txt,
+                  f"{tag} — 허용 손실액·손실폭·권장 수량·15% 상한 수량·최대 손실",
+                  f"허용 {allow_v:,}원 ÷ 1주당 {per_s:,}원 = 손실기준 {ql}주 · 15% 상한 {qc}주 · 최종 {q}주 · 최대 -{ml:,}원")
+            if capped:
+                cap_txt = page.locator("#riskResult .risk-note.cap").inner_text()
+                check(page.locator("#riskResult .risk-note.cap").count() == 1
+                      and "15% 상한" in cap_txt and f"최대 {qc}주" in cap_txt,
+                      f"{tag} — 15% 상한 초과 경고", cap_txt[:70])
+                return "cap"
+            check(page.locator("#riskResult .risk-note.ok").count() == 1,
+                  f"{tag} — 15% 상한 이내 안내", f"손실 기준 {ql}주 ≤ 상한 {qc}주")
+            return "ok"
+
+        check(page.locator("#riskSeed").input_value() == "1,000,000" and page.locator("#riskLoss").input_value() == "1.5",
+              "계산기 기본 예시값(시드 100만·1.5%)",
+              f"{page.locator('#riskSeed').input_value()}원 / {page.locator('#riskLoss').input_value()}%")
+        res0 = _check_risk_ui(f"계산기 기본(100만·1.5% · {stock['name']})", stock, 1_000_000, 1.5)
+        # 시드 1000만원 — 비싼 종목도 15% 상한 안에서 수량이 계산되는지
+        page.locator("#riskSeed").fill("10000000")
+        page.locator("#riskSeed").dispatch_event("change")
+        page.wait_for_timeout(120)
+        res1 = _check_risk_ui(f"계산기 시드 1000만·1.5% · {stock['name']}", stock, 10_000_000, 1.5)
+        page.locator('#riskChips [data-loss="0.5"]').click()
+        page.wait_for_timeout(120)
+        res2 = _check_risk_ui(f"계산기 시드 1000만·0.5% · {stock['name']}", stock, 10_000_000, 0.5)
+        risk_ls = page.evaluate("JSON.parse(localStorage.getItem('gj.risk.v1')||'null')")
+        check(risk_ls == {"seed": 10000000, "lossPct": 0.5}, "계산기 입력 localStorage 저장", str(risk_ls))
+        # 시드가 작으면 0주 — 사유 안내
+        page.locator("#riskSeed").fill("100000")
+        page.locator("#riskSeed").dispatch_event("change")
+        page.locator('#riskChips [data-loss="1.5"]').click()
+        page.wait_for_timeout(120)
+        res3 = _check_risk_ui(f"계산기 시드 10만·1.5% · {stock['name']}", stock, 100_000, 1.5)
+        check(res3 == "zero", "계산기 0주 케이스 확인", f"{stock['name']} 시드 10만·1.5% → 0주")
+        z_txt = page.locator("#riskResult").inner_text()
+        check("못 사요" in z_txt or "감당하지 못하고" in z_txt, "계산기 0주 사유 문구", z_txt.replace("\n", " ")[:80])
+        risk_ls2 = page.evaluate("JSON.parse(localStorage.getItem('gj.risk.v1')||'null')")
+        check(risk_ls2 == {"seed": 100000, "lossPct": 1.5}, "시드 변경 저장", str(risk_ls2))
+        # 기본값으로 복원
+        page.locator("#riskSeed").fill("1000000")
+        page.locator("#riskSeed").dispatch_event("change")
+        page.wait_for_timeout(120)
+        check(page.locator("#riskSeed").input_value() == "1,000,000" and page.locator("#riskLoss").input_value() == "1.5",
+              "계산기 기본값 복원", "1,000,000원 · 1.5%")
+        check(_check_risk_ui(f"계산기 복원 후(100만·1.5% · {stock['name']})", stock, 1_000_000, 1.5) == res0,
+              "계산기 복원 후 결과 동일", f"{res0}")
+        sheet_all = page.locator("#sheet").inner_text()
+        bad_sheet = [w for w in ("NaN", "undefined", "[object Object]") if w in sheet_all]
+        check(not bad_sheet, "상세 시트 깨진 값 없음", ", ".join(bad_sheet) if bad_sheet else "NaN/undefined 없음")
+        sheet_overflow = page.evaluate("(() => { const s=document.querySelector('#sheet'); return s.scrollWidth - s.clientWidth; })()")
+        check(sheet_overflow <= 1, "상세 시트 가로 넘침 없음", f"overflow {sheet_overflow}px")
+
         page.screenshot(path=os.path.join(ROOT, "preview-sheet.png"), full_page=False)
         page.locator("#sheet .sheet-close").click()
         page.wait_for_timeout(250)
+
+        # ---------- ② 계산기: 값싼 픽 종목에서 수량 계산·15% 상한 경고·비상한 안내 ----------
+        cheap = next((s for s in data["stocks"] if s["verdict_key"] == "buy_split" and s["entry"] <= 50000), None)
+        if cheap:
+            page.locator(f'#allList .row[data-code="{cheap["code"]}"]').click()
+            page.wait_for_selector("#sheet:not(.hidden)")
+            page.wait_for_timeout(150)
+            c1 = _check_risk_ui(f"계산기 {cheap['name']} 100만·1.5%", cheap, 1_000_000, 1.5)
+            check(c1 in ("cap", "ok"), f"{cheap['name']} 기본값 — 수량 계산됨", f"결과 {c1}")
+            page.locator('#riskChips [data-loss="0.5"]').click()
+            page.wait_for_timeout(120)
+            c2 = _check_risk_ui(f"계산기 {cheap['name']} 100만·0.5%", cheap, 1_000_000, 0.5)
+            check(c2 == "ok", f"{cheap['name']} 0.5% — 15% 상한 이내 안내", "loss 0.5% ≤ 15% cap")
+            page.locator('#riskChips [data-loss="3"]').click()
+            page.wait_for_timeout(120)
+            c3 = _check_risk_ui(f"계산기 {cheap['name']} 100만·3%", cheap, 1_000_000, 3)
+            check(c3 == "cap", f"{cheap['name']} 3% — 15% 상한 초과 경고", "손실 기준 > 15% 상한")
+            risk_ls3 = page.evaluate("JSON.parse(localStorage.getItem('gj.risk.v1')||'null')")
+            check(risk_ls3 == {"seed": 1000000, "lossPct": 3}, "계산기 손실% 변경 저장", str(risk_ls3))
+            page.locator('#riskChips [data-loss="1.5"]').click()
+            page.wait_for_timeout(120)
+            page.locator("#sheet .sheet-close").click()
+            page.wait_for_timeout(250)
 
         # ---------- 탭 2: 내 종목 ----------
         page.locator('.tabbar .tab[data-tab="holdings"]').click()
@@ -574,6 +791,8 @@ def main() -> int:
         page.locator('.tabbar .tab[data-tab="holdings"]').click()
         page.wait_for_timeout(200)
         check(page.locator(".hold-card").count() == len(seed), "새로고침 후 localStorage 유지", f"{len(seed)}개")
+        risk_after = page.evaluate("JSON.parse(localStorage.getItem('gj.risk.v1')||'null')")
+        check(risk_after == {"seed": 1000000, "lossPct": 1.5}, "새로고침 후 계산기 입력 유지", str(risk_after))
 
         # ---------- 탭 3: 원칙·연동 ----------
         page.locator('.tabbar .tab[data-tab="rules"]').click()
@@ -584,6 +803,9 @@ def main() -> int:
               "3단 콤보 원칙 문구", "지수 5일선 · ATR · 본전 손절")
         check("악재 공시는 감점" in rules_text and "+8점" in rules_text, "공시·수급 필터 원칙 문구",
               "공시 -15점 · 수급 +8점")
+        check("찬성 vs 반대" in rules_text and "허용 손실 기준 매수 주수 계산기" in rules_text
+              and "외인 보유율 20일 추이" in rules_text and "일 · 주 · 월봉" in rules_text,
+              "원칙 탭 — 판정단 도우미 4가지 안내", "토론·계산기·외인 보유율·주/월봉")
         check("추천 기록" in rules_text, "추천 기록 섹션")
         rec_rows = page.locator("#recordCard .record-row").count()
         check(rec_rows >= 1, "추천 기록 저장", f"{rec_rows}일치")
@@ -641,7 +863,31 @@ def main() -> int:
             gs_sheet = page.locator("#sheet").inner_text()
             check("3초 판단" in gs_sheet and "절대 진입 금지" in gs_sheet and "중대재해" in gs_sheet,
                   "GS건설 상세 시트 3초 판단", [l for l in gs_sheet.splitlines() if "중대재해" in l][:1])
+            # 판정단 도우미 — 절대 진입 금지 모순 방지
+            gs_deb_sum = page.locator("#sheet .debate-summary").inner_text()
+            check(gs_deb_sum.startswith("결론: 절대 진입 금지") and "중대재해" in gs_deb_sum
+                  and "분할 매수 검토" not in gs_deb_sum, "GS건설 토론 결론 = 절대 진입 금지(모순 없음)", gs_deb_sum)
+            gs_deb_bear = page.locator("#sheet .debate-bear").inner_text()
+            check("중대재해" in gs_deb_bear, "GS건설 토론 반대 — 중대재해 근거", gs_deb_bear[:60])
+            gs_sp = page.locator("#sheet .style-section .style-list li p").all_inner_texts()
+            check(len(gs_sp) == 3 and all("신규 진입 보류" in t for t in gs_sp)
+                  and not any(w in t for t in gs_sp for w in ("대응해", "분할로", "절반만 사")),
+                  "GS건설 성향별 3줄 = 모두 신규 진입 보류", gs_sp[0][:60])
+            gs_risk = page.locator("#sheet .risk-blocked")
+            check(gs_risk.count() == 1 and "절대 진입 금지" in gs_risk.inner_text()
+                  and "계산하지 않아요" in gs_risk.inner_text()
+                  and page.locator("#sheet #riskResult .risk-grid").count() == 0,
+                  "GS건설 계산기 — 수량 대신 사유 안내", gs_risk.inner_text().replace("\n", " ")[:70])
+            if gs.get("foreign_ratio"):
+                gs_fr_txt = page.locator("#sheet .fr-block").inner_text()
+                check(f"{gs['foreign_ratio']['latest_pct']:.2f}%" in gs_fr_txt
+                      and f"{gs['foreign_ratio']['change_pp']:+.2f}%p" in gs_fr_txt,
+                      "GS건설 외인 보유율 표시",
+                      f"{gs['foreign_ratio']['oldest_pct']:.2f}% → {gs['foreign_ratio']['latest_pct']:.2f}%")
             page.screenshot(path=os.path.join(ROOT, "preview-v2-detail.png"), full_page=False)
+            page.locator("#sheet .risk-section").scroll_into_view_if_needed()
+            page.wait_for_timeout(150)
+            page.screenshot(path=os.path.join(ROOT, "preview-v3-blocked.png"), full_page=False)
             page.locator("#sheet .sheet-close").click()
             page.wait_for_timeout(250)
 
@@ -655,6 +901,26 @@ def main() -> int:
             sds_txt = page.locator("#sheet").inner_text()
             check("분할 매수 검토" in sds_txt and "손익비" in sds_txt, "분할 매수 검토 시트", sds["name"])
             page.screenshot(path=os.path.join(ROOT, "preview-v2-detail-buy.png"), full_page=False)
+            page.screenshot(path=os.path.join(ROOT, "preview-v3-detail.png"), full_page=False)
+            # 찬성 vs 반대 토론 + 성향별 진입 3줄 캡처
+            page.locator("#sheet .debate-section").scroll_into_view_if_needed()
+            page.wait_for_timeout(150)
+            page.screenshot(path=os.path.join(ROOT, "preview-v3-debate.png"), full_page=False)
+            # 주봉 차트 캡처
+            page.wait_for_selector("#trendChart .trend-svg", timeout=10000)
+            page.locator("#periodToggle [data-period='w']").click()
+            page.wait_for_timeout(200)
+            page.locator("#sheet .trend-section").scroll_into_view_if_needed()
+            page.wait_for_timeout(150)
+            page.screenshot(path=os.path.join(ROOT, "preview-v3-trend.png"), full_page=False)
+            page.locator("#periodToggle [data-period='d']").click()
+            page.wait_for_timeout(100)
+            # 허용 손실 계산기 캡처
+            page.locator("#sheet .risk-section").scroll_into_view_if_needed()
+            page.wait_for_timeout(150)
+            page.screenshot(path=os.path.join(ROOT, "preview-v3-calc.png"), full_page=False)
+            s_ov = page.evaluate("(() => { const s=document.querySelector('#sheet'); return s.scrollWidth - s.clientWidth; })()")
+            check(s_ov <= 1, "390px 상세 시트 가로 넘침 없음", f"overflow {s_ov}px")
             page.locator("#sheet .sheet-close").click()
             page.wait_for_timeout(250)
 

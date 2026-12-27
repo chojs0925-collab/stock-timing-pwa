@@ -123,6 +123,55 @@ eq((s["foreign_latest"], s["organ_latest"], s["latest_date"]), (1468553, 1366556
 s = supply.summarize(trend([("+1", "+1")] * 5))
 eq(s["bonus"], 8, "가산 상한 8점")
 
+# --- 외인 보유율 20일 추이 (summarize_foreign_ratio) ----------------------
+# trend 응답과 같은 모양(최신순, foreignerHoldRatio '45.55%')
+fr_rows = [
+    {"bizdate": "20261224", "foreignerHoldRatio": "45.55%"},
+    {"bizdate": "20261223", "foreignerHoldRatio": "45.56%"},
+    {"bizdate": "20261222", "foreignerHoldRatio": "45.53%"},
+    {"bizdate": "20261221", "foreignerHoldRatio": "45.59%"},
+    {"bizdate": "20261218", "foreignerHoldRatio": "45.61%"},
+    {"bizdate": "20261217", "foreignerHoldRatio": "45.61%"},
+    {"bizdate": "20261216", "foreignerHoldRatio": "45.64%"},
+    {"bizdate": "20261215", "foreignerHoldRatio": "45.66%"},
+    {"bizdate": "20261214", "foreignerHoldRatio": "45.74%"},
+    {"bizdate": "20261211", "foreignerHoldRatio": "45.86%"},
+    {"bizdate": "20261210", "foreignerHoldRatio": "45.98%"},
+    {"bizdate": "20261209", "foreignerHoldRatio": "45.97%"},
+    {"bizdate": "20261208", "foreignerHoldRatio": "45.99%"},
+    {"bizdate": "20261207", "foreignerHoldRatio": "46.00%"},
+    {"bizdate": "20261204", "foreignerHoldRatio": "46.02%"},
+    {"bizdate": "20261203", "foreignerHoldRatio": "46.06%"},
+    {"bizdate": "20261202", "foreignerHoldRatio": "46.06%"},
+    {"bizdate": "20261201", "foreignerHoldRatio": "46.04%"},
+    {"bizdate": "20261130", "foreignerHoldRatio": "46.00%"},
+    {"bizdate": "20261127", "foreignerHoldRatio": "45.91%"},
+]
+fr = supply.summarize_foreign_ratio(fr_rows)
+eq((fr["days"], fr["latest_date"], fr["latest_pct"], fr["oldest_date"], fr["oldest_pct"]),
+   (20, "2026-12-24", 45.55, "2026-11-27", 45.91), "외인 보유율 20일 요약(최신·20거래일 전)")
+eq(fr["change_pp"], -0.36, "보유율 증감(%p) = 최신 − 20일 전")
+eq((len(fr["points"]), fr["points"][0], fr["points"][-1]), (20, ["2026-11-27", 45.91], ["2026-12-24", 45.55]),
+   "points 오래된순 [날짜, 보유율]")
+eq((fr["high_pct"], fr["low_pct"]), (46.06, 45.53), "20일 최고·최저 보유율")
+eq(supply.summarize_foreign_ratio(list(reversed(fr_rows))), fr, "입력 순서가 바뀌어도 같은 결과")
+eq(supply.summarize_foreign_ratio([{"bizdate": "20261224", "foreignerHoldRatio": "45.55%"}]), None,
+   "하루치뿐이면 None(표시 생략)")
+eq(supply.summarize_foreign_ratio([{"bizdate": "20261224", "foreignerHoldRatio": "-"}, {"bizdate": "20261223", "foreignerHoldRatio": "-"}]),
+   None, "보유율 '-' 뿐이면 None")
+eq(supply.summarize_foreign_ratio([]), None, "빈 응답이면 None")
+fr_skip = supply.summarize_foreign_ratio([
+    {"bizdate": "20261224", "foreignerHoldRatio": "45.55%"},
+    {"bizdate": "20261223", "foreignerHoldRatio": "-"},
+    {"bizdate": "20261222", "foreignerHoldRatio": "45.53%"},
+    {"bizdate": "20261224", "foreignerHoldRatio": "45.55%"},
+])
+eq((fr_skip["days"], fr_skip["latest_date"], fr_skip["oldest_date"], fr_skip["change_pp"]),
+   (2, "2026-12-24", "2026-12-22", 0.02), "비는 행·중복 날짜는 건너뜀")
+fr_many = [{"bizdate": f"2026{m:02d}{d:02d}", "foreignerHoldRatio": f"{40 + i * 0.1:.2f}%"}
+           for i, (m, d) in enumerate([(12, 24), (12, 23), (12, 22), (12, 21), (12, 18)])]
+eq(len(supply.summarize_foreign_ratio(fr_many, days=3)["points"]), 3, "days 보다 많으면 최근 days 개만")
+
 print()
 if failures:
     print(f"[FAIL] {len(failures)}건 실패")

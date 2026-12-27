@@ -12,6 +12,7 @@ BONUS_MAX = 8         # 가산 상한
 BONUS_BOTH3 = 8       # 외인·기관 3일 이상 동반 순매수
 BONUS_BOTH2 = 6       # 외인·기관 2일 동반 순매수
 BONUS_ONE4 = 5        # 한쪽이라도 4일 이상 순매수
+FOREIGN_RATIO_DAYS = 20   # 외인 보유율 20일 추이 표시용
 
 
 def _net(value) -> int | None:
@@ -78,4 +79,55 @@ def summarize(rows, days: int = DAYS) -> dict | None:
         "organ_latest": items[0]["organ"],
         "bonus": min(BONUS_MAX, bonus),
         "label": label,
+    }
+
+
+def _pct(value) -> float | None:
+    """'45.55%' / '45.55' → 45.55. 숫자가 아니면 None."""
+    if value is None:
+        return None
+    text = str(value).replace("%", "").replace(",", "").strip()
+    if not text or text in ("-", "N/A"):
+        return None
+    try:
+        return round(float(text), 2)
+    except ValueError:
+        return None
+
+
+def summarize_foreign_ratio(rows, days: int = FOREIGN_RATIO_DAYS) -> dict | None:
+    """trend 응답(최신순) → 외국인 보유율 추이 요약.
+
+    - points: 오래된순 [[date, pct], ...] — UI 스파크라인·증감 표시용
+    - latest_pct / oldest_pct / change_pp: 최신 보유율, N거래일 전 보유율, 증감(%p)
+    보유율이 비어 있는 행은 건너뛰고, 쓸 수 있는 날이 2일 미만이면 None(표시 생략).
+    """
+    items: list[tuple[str, float]] = []
+    seen: set[str] = set()
+    for row in (rows or []):
+        if not isinstance(row, dict):
+            continue
+        pct = _pct(row.get("foreignerHoldRatio"))
+        day = _iso_day(row.get("bizdate"))
+        if pct is None or not day or day in seen:
+            continue
+        seen.add(day)
+        items.append((day, pct))
+    items.sort(key=lambda x: x[0])
+    items = items[-days:]
+    if len(items) < 2:
+        return None
+    latest_date, latest_pct = items[-1]
+    oldest_date, oldest_pct = items[0]
+    change = round(latest_pct - oldest_pct, 2)
+    return {
+        "days": len(items),
+        "latest_date": latest_date,
+        "latest_pct": latest_pct,
+        "oldest_date": oldest_date,
+        "oldest_pct": oldest_pct,
+        "change_pp": change,
+        "high_pct": max(p for _, p in items),
+        "low_pct": min(p for _, p in items),
+        "points": [[d, p] for d, p in items],
     }

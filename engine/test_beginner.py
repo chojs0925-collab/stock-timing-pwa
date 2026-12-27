@@ -145,6 +145,91 @@ for key in ("verdict_key", "verdict_badge", "verdict_tone", "plain_reason", "sco
     ok(key in s, f"필드 {key} 추가")
 eq(s["trap_warn_count"], sum(1 for t in s["trap_checks"] if not t["ok"]), "trap_warn_count = 주의 개수")
 ok(len(s["plain_reason"].split(".")) <= 3, "plain_reason 2문장 이내", s["plain_reason"])
+for key in ("debate", "style_plans"):
+    ok(key in s, f"필드 {key} 추가")
+
+# ---- 찬성 vs 반대 한 줄 토론 (debate) ------------------------------------
+BUY_WORDS = ("사세요", "매수하세요", "매수 추천", "분할 매수 검토")
+
+d_buy = beginner.build_debate(make_stock(), {"bonus": 6, "label": "외인·기관 2일 동반 순매수"}, disc(), False, False)
+eq(sorted(d_buy.keys())[:3], ["bear", "bull", "summary"], "debate 키 bull·bear·summary")
+ok("정배열" in d_buy["bull"] and "외인·기관 2일 동반 순매수" in d_buy["bull"],
+   "debate 찬성 — 실측 지표(정배열·수급)", d_buy["bull"])
+d_rr_ok = beginner.build_debate(make_stock(), None, disc(), False, False)
+ok("1:2.0" in d_rr_ok["bull"], "debate 찬성 — 손익비 근거", d_rr_ok["bull"])
+d_pull = beginner.build_debate(make_stock(risk_reward=1.3), None, disc(), False, False)
+ok("고점에서 4.0% 눌려" in d_pull["bull"], "debate 찬성 — 눌림 근거", d_pull["bull"])
+ok("위험 신호는 아직 없어요" in d_buy["bear"], "debate 반대 — 위험 없음 폴백", d_buy["bear"])
+ok(d_buy["summary"].startswith("결론: 분할 매수 검토") and "절반만" in d_buy["summary"],
+   "debate 결론 = 분할 매수 검토(verdict 일치)", d_buy["summary"])
+ok(len(d_buy["bull"].split(". ")) <= 2 and len(d_buy["bear"].split(". ")) <= 2, "debate 찬·반 1~2줄", d_buy["bull"])
+
+d_gs = beginner.build_debate(gs, {"bonus": 5, "label": "기관 순매수 우위"},
+                             disc("strong", "중대재해", "지에스건설(주) 중대재해 발생"), False, False)
+ok("중대재해" in d_gs["bear"], "debate GS건설 반대 — 중대재해", d_gs["bear"])
+ok(d_gs["summary"].startswith("결론: 절대 진입 금지") and "중대재해" in d_gs["summary"],
+   "debate GS건설 결론 = 절대 진입 금지(모순 없음)", d_gs["summary"])
+ok(not any(w in d_gs["summary"] for w in BUY_WORDS), "debate 절대 진입 금지 결론에 매수 권유 없음", d_gs["summary"])
+
+d_halt = beginner.build_debate(make_stock(name="아시아나항공"), None, disc(), False, True)
+ok(d_halt["summary"].startswith("결론: 절대 진입 금지") and "거래가 멈춘" in d_halt["summary"],
+   "debate 거래정지 결론", d_halt["summary"])
+ok("거래정지" in d_halt["bear"], "debate 거래정지 반대 근거", d_halt["bear"])
+
+d_bl = beginner.build_debate(make_stock(market="KOSDAQ", signal="WATCH", score=95, blocked_from="BUY"),
+                             None, disc(), True, False)
+ok(d_bl["summary"].startswith("결론: 절대 진입 금지") and "코스닥 지수가 5일선 아래" in d_bl["summary"],
+   "debate 코스닥 5일선 하회 결론", d_bl["summary"])
+ok("코스닥 지수가 5일선 아래" in d_bl["bear"], "debate 지수 필터 반대 근거", d_bl["bear"])
+
+d_rr = beginner.build_debate(make_stock(risk_reward=0.5), None, disc(), False, False)
+ok(d_rr["summary"].startswith("결론: 절대 진입 금지") and "1:0.5" in d_rr["summary"], "debate 손익비 극악 결론", d_rr["summary"])
+ok("1:0.5" in d_rr["bear"], "debate 손익비 반대 근거", d_rr["bear"])
+
+d_sell = beginner.build_debate(make_stock(signal="SELL", signal_label="🔴 주의", score=40), None, disc(), False, False)
+ok(d_sell["summary"].startswith("결론: 절대 진입 금지") and "무너진" in d_sell["summary"], "debate 🔴 주의 결론", d_sell["summary"])
+
+d_hot = beginner.build_debate(make_stock(signal="WATCH", signal_label="🟡 관망", score=60, rsi14=73.0), None, disc(), False, False)
+ok(d_hot["summary"].startswith("결론: 기다리기 (관망)") and "RSI 73.0" in d_hot["summary"], "debate 과열 관망 결론", d_hot["summary"])
+ok("과열" in d_hot["bear"] and "RSI 73.0" in d_hot["bear"], "debate 과열 반대 근거", d_hot["bear"])
+
+# ---- 성향별 진입 3줄 (style_plans) ---------------------------------------
+sp_buy = beginner.build_style_plans(make_stock(), None, disc(), False, False)
+eq([p["key"] for p in sp_buy], ["aggressive", "neutral", "conservative"], "style_plans 순서(공격·중립·보수)")
+eq([p["label"] for p in sp_buy], ["공격형", "중립형", "보수형"], "style_plans 이름")
+ok(all(p["line"] for p in sp_buy) and all(len(p["desc"]) > 3 for p in sp_buy), "style_plans 설명·한 줄 존재", " / ".join(p["desc"] for p in sp_buy))
+ok("고점" in sp_buy[0]["line"] and "진입가" in sp_buy[0]["line"], "공격형 — 돌파·추세 확인", sp_buy[0]["line"])
+ok("절반" in sp_buy[1]["line"] and "20일선" in sp_buy[1]["line"], "중립형 — 눌림목·분할", sp_buy[1]["line"])
+ok("소액" in sp_buy[2]["line"] and "15%" in sp_buy[2]["line"] and "안착" in sp_buy[2]["line"], "보수형 — 안착 확인 후 소액", sp_buy[2]["line"])
+sp_caut = beginner.build_style_plans(make_stock(), None, disc("caution", "종속회사 증자·사채"), False, False)
+ok(all("주의 공시" in p["line"] for p in sp_caut), "주의 공시 — 성향별 3줄 모두 비중 축소 안내", sp_caut[1]["line"])
+
+for label, stock_kw, d_obj, blk, hlt in (
+    ("중대재해", {"name": "GS건설", "score": 86, "signal": "BUY"}, disc("strong", "중대재해", "지에스건설(주) 중대재해 발생"), False, False),
+    ("거래정지", {"name": "아시아나항공"}, disc(), False, True),
+    ("코스닥 5일선 하회", {"market": "KOSDAQ", "signal": "WATCH", "score": 95, "blocked_from": "BUY"}, disc(), True, False),
+    ("손익비 극악", {"risk_reward": 0.5}, disc(), False, False),
+    ("🔴 주의", {"signal": "SELL", "signal_label": "🔴 주의", "score": 40}, disc(), False, False),
+):
+    sp = beginner.build_style_plans(make_stock(**stock_kw), None, d_obj, blk, hlt)
+    ok(all("신규 진입 보류" in p["line"] for p in sp), f"절대 진입 금지({label}) — 3성향 모두 신규 진입 보류", sp[0]["line"])
+    ok(not any(w in p["line"] for p in sp for w in ("사세요", "대응해", "분할로", "절반만 사")),
+       f"절대 진입 금지({label}) — 매수 권유 표현 없음", sp[0]["line"])
+
+sp_wait = beginner.build_style_plans(make_stock(signal="WATCH", signal_label="🟡 관망", score=60, rsi14=73.0), None, disc(), False, False)
+ok("기다려요" in sp_wait[0]["line"] and "RSI가 70 아래로" in sp_wait[0]["line"], "관망 공격형 — 과열 식을 때 조건", sp_wait[0]["line"])
+ok("관망" in sp_wait[1]["line"] and "절반" in sp_wait[1]["line"], "관망 중립형 — 조건 충족 후 분할", sp_wait[1]["line"])
+ok("쉬어요" in sp_wait[2]["line"] and "소액" in sp_wait[2]["line"], "관망 보수형 — 확인 후 소액", sp_wait[2]["line"])
+sp_wait2 = beginner.build_style_plans(make_stock(signal="WATCH", signal_label="🟡 관망", score=55, close=9_000, ma20=9_500), None, disc(), False, False)
+ok("20일선(9,500원) 위로 다시 올라오면" in sp_wait2[0]["line"], "관망(20일선 아래) — 돌파 조건", sp_wait2[0]["line"])
+sp_wait3 = beginner.build_style_plans(make_stock(signal="WATCH", signal_label="🟡 관망", score=60), None, disc(), False, False)
+ok("70점" in sp_wait3[0]["line"] and "60점" in sp_wait3[0]["line"], "관망(점수 미달) — 점수 조건", sp_wait3[0]["line"])
+
+# make_stock 기본값(close 10,000 > ma20 9,500, rr 2.0)은 매수 조건을 채운다
+s2 = make_stock()
+beginner.enrich(s2, None, disc(), False, False)
+eq((s2["verdict_key"], s2["debate"]["verdict_key"]), ("buy_split", "buy_split"), "debate.verdict_key = verdict_key")
+eq(len(s2["style_plans"]), 3, "enrich 가 style_plans 3줄 생성")
 
 print()
 if failures:

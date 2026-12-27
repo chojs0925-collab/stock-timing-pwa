@@ -32,6 +32,7 @@ import supply  # noqa: E402
 import strategy_flags  # noqa: E402
 import macro  # noqa: E402
 import beginner  # noqa: E402
+import bars  # noqa: E402
 from indicators import (  # noqa: E402
     DEEP_REBOUND_RET5_MAX, DEFAULT_FEE_RATE, FEE_PRESETS, REBOUND_RET5_MAX, REBOUND_RSI_MAX,
     TAX_RATE, evaluate, signal_for_score,
@@ -93,17 +94,22 @@ def save_extra_cache(code: str, payload: dict) -> None:
 
 
 def collect_flow(code: str, offline: bool) -> dict:
-    """공시·수급 원자료. 실패 시 예외 없이 빈 목록으로 폴백한다."""
-    out = {"disclosures": [], "deal_trend": [], "disclosure_ok": False, "supply_ok": False}
+    """공시·수급·외인 보유율 원자료. 실패 시 예외 없이 빈 결과로 폴백한다."""
+    out = {
+        "disclosures": [], "deal_trend": [], "foreign_ratio": None,
+        "disclosure_ok": False, "supply_ok": False, "foreign_ratio_ok": False,
+    }
     cached = load_extra_cache(code)
     if offline:
         out["disclosures"] = cached.get("disclosures") or []
         out["deal_trend"] = cached.get("deal_trend") or []
+        out["foreign_ratio"] = cached.get("foreign_ratio") or None
         out["disclosure_ok"] = bool(cached.get("disclosure_ok"))
         out["supply_ok"] = bool(cached.get("supply_ok"))
+        out["foreign_ratio_ok"] = bool(cached.get("foreign_ratio_ok") and out["foreign_ratio"])
         return out
 
-    disclosure_ok = supply_ok = False
+    disclosure_ok = supply_ok = foreign_ratio_ok = False
     try:
         out["disclosures"] = naver.fetch_disclosures(code)
         disclosure_ok = True
@@ -114,6 +120,16 @@ def collect_flow(code: str, offline: bool) -> dict:
         supply_ok = True
     except Exception as exc:  # 수급 조회 실패도 마찬가지
         print(f"[warn] {code} 수급 조회 실패: {exc}", file=sys.stderr)
+    # 외인 보유율 20일 추이 — 부가 정보라 짧은 타임아웃(8초)·재시도 1회로 빠르게 실패하고
+    # 실패하면 캐시·직전 값을 그대로 쓴다(표시할 값이 없으면 UI에서 생략).
+    try:
+        trend_rows = naver.fetch_trend(code, page_size=supply.FOREIGN_RATIO_DAYS)
+        fr = supply.summarize_foreign_ratio(trend_rows)
+        if fr:
+            out["foreign_ratio"] = fr
+            foreign_ratio_ok = True
+    except Exception as exc:
+        print(f"[warn] {code} 외인 보유율 조회 실패: {exc}", file=sys.stderr)
 
     if not disclosure_ok and cached.get("disclosures"):
         out["disclosures"] = cached["disclosures"]
@@ -121,14 +137,20 @@ def collect_flow(code: str, offline: bool) -> dict:
     if not supply_ok and cached.get("deal_trend"):
         out["deal_trend"] = cached["deal_trend"]
         supply_ok = bool(cached.get("supply_ok"))
+    if not foreign_ratio_ok and cached.get("foreign_ratio"):
+        out["foreign_ratio"] = cached["foreign_ratio"]
+        foreign_ratio_ok = bool(cached.get("foreign_ratio_ok"))
     out["disclosure_ok"], out["supply_ok"] = disclosure_ok, supply_ok
-    if disclosure_ok or supply_ok:
+    out["foreign_ratio_ok"] = foreign_ratio_ok
+    if disclosure_ok or supply_ok or foreign_ratio_ok:
         save_extra_cache(code, {
             "fetched_at": naver.now_kst().isoformat(timespec="seconds"),
             "disclosure_ok": disclosure_ok,
             "supply_ok": supply_ok,
+            "foreign_ratio_ok": foreign_ratio_ok,
             "disclosures": out["disclosures"],
             "deal_trend": out["deal_trend"],
+            "foreign_ratio": out["foreign_ratio"],
         })
     return out
 
@@ -349,6 +371,7 @@ def main() -> int:
             except (OSError, ValueError):
                 index_rows[sym] = []
 
+    bars_by_code: dict[str, list[dict]] = {}   # 종목코드 → 일봉 rows (주/월봉 집계용)
     for i, item in enumerate(universe, 1):
         code = item["code"]
         rows = None
@@ -409,6 +432,10 @@ def main() -> int:
         sup = supply.summarize(flow["deal_trend"]) if flow["supply_ok"] else None
         if sup is None and prev_item and prev_item.get("supply_info"):
             sup = prev_item["supply_info"]
+        # 외인 보유율 20일 추이 — 이번 수집이 실패하면 직전 signals.json 값을 승계한다(없으면 None → UI 생략).
+        foreign_ratio = flow["foreign_ratio"] if flow["foreign_ratio_ok"] else None
+        if foreign_ratio is None and prev_item and prev_item.get("foreign_ratio"):
+            foreign_ratio = prev_item["foreign_ratio"]
         bonus = int((sup or {}).get("bonus") or 0)
         penalty = int(disc["penalty"])
         base_score = int(result["score"])
@@ -424,6 +451,7 @@ def main() -> int:
         result["disclosure_penalty"] = penalty
         result["disclosure_checked"] = bool(disc["checked"] and flow["disclosure_ok"])
         result["supply_info"] = sup
+        result["foreign_ratio"] = foreign_ratio
         if disc["level"] == "strong":
             result["flags"] = list(result.get("flags", [])) + ["공시주의"]
 
@@ -465,6 +493,13 @@ def main() -> int:
             **result,
             **after_fields,
         })
+        # 주/월봉 집계용 일봉 히스토리 (추가 네트워크 호출 없이 이 rows 를 그대로 쓴다)
+        bars_by_code[code] = rows
+        if foreign_ratio:
+            print(f"      └ 외인 보유율 20일: {foreign_ratio['oldest_pct']:.2f}% → "
+                  f"{foreign_ratio['latest_pct']:.2f}% ({foreign_ratio['change_pp']:+.2f}%p)")
+        else:
+            print("      └ 외인 보유율 20일: 확보 못 함(표시 생략)")
         print(
             f"[{i:2d}/{len(universe)}] {item['name']:<12} {result['close']:>9,}원 "
             f"{result['signal_label']} {result['score']:>3}점 {result.get('verdict_badge', '')} "
@@ -594,7 +629,19 @@ def main() -> int:
             "beginner_rule": (
                 "3초 판단 — verdict_badge(절대 진입 금지 / 기다리기 (관망) / 분할 매수 검토)·plain_reason, "
                 "손익비 (목표-현재가)/(현재가-손절가), 1% 리스크 룰 권장 비중(ATR 기준, 최대 15%), "
-                "4축 scorecard(추세·타이밍·수급·거래량·리스크·공시), 함정 체크 3줄(가짜 돌파·하락 재이탈·과열·손익비)"
+                "4축 scorecard(추세·타이밍·수급·거래량·리스크·공시), 함정 체크 3줄(가짜 돌파·하락 재이탈·과열·손익비), "
+                "찬성·반대 한 줄 토론(debate: bull/bear/summary), 성향별 진입 3줄(style_plans: 공격형·중립형·보수형). "
+                "토론 결론·성향별 안내는 verdict 와 모순되지 않게 '절대 진입 금지'면 모두 신규 진입 보류로 통일"
+            ),
+            "foreign_ratio_rule": (
+                f"외인 보유율 {supply.FOREIGN_RATIO_DAYS}일 추이 — 네이버 종목 trend API(외국인 보유율 "
+                "foreignerHoldRatio)의 최신·20거래일 전 보유율과 증감(%p). 조회 실패 시 캐시·직전 값으로 "
+                "폴백하고, 값이 없으면 화면에서 생략(추정치를 만들지 않음). 점수·신호등에는 미반영"
+            ),
+            "bars_rule": (
+                "주봉·월봉 — 이미 받은 일봉 히스토리를 주(월요일 시작 ISO 주)·월(달력 월)로 OHLCV 집계해 "
+                "data/bars.json 에 저장(추가 네트워크 호출 없음). 시가=첫 거래일, 고가=최고, 저가=최저, "
+                "종가=마지막 거래일, 거래량=합계. 점수·신호등에는 미반영"
             ),
             "rebound_rule": (
                 f"과매도 반등 관찰(참고 전용, 매수 신호 아님) — 5일 수익률 {REBOUND_RET5_MAX}% 이하 "
@@ -625,6 +672,7 @@ def main() -> int:
             "disclosure_watch": len(disclosure_watch),
             "supply_bonus": sum(1 for s in stocks if (s.get("score_adjust") or {}).get("supply")),
             "disclosure_checked": sum(1 for s in stocks if s.get("disclosure_checked")),
+            "foreign_ratio_ok": sum(1 for s in stocks if s.get("foreign_ratio")),
             "obs_vcp_rs": sum(1 for s in stocks if (s.get("strategy_flags") or {}).get("vcp_rs")),
             "obs_theme_early": sum(1 for s in stocks if (s.get("strategy_flags") or {}).get("theme_early")),
             "obs_d_or": sum(1 for s in stocks if (s.get("strategy_flags") or {}).get("d_or")),
@@ -648,6 +696,12 @@ def main() -> int:
 
     with open(os.path.join(DATA, "signals.json"), "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
+
+    # 주/월봉 집계 — 이미 받아 둔 일봉 히스토리(rows)로 일·주·월 봉을 만들어 data/bars.json 에 쓴다.
+    # signals.json 이 매 페이지마다 읽는 파일이라 차트용 봉 데이터는 따로 분리한다(상세 시트 열 때 지연 로드).
+    bars_payload = bars.build_payload(bars_by_code, market_date, payload["generated_at"])
+    with open(os.path.join(DATA, "bars.json"), "w", encoding="utf-8") as f:
+        json.dump(bars_payload, f, ensure_ascii=False, separators=(",", ":"))
 
     # 추천 기록(성과 트래킹용) — 기준일별 스냅샷 저장, 같은 기준일은 덮어씀
     os.makedirs(HIST, exist_ok=True)
@@ -685,6 +739,7 @@ def main() -> int:
     print(f"기준일 {market_date} · 분석 {len(stocks)}종목 · 매수 {counts['BUY']} / 관망 {counts['WATCH']} / 주의 {counts['SELL']}")
     print(f"공시 주의 {len(risk_codes)}종목(픽 제외 {len(disclosure_watch)}) · 수급 가산 {payload['summary']['supply_bonus']}종목 · 공시 조회 {payload['summary']['disclosure_checked']}/{len(stocks)}")
     print(f"3초 판단 — 절대 진입 금지 {payload['summary']['verdict_no_entry']} / 기다리기 {payload['summary']['verdict_wait']} / 분할 매수 검토 {payload['summary']['verdict_buy_split']} · 거래정지 {len(halted_codes)}종목")
+    print(f"외인 보유율 20일 추이 {payload['summary']['foreign_ratio_ok']}/{len(stocks)}종목 확보 · 주/월봉 {bars_payload['count']}종목 → data/bars.json")
     print(f"거시 방어 — 경고 {macro_block['warning']['level']}/{macro_block['warning']['max']} {macro_block['warning']['label']} · "
           f"회복 {macro_block['recovery']['level']}/{macro_block['recovery']['max']} {macro_block['recovery']['label']} · "
           f"{macro_block['conclusion']['title']}")
