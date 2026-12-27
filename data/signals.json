@@ -1,7 +1,7 @@
 {
  "app": "국장 매매 타이밍",
  "version": 1,
- "generated_at": "2026-12-27T20:36:16+09:00",
+ "generated_at": "2026-12-28T07:25:35+09:00",
  "market_date": "2026-12-24",
  "source": "네이버 금융 일봉 (fchart.stock.naver.com/sise.nhn)",
  "params": {
@@ -112,8 +112,8 @@
  },
  "macro": {
   "checked": true,
-  "from_cache": true,
-  "fetched_at": "2026-12-27T20:36:16+09:00",
+  "from_cache": false,
+  "fetched_at": "2026-12-28T07:25:35+09:00",
   "as_of": "2026-12-24",
   "source": "Yahoo Finance (^VIX, DX-Y.NYB, ^TNX)",
   "items": [
@@ -129,7 +129,7 @@
     "line": "안정적이에요. 시장이 크게 흔들리지 않아요",
     "date": "2026-12-24",
     "prev": 15.68,
-    "from_cache": true
+    "from_cache": false
    },
    {
     "key": "dxy",
@@ -138,12 +138,12 @@
     "value": 106.06,
     "unit": "",
     "digits": 2,
-    "gauge_pct": 73.8,
+    "gauge_pct": 73.7,
     "tone": "red",
     "line": "달러가 강해서 외국인 자금이 빠지기 쉬운 부담 구간이에요",
     "date": "2026-12-24",
     "prev": 106.37,
-    "from_cache": true
+    "from_cache": false
    },
    {
     "key": "us10y",
@@ -157,7 +157,7 @@
     "line": "금리가 높아 기술주·성장주에 불리해요",
     "date": "2026-12-24",
     "prev": 5.028,
-    "from_cache": true
+    "from_cache": false
    }
   ],
   "warning": {
