@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-28",
- "generated_at": "2026-12-28T15:45:46+09:00",
+ "generated_at": "2026-12-28T20:15:51+09:00",
  "index": {
   "kospi": {
    "level": 5139.09,
@@ -38,7 +38,7 @@
    "close": 24250,
    "signal": "WATCH",
    "signal_label": "🟡 관망",
-   "score": 94,
+   "score": 98,
    "entry": 24250,
    "target": 27650,
    "stop": 22550,
@@ -78,7 +78,7 @@
    "stop": 282000,
    "target_pct": 14.0,
    "stop_pct": -7.08,
-   "atr_pct": 6.4,
+   "atr_pct": 6.44,
    "market_blocked": true,
    "advisory_only": true
   },
@@ -95,7 +95,7 @@
    "stop": 10310,
    "target_pct": 14.07,
    "stop_pct": -7.03,
-   "atr_pct": 5.99,
+   "atr_pct": 6.06,
    "market_blocked": true,
    "advisory_only": true
   }
@@ -117,7 +117,7 @@
    "code": "204270",
    "name": "제이앤티씨",
    "signal": "WATCH",
-   "score": 94,
+   "score": 98,
    "close": 24250,
    "entry": 24250,
    "target": 27650,
@@ -146,7 +146,7 @@
    "entry": 303500,
    "target": 346000,
    "stop": 282000,
-   "atr_pct": 6.4,
+   "atr_pct": 6.44,
    "market_blocked": true
   },
   {
@@ -158,7 +158,7 @@
    "entry": 11090,
    "target": 12650,
    "stop": 10310,
-   "atr_pct": 5.99,
+   "atr_pct": 6.06,
    "market_blocked": true
   },
   {
@@ -174,15 +174,15 @@
    "market_blocked": true
   },
   {
-   "code": "020560",
-   "name": "아시아나항공",
+   "code": "475040",
+   "name": "스트라드비젼",
    "signal": "WATCH",
-   "score": 81,
-   "close": 8550,
-   "entry": 8550,
-   "target": 9750,
-   "stop": 7950,
-   "atr_pct": 54.54,
+   "score": 86,
+   "close": 3110,
+   "entry": 3110,
+   "target": 3550,
+   "stop": 2890,
+   "atr_pct": 7.76,
    "market_blocked": true
   },
   {
@@ -198,15 +198,15 @@
    "market_blocked": true
   },
   {
-   "code": "475040",
-   "name": "스트라드비젼",
+   "code": "192820",
+   "name": "코스맥스",
    "signal": "WATCH",
-   "score": 81,
-   "close": 3110,
-   "entry": 3110,
-   "target": 3550,
-   "stop": 2890,
-   "atr_pct": 7.67,
+   "score": 79,
+   "close": 335500,
+   "entry": 335500,
+   "target": 382500,
+   "stop": 312000,
+   "atr_pct": 5.33,
    "market_blocked": true
   },
   {
@@ -218,7 +218,7 @@
    "entry": 1213,
    "target": 1383,
    "stop": 1128,
-   "atr_pct": 10.49,
+   "atr_pct": 10.55,
    "market_blocked": true
   },
   {
@@ -234,18 +234,6 @@
    "market_blocked": true
   },
   {
-   "code": "192820",
-   "name": "코스맥스",
-   "signal": "WATCH",
-   "score": 74,
-   "close": 335500,
-   "entry": 335500,
-   "target": 382500,
-   "stop": 312000,
-   "atr_pct": 5.33,
-   "market_blocked": true
-  },
-  {
    "code": "004170",
    "name": "신세계",
    "signal": "WATCH",
@@ -254,7 +242,7 @@
    "entry": 278500,
    "target": 317500,
    "stop": 259000,
-   "atr_pct": 5.89,
+   "atr_pct": 5.9,
    "market_blocked": true
   },
   {
@@ -282,6 +270,30 @@
    "market_blocked": true
   },
   {
+   "code": "006360",
+   "name": "GS건설",
+   "signal": "WATCH",
+   "score": 66,
+   "close": 30300,
+   "entry": 30300,
+   "target": 34550,
+   "stop": 28150,
+   "atr_pct": 5.81,
+   "market_blocked": true
+  },
+  {
+   "code": "020560",
+   "name": "아시아나항공",
+   "signal": "WATCH",
+   "score": 66,
+   "close": 8550,
+   "entry": 8550,
+   "target": 9750,
+   "stop": 7950,
+   "atr_pct": 54.54,
+   "market_blocked": true
+  },
+  {
    "code": "457190",
    "name": "이수스페셜티케미컬",
    "signal": "WATCH",
@@ -294,18 +306,6 @@
    "market_blocked": true
   },
   {
-   "code": "006360",
-   "name": "GS건설",
-   "signal": "WATCH",
-   "score": 61,
-   "close": 30300,
-   "entry": 30300,
-   "target": 34550,
-   "stop": 28150,
-   "atr_pct": 5.81,
-   "market_blocked": true
-  },
-  {
    "code": "053800",
    "name": "안랩",
    "signal": "WATCH",
@@ -315,18 +315,6 @@
    "target": 467500,
    "stop": 381000,
    "atr_pct": 9.44,
-   "market_blocked": true
-  },
-  {
-   "code": "196170",
-   "name": "알테오젠",
-   "signal": "WATCH",
-   "score": 50,
-   "close": 173900,
-   "entry": 173900,
-   "target": 198300,
-   "stop": 161700,
-   "atr_pct": 5.6,
    "market_blocked": true
   },
   {
@@ -362,7 +350,19 @@
    "entry": 917000,
    "target": 1046000,
    "stop": 852000,
-   "atr_pct": 7.08,
+   "atr_pct": 7.12,
+   "market_blocked": true
+  },
+  {
+   "code": "000660",
+   "name": "SK하이닉스",
+   "signal": "WATCH",
+   "score": 47,
+   "close": 1134000,
+   "entry": 1134000,
+   "target": 1293000,
+   "stop": 1054000,
+   "atr_pct": 6.9,
    "market_blocked": true
   },
   {
@@ -374,7 +374,7 @@
    "entry": 178700,
    "target": 204000,
    "stop": 166100,
-   "atr_pct": 5.08,
+   "atr_pct": 5.09,
    "market_blocked": true
   },
   {
@@ -390,6 +390,18 @@
    "market_blocked": true
   },
   {
+   "code": "196170",
+   "name": "알테오젠",
+   "signal": "WATCH",
+   "score": 45,
+   "close": 173900,
+   "entry": 173900,
+   "target": 198300,
+   "stop": 161700,
+   "atr_pct": 5.6,
+   "market_blocked": true
+  },
+  {
    "code": "035420",
    "name": "NAVER",
    "signal": "SELL",
@@ -398,19 +410,7 @@
    "entry": 154600,
    "target": 172400,
    "stop": 145700,
-   "atr_pct": 3.82,
-   "market_blocked": true
-  },
-  {
-   "code": "000660",
-   "name": "SK하이닉스",
-   "signal": "SELL",
-   "score": 42,
-   "close": 1134000,
-   "entry": 1134000,
-   "target": 1293000,
-   "stop": 1054000,
-   "atr_pct": 6.83,
+   "atr_pct": 3.83,
    "market_blocked": true
   },
   {
@@ -434,7 +434,7 @@
    "entry": 40700,
    "target": 46400,
    "stop": 37850,
-   "atr_pct": 6.48,
+   "atr_pct": 6.51,
    "market_blocked": true
   },
   {
@@ -462,6 +462,18 @@
    "market_blocked": true
   },
   {
+   "code": "036930",
+   "name": "주성엔지니어링",
+   "signal": "SELL",
+   "score": 38,
+   "close": 136300,
+   "entry": 136300,
+   "target": 155400,
+   "stop": 126700,
+   "atr_pct": 8.6,
+   "market_blocked": true
+  },
+  {
    "code": "105560",
    "name": "KB금융",
    "signal": "SELL",
@@ -482,7 +494,7 @@
    "entry": 690000,
    "target": 787000,
    "stop": 641000,
-   "atr_pct": 7.26,
+   "atr_pct": 7.3,
    "market_blocked": true
   },
   {
@@ -495,18 +507,6 @@
    "target": 30350,
    "stop": 24700,
    "atr_pct": 12.6,
-   "market_blocked": true
-  },
-  {
-   "code": "036930",
-   "name": "주성엔지니어링",
-   "signal": "SELL",
-   "score": 33,
-   "close": 136300,
-   "entry": 136300,
-   "target": 155400,
-   "stop": 126700,
-   "atr_pct": 8.6,
    "market_blocked": true
   },
   {

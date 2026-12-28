@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T15:45:46+09:00",
+ "generated_at": "2026-12-28T20:15:51+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -2542,7 +2542,7 @@
      "close": 24250,
      "signal": "WATCH",
      "signal_label": "🟡 관망",
-     "score": 94,
+     "score": 98,
      "entry": 24250,
      "target": 27650,
      "stop": 22550,
@@ -2582,7 +2582,7 @@
      "stop": 282000,
      "target_pct": 14.0,
      "stop_pct": -7.08,
-     "atr_pct": 6.4,
+     "atr_pct": 6.44,
      "market_blocked": true,
      "advisory_only": true
     },
@@ -2599,7 +2599,7 @@
      "stop": 10310,
      "target_pct": 14.07,
      "stop_pct": -7.03,
-     "atr_pct": 5.99,
+     "atr_pct": 6.06,
      "market_blocked": true,
      "advisory_only": true
     }
