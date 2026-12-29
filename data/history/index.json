@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T07:24:52+09:00",
+ "generated_at": "2026-12-29T15:44:46+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -2602,6 +2602,96 @@
      "atr_pct": 6.85,
      "market_blocked": true,
      "advisory_only": true
+    }
+   ]
+  },
+  {
+   "market_date": "2026-12-29",
+   "picks": [
+    {
+     "code": "018260",
+     "name": "삼성에스디에스",
+     "market": "KOSPI",
+     "close": 295500,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 100,
+     "entry": 295500,
+     "target": 337000,
+     "stop": 274500,
+     "target_pct": 14.04,
+     "stop_pct": -7.11,
+     "atr_pct": 6.66,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "064400",
+     "name": "LG씨엔에스",
+     "market": "KOSPI",
+     "close": 102800,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 100,
+     "entry": 102800,
+     "target": 117200,
+     "stop": 95600,
+     "target_pct": 14.01,
+     "stop_pct": -7.0,
+     "atr_pct": 6.49,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "457190",
+     "name": "이수스페셜티케미컬",
+     "market": "KOSPI",
+     "close": 90500,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 96,
+     "entry": 90500,
+     "target": 103200,
+     "stop": 84100,
+     "target_pct": 14.03,
+     "stop_pct": -7.07,
+     "atr_pct": 7.54,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "006340",
+     "name": "대원전선",
+     "market": "KOSPI",
+     "close": 11490,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 92,
+     "entry": 11490,
+     "target": 13100,
+     "stop": 10680,
+     "target_pct": 14.01,
+     "stop_pct": -7.05,
+     "atr_pct": 5.82,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "204270",
+     "name": "제이앤티씨",
+     "market": "KOSDAQ",
+     "close": 24500,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 89,
+     "entry": 24500,
+     "target": 27950,
+     "stop": 22750,
+     "target_pct": 14.08,
+     "stop_pct": -7.14,
+     "atr_pct": 6.48,
+     "market_blocked": false,
+     "advisory_only": false
     }
    ]
   }
