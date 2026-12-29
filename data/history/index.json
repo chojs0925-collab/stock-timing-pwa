@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T15:44:46+09:00",
+ "generated_at": "2026-12-29T20:16:31+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -2649,13 +2649,30 @@
      "close": 90500,
      "signal": "BUY",
      "signal_label": "🟢 매수",
-     "score": 96,
+     "score": 100,
      "entry": 90500,
      "target": 103200,
      "stop": 84100,
      "target_pct": 14.03,
      "stop_pct": -7.07,
      "atr_pct": 7.54,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "204270",
+     "name": "제이앤티씨",
+     "market": "KOSDAQ",
+     "close": 24500,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 94,
+     "entry": 24500,
+     "target": 27950,
+     "stop": 22750,
+     "target_pct": 14.08,
+     "stop_pct": -7.14,
+     "atr_pct": 6.55,
      "market_blocked": false,
      "advisory_only": false
     },
@@ -2672,24 +2689,7 @@
      "stop": 10680,
      "target_pct": 14.01,
      "stop_pct": -7.05,
-     "atr_pct": 5.82,
-     "market_blocked": false,
-     "advisory_only": false
-    },
-    {
-     "code": "204270",
-     "name": "제이앤티씨",
-     "market": "KOSDAQ",
-     "close": 24500,
-     "signal": "BUY",
-     "signal_label": "🟢 매수",
-     "score": 89,
-     "entry": 24500,
-     "target": 27950,
-     "stop": 22750,
-     "target_pct": 14.08,
-     "stop_pct": -7.14,
-     "atr_pct": 6.48,
+     "atr_pct": 5.84,
      "market_blocked": false,
      "advisory_only": false
     }

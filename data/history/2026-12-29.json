@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-29",
- "generated_at": "2026-12-29T15:44:46+09:00",
+ "generated_at": "2026-12-29T20:16:31+09:00",
  "index": {
   "kospi": {
    "level": 5238.44,
@@ -55,13 +55,30 @@
    "close": 90500,
    "signal": "BUY",
    "signal_label": "🟢 매수",
-   "score": 96,
+   "score": 100,
    "entry": 90500,
    "target": 103200,
    "stop": 84100,
    "target_pct": 14.03,
    "stop_pct": -7.07,
    "atr_pct": 7.54,
+   "market_blocked": false,
+   "advisory_only": false
+  },
+  {
+   "code": "204270",
+   "name": "제이앤티씨",
+   "market": "KOSDAQ",
+   "close": 24500,
+   "signal": "BUY",
+   "signal_label": "🟢 매수",
+   "score": 94,
+   "entry": 24500,
+   "target": 27950,
+   "stop": 22750,
+   "target_pct": 14.08,
+   "stop_pct": -7.14,
+   "atr_pct": 6.55,
    "market_blocked": false,
    "advisory_only": false
   },
@@ -78,24 +95,7 @@
    "stop": 10680,
    "target_pct": 14.01,
    "stop_pct": -7.05,
-   "atr_pct": 5.82,
-   "market_blocked": false,
-   "advisory_only": false
-  },
-  {
-   "code": "204270",
-   "name": "제이앤티씨",
-   "market": "KOSDAQ",
-   "close": 24500,
-   "signal": "BUY",
-   "signal_label": "🟢 매수",
-   "score": 89,
-   "entry": 24500,
-   "target": 27950,
-   "stop": 22750,
-   "target_pct": 14.08,
-   "stop_pct": -7.14,
-   "atr_pct": 6.48,
+   "atr_pct": 5.84,
    "market_blocked": false,
    "advisory_only": false
   }
@@ -129,12 +129,24 @@
    "code": "457190",
    "name": "이수스페셜티케미컬",
    "signal": "BUY",
-   "score": 96,
+   "score": 100,
    "close": 90500,
    "entry": 90500,
    "target": 103200,
    "stop": 84100,
    "atr_pct": 7.54,
+   "market_blocked": false
+  },
+  {
+   "code": "204270",
+   "name": "제이앤티씨",
+   "signal": "BUY",
+   "score": 94,
+   "close": 24500,
+   "entry": 24500,
+   "target": 27950,
+   "stop": 22750,
+   "atr_pct": 6.55,
    "market_blocked": false
   },
   {
@@ -146,19 +158,7 @@
    "entry": 11490,
    "target": 13100,
    "stop": 10680,
-   "atr_pct": 5.82,
-   "market_blocked": false
-  },
-  {
-   "code": "204270",
-   "name": "제이앤티씨",
-   "signal": "BUY",
-   "score": 89,
-   "close": 24500,
-   "entry": 24500,
-   "target": 27950,
-   "stop": 22750,
-   "atr_pct": 6.48,
+   "atr_pct": 5.84,
    "market_blocked": false
   },
   {
@@ -183,6 +183,18 @@
    "target": 91500,
    "stop": 74500,
    "atr_pct": 7.52,
+   "market_blocked": false
+  },
+  {
+   "code": "192820",
+   "name": "코스맥스",
+   "signal": "BUY",
+   "score": 79,
+   "close": 330500,
+   "entry": 330500,
+   "target": 377000,
+   "stop": 307000,
+   "atr_pct": 5.34,
    "market_blocked": false
   },
   {
@@ -242,7 +254,7 @@
    "entry": 32050,
    "target": 36550,
    "stop": 29800,
-   "atr_pct": 5.5,
+   "atr_pct": 5.52,
    "market_blocked": false
   },
   {
@@ -270,18 +282,6 @@
    "market_blocked": false
   },
   {
-   "code": "192820",
-   "name": "코스맥스",
-   "signal": "BUY",
-   "score": 74,
-   "close": 330500,
-   "entry": 330500,
-   "target": 377000,
-   "stop": 307000,
-   "atr_pct": 5.34,
-   "market_blocked": false
-  },
-  {
    "code": "247540",
    "name": "에코프로비엠",
    "signal": "BUY",
@@ -290,7 +290,7 @@
    "entry": 104400,
    "target": 119100,
    "stop": 97000,
-   "atr_pct": 6.03,
+   "atr_pct": 6.06,
    "market_blocked": false
   },
   {
@@ -302,7 +302,7 @@
    "entry": 234000,
    "target": 267000,
    "stop": 217500,
-   "atr_pct": 6.59,
+   "atr_pct": 6.65,
    "market_blocked": false
   },
   {
@@ -342,6 +342,18 @@
    "market_blocked": false
   },
   {
+   "code": "356680",
+   "name": "엑스게이트",
+   "signal": "WATCH",
+   "score": 60,
+   "close": 27150,
+   "entry": 27150,
+   "target": 31000,
+   "stop": 25200,
+   "atr_pct": 12.73,
+   "market_blocked": false
+  },
+  {
    "code": "030530",
    "name": "원익홀딩스",
    "signal": "WATCH",
@@ -350,19 +362,7 @@
    "entry": 29650,
    "target": 33850,
    "stop": 27550,
-   "atr_pct": 8.49,
-   "market_blocked": false
-  },
-  {
-   "code": "356680",
-   "name": "엑스게이트",
-   "signal": "WATCH",
-   "score": 56,
-   "close": 27150,
-   "entry": 27150,
-   "target": 31000,
-   "stop": 25200,
-   "atr_pct": 12.73,
+   "atr_pct": 8.52,
    "market_blocked": false
   },
   {
@@ -396,9 +396,9 @@
    "score": 48,
    "close": 1816,
    "entry": 1816,
-   "target": 2045,
+   "target": 2050,
    "stop": 1701,
-   "atr_pct": 4.2,
+   "atr_pct": 4.21,
    "market_blocked": false
   },
   {
@@ -434,7 +434,7 @@
    "entry": 13830,
    "target": 15770,
    "stop": 12860,
-   "atr_pct": 6.72,
+   "atr_pct": 6.74,
    "market_blocked": false
   },
   {
