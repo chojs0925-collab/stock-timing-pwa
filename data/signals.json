@@ -1,7 +1,7 @@
 {
  "app": "국장 매매 타이밍",
  "version": 1,
- "generated_at": "2026-12-29T15:44:46+09:00",
+ "generated_at": "2026-12-29T15:51:29+09:00",
  "market_date": "2026-12-29",
  "source": "네이버 금융 일봉 (fchart.stock.naver.com/sise.nhn)",
  "params": {
@@ -786,9 +786,9 @@
      "line": "고점 부근에서 313,500원 위에 안착하며 20일선(274,025원)을 지키는 걸 확인한 뒤, 전체 돈의 15% 이내로만 아주 소액 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null,
+   "after_price": 295000,
+   "after_change_pct": -2.8,
+   "after_status": "OPEN",
    "advisory_only": false
   },
   {
@@ -1340,9 +1340,9 @@
      "line": "고점 부근에서 98,200원 위에 안착하며 20일선(86,120원)을 지키는 걸 확인한 뒤, 전체 돈의 13% 이내로만 아주 소액 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null,
+   "after_price": 90500,
+   "after_change_pct": 6.6,
+   "after_status": "OPEN",
    "advisory_only": false
   },
   {
@@ -2177,9 +2177,9 @@
      "line": "고점 부근에서 313,500원 위에 안착하며 20일선(274,025원)을 지키는 걸 확인한 뒤, 전체 돈의 15% 이내로만 아주 소액 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 295000,
+   "after_change_pct": -2.8,
+   "after_status": "OPEN"
   },
   {
    "code": "064400",
@@ -2729,9 +2729,9 @@
      "line": "고점 부근에서 98,200원 위에 안착하며 20일선(86,120원)을 지키는 걸 확인한 뒤, 전체 돈의 13% 이내로만 아주 소액 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 90500,
+   "after_change_pct": 6.6,
+   "after_status": "OPEN"
   },
   {
    "code": "006340",
@@ -3561,9 +3561,9 @@
      "line": "고점 부근에서 338,000원 위에 안착하며 20일선(285,500원)을 지키는 걸 확인한 뒤, 전체 돈의 15% 이내로만 아주 소액 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 318000,
+   "after_change_pct": 2.25,
+   "after_status": "OPEN"
   },
   {
    "code": "437730",
@@ -3839,9 +3839,9 @@
      "line": "고점 부근에서 91,500원 위에 안착하며 20일선(75,245원)을 지키는 걸 확인한 뒤, 전체 돈의 13% 이내로만 아주 소액 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 80500,
+   "after_change_pct": 1.0,
+   "after_status": "OPEN"
   },
   {
    "code": "004170",
@@ -4115,9 +4115,9 @@
      "line": "고점 부근에서 296,500원 위에 안착하며 20일선(264,975원)을 지키는 걸 확인한 뒤, 전체 돈의 15% 이내로만 아주 소액 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 287500,
+   "after_change_pct": 3.23,
+   "after_status": "OPEN"
   },
   {
    "code": "032790",
@@ -4669,9 +4669,9 @@
      "line": "고점 부근에서 364,500원 위에 안착하며 20일선(337,825원)을 지키는 걸 확인한 뒤, 전체 돈의 15% 이내로만 아주 소액 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 352500,
+   "after_change_pct": 3.07,
+   "after_status": "OPEN"
   },
   {
    "code": "035720",
@@ -6078,9 +6078,9 @@
      "line": "고점 부근에서 368,000원 위에 안착하며 20일선(340,050원)을 지키는 걸 확인한 뒤, 전체 돈의 15% 이내로만 아주 소액 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 330000,
+   "after_change_pct": -1.64,
+   "after_status": "OPEN"
   },
   {
    "code": "247540",
@@ -6365,9 +6365,9 @@
      "line": "신규 진입 보류 — 전환사채(CB) 공시가 나온 상태라 어떤 성향이든 지금은 피하세요. 공시의 영향이 확인될 때까지 지켜보세요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 103800,
+   "after_change_pct": 7.23,
+   "after_status": "OPEN"
   },
   {
    "code": "010060",
@@ -6641,9 +6641,9 @@
      "line": "고점 부근에서 236,000원 위에 안착하며 20일선(190,435원)을 지키는 걸 확인한 뒤, 전체 돈의 15% 이내로만 아주 소액 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 233500,
+   "after_change_pct": 17.57,
+   "after_status": "OPEN"
   },
   {
    "code": "277810",
@@ -6917,9 +6917,9 @@
      "line": "고점 부근에서 618,000원 위에 안착하며 20일선(548,350원)을 지키는 걸 확인한 뒤, 전체 돈의 14% 이내로만 아주 소액 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 538000,
+   "after_change_pct": -0.19,
+   "after_status": "OPEN"
   },
   {
    "code": "020560",
@@ -8362,9 +8362,9 @@
      "line": "지금은 쉬어요. 20일선 위에서 며칠 버티고 148,800원 손절선이 지켜지는 걸 확인한 뒤 아주 소액만 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 157900,
+   "after_change_pct": 2.13,
+   "after_status": "OPEN"
   },
   {
    "code": "000660",
@@ -8640,9 +8640,9 @@
      "line": "지금은 쉬어요. 20일선 위에서 며칠 버티고 1,076,000원 손절선이 지켜지는 걸 확인한 뒤 아주 소액만 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 1162000,
+   "after_change_pct": 2.47,
+   "after_status": "OPEN"
   },
   {
    "code": "001510",
@@ -9196,9 +9196,9 @@
      "line": "지금은 쉬어요. 20일선 위에서 며칠 버티고 168,400원 손절선이 지켜지는 걸 확인한 뒤 아주 소액만 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 180800,
+   "after_change_pct": 1.18,
+   "after_status": "OPEN"
   },
   {
    "code": "009150",
@@ -9474,9 +9474,9 @@
      "line": "지금은 쉬어요. 20일선 위에서 며칠 버티고 856,000원 손절선이 지켜지는 걸 확인한 뒤 아주 소액만 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 920000,
+   "after_change_pct": 0.33,
+   "after_status": "OPEN"
   },
   {
    "code": "010170",
@@ -10041,9 +10041,9 @@
      "line": "지금은 쉬어요. 20일선 위에서 며칠 버티고 175,300원 손절선이 지켜지는 걸 확인한 뒤 아주 소액만 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 188400,
+   "after_change_pct": 8.34,
+   "after_status": "OPEN"
   },
   {
    "code": "006400",
@@ -10319,9 +10319,9 @@
      "line": "신규 진입 보류 — 흐름이 무너진 종목이라 신규 매수는 피하세요. 가지고 있다면 437,500원 아래에선 정리해요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 468000,
+   "after_change_pct": 11.3,
+   "after_status": "OPEN"
   },
   {
    "code": "089030",
@@ -10875,9 +10875,9 @@
      "line": "신규 진입 보류 — 흐름이 무너진 종목이라 신규 매수는 피하세요. 가지고 있다면 137,300원 아래에선 정리해요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 144800,
+   "after_change_pct": 0.91,
+   "after_status": "OPEN"
   },
   {
    "code": "402340",
@@ -11153,9 +11153,9 @@
      "line": "신규 진입 보류 — 흐름이 무너진 종목이라 신규 매수는 피하세요. 가지고 있다면 657,000원 아래에선 정리해요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 708000,
+   "after_change_pct": 2.61,
+   "after_status": "OPEN"
   },
   {
    "code": "403870",
@@ -11709,9 +11709,9 @@
      "line": "신규 진입 보류 — 흐름이 무너진 종목이라 신규 매수는 피하세요. 가지고 있다면 67,200원 아래에선 정리해요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 72000,
+   "after_change_pct": 4.96,
+   "after_status": "OPEN"
   },
   {
    "code": "036930",
@@ -12265,11 +12265,15 @@
      "line": "신규 진입 보류 — 흐름이 무너진 종목이라 신규 매수는 피하세요. 가지고 있다면 93,300원 아래에선 정리해요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 100400,
+   "after_change_pct": 1.93,
+   "after_status": "OPEN"
   }
  ],
  "errors": [],
- "regular_close_preserved": 0
+ "regular_close_preserved": 0,
+ "quote_session": {
+  "mode": "after",
+  "updated_at": "2026-12-29T15:51:29+09:00"
+ }
 }
