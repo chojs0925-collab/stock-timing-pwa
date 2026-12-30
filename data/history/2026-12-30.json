@@ -1,6 +1,6 @@
 {
  "market_date": "2026-12-30",
- "generated_at": "2026-12-30T15:45:58+09:00",
+ "generated_at": "2026-12-30T20:15:48+09:00",
  "index": {
   "kospi": {
    "level": 5177.8,
@@ -14,6 +14,23 @@
   }
  },
  "picks": [
+  {
+   "code": "204270",
+   "name": "제이앤티씨",
+   "market": "KOSDAQ",
+   "close": 24400,
+   "signal": "BUY",
+   "signal_label": "🟢 매수",
+   "score": 100,
+   "entry": 24400,
+   "target": 27850,
+   "stop": 22650,
+   "target_pct": 14.14,
+   "stop_pct": -7.17,
+   "atr_pct": 6.43,
+   "market_blocked": false,
+   "advisory_only": false
+  },
   {
    "code": "010060",
    "name": "OCI홀딩스",
@@ -30,23 +47,6 @@
    "atr_pct": 6.58,
    "market_blocked": true,
    "advisory_only": true
-  },
-  {
-   "code": "204270",
-   "name": "제이앤티씨",
-   "market": "KOSDAQ",
-   "close": 24400,
-   "signal": "BUY",
-   "signal_label": "🟢 매수",
-   "score": 95,
-   "entry": 24400,
-   "target": 27850,
-   "stop": 22650,
-   "target_pct": 14.14,
-   "stop_pct": -7.17,
-   "atr_pct": 6.43,
-   "market_blocked": false,
-   "advisory_only": false
   },
   {
    "code": "277810",
@@ -117,7 +117,7 @@
    "code": "018260",
    "name": "삼성에스디에스",
    "signal": "WATCH",
-   "score": 96,
+   "score": 100,
    "close": 298000,
    "entry": 298000,
    "target": 340000,
@@ -129,7 +129,7 @@
    "code": "204270",
    "name": "제이앤티씨",
    "signal": "BUY",
-   "score": 95,
+   "score": 100,
    "close": 24400,
    "entry": 24400,
    "target": 27850,
@@ -141,7 +141,7 @@
    "code": "064400",
    "name": "LG씨엔에스",
    "signal": "WATCH",
-   "score": 93,
+   "score": 98,
    "close": 106600,
    "entry": 106600,
    "target": 121600,
@@ -330,6 +330,18 @@
    "market_blocked": false
   },
   {
+   "code": "356680",
+   "name": "엑스게이트",
+   "signal": "WATCH",
+   "score": 65,
+   "close": 26850,
+   "entry": 26850,
+   "target": 30650,
+   "stop": 24950,
+   "atr_pct": 13.34,
+   "market_blocked": false
+  },
+  {
    "code": "053800",
    "name": "안랩",
    "signal": "WATCH",
@@ -339,18 +351,6 @@
    "target": 437000,
    "stop": 356000,
    "atr_pct": 11.06,
-   "market_blocked": false
-  },
-  {
-   "code": "356680",
-   "name": "엑스게이트",
-   "signal": "WATCH",
-   "score": 61,
-   "close": 26850,
-   "entry": 26850,
-   "target": 30650,
-   "stop": 24950,
-   "atr_pct": 13.34,
    "market_blocked": false
   },
   {

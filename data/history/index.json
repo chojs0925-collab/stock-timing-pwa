@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T15:45:58+09:00",
+ "generated_at": "2026-12-30T20:15:48+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -2699,6 +2699,23 @@
    "market_date": "2026-12-30",
    "picks": [
     {
+     "code": "204270",
+     "name": "제이앤티씨",
+     "market": "KOSDAQ",
+     "close": 24400,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 100,
+     "entry": 24400,
+     "target": 27850,
+     "stop": 22650,
+     "target_pct": 14.14,
+     "stop_pct": -7.17,
+     "atr_pct": 6.43,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
      "code": "010060",
      "name": "OCI홀딩스",
      "market": "KOSPI",
@@ -2714,23 +2731,6 @@
      "atr_pct": 6.58,
      "market_blocked": true,
      "advisory_only": true
-    },
-    {
-     "code": "204270",
-     "name": "제이앤티씨",
-     "market": "KOSDAQ",
-     "close": 24400,
-     "signal": "BUY",
-     "signal_label": "🟢 매수",
-     "score": 95,
-     "entry": 24400,
-     "target": 27850,
-     "stop": 22650,
-     "target_pct": 14.14,
-     "stop_pct": -7.17,
-     "atr_pct": 6.43,
-     "market_blocked": false,
-     "advisory_only": false
     },
     {
      "code": "277810",
