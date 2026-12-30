@@ -1,7 +1,7 @@
 {
  "app": "국장 매매 타이밍",
  "version": 1,
- "generated_at": "2026-12-30T15:45:58+09:00",
+ "generated_at": "2026-12-30T15:51:34+09:00",
  "market_date": "2026-12-30",
  "source": "네이버 금융 일봉 (fchart.stock.naver.com/sise.nhn)",
  "params": {
@@ -801,9 +801,9 @@
      "line": "신규 진입 보류 — 코스피 지수가 5일선 아래라 이 시장 종목은 신규 매수를 보류해요. 지수가 5일선 위로 돌아올 때까지 기다리세요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null,
+   "after_price": 233500,
+   "after_change_pct": -0.21,
+   "after_status": "OPEN",
    "advisory_only": true
   },
   {
@@ -1357,9 +1357,9 @@
      "line": "고점 부근에서 618,000원 위에 안착하며 20일선(546,800원)을 지키는 걸 확인한 뒤, 전체 돈의 15% 이내로만 아주 소액 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null,
+   "after_price": 555000,
+   "after_change_pct": 2.97,
+   "after_status": "OPEN",
    "advisory_only": false
   },
   {
@@ -1913,9 +1913,9 @@
      "line": "고점 부근에서 91,500원 위에 안착하며 20일선(75,780원)을 지키는 걸 확인한 뒤, 전체 돈의 13% 이내로만 아주 소액 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null,
+   "after_price": 79100,
+   "after_change_pct": -1.37,
+   "after_status": "OPEN",
    "advisory_only": false
   }
  ],
@@ -2195,9 +2195,9 @@
      "line": "신규 진입 보류 — 코스피 지수가 5일선 아래라 이 시장 종목은 신규 매수를 보류해요. 지수가 5일선 위로 돌아올 때까지 기다리세요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 233500,
+   "after_change_pct": -0.21,
+   "after_status": "OPEN"
   },
   {
    "code": "018260",
@@ -2474,9 +2474,9 @@
      "line": "신규 진입 보류 — 코스피 지수가 5일선 아래라 이 시장 종목은 신규 매수를 보류해요. 지수가 5일선 위로 돌아올 때까지 기다리세요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 297000,
+   "after_change_pct": 0.51,
+   "after_status": "OPEN"
   },
   {
    "code": "204270",
@@ -3588,9 +3588,9 @@
      "line": "고점 부근에서 618,000원 위에 안착하며 20일선(546,800원)을 지키는 걸 확인한 뒤, 전체 돈의 15% 이내로만 아주 소액 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 555000,
+   "after_change_pct": 2.97,
+   "after_status": "OPEN"
   },
   {
    "code": "475040",
@@ -4145,9 +4145,9 @@
      "line": "신규 진입 보류 — 코스피 지수가 5일선 아래라 이 시장 종목은 신규 매수를 보류해요. 지수가 5일선 위로 돌아올 때까지 기다리세요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 329000,
+   "after_change_pct": -0.45,
+   "after_status": "OPEN"
   },
   {
    "code": "457190",
@@ -4426,9 +4426,9 @@
      "line": "신규 진입 보류 — 코스피 지수가 5일선 아래라 이 시장 종목은 신규 매수를 보류해요. 지수가 5일선 위로 돌아올 때까지 기다리세요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 90900,
+   "after_change_pct": 0.44,
+   "after_status": "OPEN"
   },
   {
    "code": "035720",
@@ -4991,9 +4991,9 @@
      "line": "신규 진입 보류 — 코스피 지수가 5일선 아래라 이 시장 종목은 신규 매수를 보류해요. 지수가 5일선 위로 돌아올 때까지 기다리세요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 317000,
+   "after_change_pct": -0.31,
+   "after_status": "OPEN"
   },
   {
    "code": "373220",
@@ -5272,9 +5272,9 @@
      "line": "신규 진입 보류 — 코스피 지수가 5일선 아래라 이 시장 종목은 신규 매수를 보류해요. 지수가 5일선 위로 돌아올 때까지 기다리세요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 366000,
+   "after_change_pct": 3.24,
+   "after_status": "OPEN"
   },
   {
    "code": "437730",
@@ -5550,9 +5550,9 @@
      "line": "고점 부근에서 91,500원 위에 안착하며 20일선(75,780원)을 지키는 걸 확인한 뒤, 전체 돈의 13% 이내로만 아주 소액 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 79100,
+   "after_change_pct": -1.37,
+   "after_status": "OPEN"
   },
   {
    "code": "004170",
@@ -5829,9 +5829,9 @@
      "line": "신규 진입 보류 — 코스피 지수가 5일선 아래라 이 시장 종목은 신규 매수를 보류해요. 지수가 5일선 위로 돌아올 때까지 기다리세요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 292500,
+   "after_change_pct": 1.92,
+   "after_status": "OPEN"
   },
   {
    "code": "006360",
@@ -6406,9 +6406,9 @@
      "line": "신규 진입 보류 — 전환사채(CB) 공시가 나온 상태라 어떤 성향이든 지금은 피하세요. 공시의 영향이 확인될 때까지 지켜보세요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 114600,
+   "after_change_pct": 9.77,
+   "after_status": "OPEN"
   },
   {
    "code": "263860",
@@ -8418,9 +8418,9 @@
      "line": "신규 진입 보류 — 코스피 지수가 5일선 아래라 이 시장 종목은 신규 매수를 보류해요. 지수가 5일선 위로 돌아올 때까지 기다리세요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 155100,
+   "after_change_pct": -1.65,
+   "after_status": "OPEN"
   },
   {
    "code": "001510",
@@ -8976,9 +8976,9 @@
      "line": "신규 진입 보류 — 코스피 지수가 5일선 아래라 이 시장 종목은 신규 매수를 보류해요. 지수가 5일선 위로 돌아올 때까지 기다리세요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 472500,
+   "after_change_pct": 0.43,
+   "after_status": "OPEN"
   },
   {
    "code": "196170",
@@ -9267,9 +9267,9 @@
      "line": "지금은 쉬어요. 20일선 위에서 며칠 버티고 176,800원 손절선이 지켜지는 걸 확인한 뒤 아주 소액만 담아요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 190200,
+   "after_change_pct": 0.85,
+   "after_status": "OPEN"
   },
   {
    "code": "089030",
@@ -9823,9 +9823,9 @@
      "line": "신규 진입 보류 — 흐름이 무너진 종목이라 신규 매수는 피하세요. 가지고 있다면 825,000원 아래에선 정리해요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 885000,
+   "after_change_pct": -3.91,
+   "after_status": "OPEN"
   },
   {
    "code": "403870",
@@ -10379,9 +10379,9 @@
      "line": "신규 진입 보류 — 흐름이 무너진 종목이라 신규 매수는 피하세요. 가지고 있다면 65,800원 아래에선 정리해요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 70500,
+   "after_change_pct": -2.49,
+   "after_status": "OPEN"
   },
   {
    "code": "005930",
@@ -10657,9 +10657,9 @@
      "line": "신규 진입 보류 — 흐름이 무너진 종목이라 신규 매수는 피하세요. 가지고 있다면 163,700원 아래에선 정리해요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 176000,
+   "after_change_pct": -2.82,
+   "after_status": "OPEN"
   },
   {
    "code": "010170",
@@ -11211,9 +11211,9 @@
      "line": "신규 진입 보류 — 흐름이 무너진 종목이라 신규 매수는 피하세요. 가지고 있다면 135,100원 아래에선 정리해요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 142100,
+   "after_change_pct": -1.86,
+   "after_status": "OPEN"
   },
   {
    "code": "000660",
@@ -11489,9 +11489,9 @@
      "line": "신규 진입 보류 — 흐름이 무너진 종목이라 신규 매수는 피하세요. 가지고 있다면 1,045,000원 아래에선 정리해요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 1121000,
+   "after_change_pct": -3.11,
+   "after_status": "OPEN"
   },
   {
    "code": "036930",
@@ -12045,9 +12045,9 @@
      "line": "신규 진입 보류 — 흐름이 무너진 종목이라 신규 매수는 피하세요. 가지고 있다면 91,900원 아래에선 정리해요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 98100,
+   "after_change_pct": -2.29,
+   "after_status": "OPEN"
   },
   {
    "code": "402340",
@@ -12323,11 +12323,15 @@
      "line": "신규 진입 보류 — 흐름이 무너진 종목이라 신규 매수는 피하세요. 가지고 있다면 636,000원 아래에선 정리해요."
     }
    ],
-   "after_price": null,
-   "after_change_pct": null,
-   "after_status": null
+   "after_price": 682000,
+   "after_change_pct": -3.54,
+   "after_status": "OPEN"
   }
  ],
  "errors": [],
- "regular_close_preserved": 0
+ "regular_close_preserved": 0,
+ "quote_session": {
+  "mode": "after",
+  "updated_at": "2026-12-30T15:51:34+09:00"
+ }
 }
