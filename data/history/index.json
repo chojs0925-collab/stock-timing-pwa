@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T07:26:35+09:00",
+ "generated_at": "2026-12-30T15:45:58+09:00",
  "records": [
   {
    "market_date": "2026-11-13",
@@ -2690,6 +2690,96 @@
      "target_pct": 14.05,
      "stop_pct": -7.13,
      "atr_pct": 6.54,
+     "market_blocked": false,
+     "advisory_only": false
+    }
+   ]
+  },
+  {
+   "market_date": "2026-12-30",
+   "picks": [
+    {
+     "code": "010060",
+     "name": "OCI홀딩스",
+     "market": "KOSPI",
+     "close": 233500,
+     "signal": "WATCH",
+     "signal_label": "🟡 관망",
+     "score": 100,
+     "entry": 233500,
+     "target": 266500,
+     "stop": 217000,
+     "target_pct": 14.13,
+     "stop_pct": -7.07,
+     "atr_pct": 6.58,
+     "market_blocked": true,
+     "advisory_only": true
+    },
+    {
+     "code": "204270",
+     "name": "제이앤티씨",
+     "market": "KOSDAQ",
+     "close": 24400,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 95,
+     "entry": 24400,
+     "target": 27850,
+     "stop": 22650,
+     "target_pct": 14.14,
+     "stop_pct": -7.17,
+     "atr_pct": 6.43,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "277810",
+     "name": "레인보우로보틱스",
+     "market": "KOSDAQ",
+     "close": 555000,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 92,
+     "entry": 555000,
+     "target": 633000,
+     "stop": 516000,
+     "target_pct": 14.05,
+     "stop_pct": -7.03,
+     "atr_pct": 6.62,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "475040",
+     "name": "스트라드비젼",
+     "market": "KOSDAQ",
+     "close": 3385,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 91,
+     "entry": 3385,
+     "target": 3860,
+     "stop": 3145,
+     "target_pct": 14.03,
+     "stop_pct": -7.09,
+     "atr_pct": 7.33,
+     "market_blocked": false,
+     "advisory_only": false
+    },
+    {
+     "code": "437730",
+     "name": "삼현",
+     "market": "KOSDAQ",
+     "close": 79000,
+     "signal": "BUY",
+     "signal_label": "🟢 매수",
+     "score": 82,
+     "entry": 79000,
+     "target": 90100,
+     "stop": 73400,
+     "target_pct": 14.05,
+     "stop_pct": -7.09,
+     "atr_pct": 7.46,
      "market_blocked": false,
      "advisory_only": false
     }
